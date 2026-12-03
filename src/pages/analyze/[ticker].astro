@@ -17,7 +17,7 @@ const { company } = Astro.props as { company: Company };
 <Base title={`${company.title} analysis | TradePro`} description={`${company.title}: business, financials, price trend and thesis checklist.`}>
   <section class="page-head shell">
     <a class="back-link small" href={href("/analyze/")}>All companies</a>
-    <h1 class="title-lg">{company.title}</h1>
+    <h1 class="title-lg" translate="no">{company.title}</h1>
   </section>
 
   <section class="shell section-tight">
