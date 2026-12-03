@@ -66,3 +66,9 @@ describe("widgetUrl", () => {
     expect(IFRAME_SANDBOX).not.toMatch(/allow-top-navigation|allow-forms|allow-modals/);
   });
 });
+
+describe("single-symbol widgets", () => {
+  it.each(["symbol-info", "symbol-profile", "financials", "technical-analysis"] as const)("%s carries its symbol in the query", (id) => {
+    expect(widgetUrl(id, { symbol: "NASDAQ:NVDA" })).toContain("&symbol=NASDAQ%3ANVDA#");
+  });
+});
