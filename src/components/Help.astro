@@ -1,0 +1,11 @@
+---
+interface Props {
+  title?: string;
+}
+const { title = "New here? How to read this" } = Astro.props;
+---
+
+<details class="help">
+  <summary>{title}</summary>
+  <p><slot /></p>
+</details>

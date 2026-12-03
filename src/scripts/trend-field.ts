@@ -15,10 +15,10 @@ type Line = {
 };
 
 const COLORS = {
-  accent: [123, 108, 255],
-  up: [43, 217, 160],
-  down: [255, 92, 122],
-  grid: [148, 160, 255],
+  accent: [255, 106, 26],
+  up: [198, 224, 58],
+  down: [255, 107, 107],
+  grid: [255, 170, 120],
 } as const;
 
 const STEP = 14; // px between points

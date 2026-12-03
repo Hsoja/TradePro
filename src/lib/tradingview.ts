@@ -18,6 +18,10 @@ export const WIDGETS = [
   "market-quotes",
   "mini-symbol-overview",
   "stock-heatmap",
+  "symbol-info",
+  "symbol-profile",
+  "financials",
+  "technical-analysis",
   "ticker-tape",
   "timeline",
 ] as const;
@@ -87,8 +91,8 @@ export const advancedChart = (symbol: string, interval = "D") =>
     timezone: "Etc/UTC",
     theme: "dark",
     style: "1",
-    backgroundColor: "rgba(12, 14, 28, 1)",
-    gridColor: "rgba(148, 160, 255, 0.06)",
+    backgroundColor: "rgba(18, 11, 8, 1)",
+    gridColor: "rgba(255, 170, 120, 0.06)",
     allow_symbol_change: true,
     hide_side_toolbar: false,
     save_image: false,
@@ -129,15 +133,15 @@ export const marketOverview = (tabs: { title: string; symbols: { symbol: string;
     showChart: true,
     showSymbolLogo: true,
     showFloatingTooltip: true,
-    plotLineColorGrowing: "rgba(43, 217, 160, 1)",
-    plotLineColorFalling: "rgba(255, 92, 122, 1)",
-    gridLineColor: "rgba(148, 160, 255, 0)",
+    plotLineColorGrowing: "rgba(198, 224, 58, 1)",
+    plotLineColorFalling: "rgba(255, 107, 107, 1)",
+    gridLineColor: "rgba(255, 170, 120, 0)",
     scaleFontColor: "rgba(140, 147, 181, 1)",
-    belowLineFillColorGrowing: "rgba(43, 217, 160, 0.12)",
-    belowLineFillColorFalling: "rgba(255, 92, 122, 0.12)",
-    belowLineFillColorGrowingBottom: "rgba(43, 217, 160, 0)",
-    belowLineFillColorFallingBottom: "rgba(255, 92, 122, 0)",
-    symbolActiveColor: "rgba(123, 108, 255, 0.12)",
+    belowLineFillColorGrowing: "rgba(198, 224, 58, 0.12)",
+    belowLineFillColorFalling: "rgba(255, 107, 107, 0.12)",
+    belowLineFillColorGrowingBottom: "rgba(198, 224, 58, 0)",
+    belowLineFillColorFallingBottom: "rgba(255, 107, 107, 0)",
+    symbolActiveColor: "rgba(255, 106, 26, 0.12)",
     tabs: tabs.map((t) => ({
       title: t.title,
       symbols: t.symbols.map((s) => ({ s: s.symbol, d: s.title })),
@@ -187,9 +191,32 @@ export const topMovers = (exchange = "US") =>
     showChart: true,
     showSymbolLogo: true,
     showFloatingTooltip: false,
-    plotLineColorGrowing: "rgba(43, 217, 160, 1)",
-    plotLineColorFalling: "rgba(255, 92, 122, 1)",
-    gridLineColor: "rgba(148, 160, 255, 0)",
+    plotLineColorGrowing: "rgba(198, 224, 58, 1)",
+    plotLineColorFalling: "rgba(255, 107, 107, 1)",
+    gridLineColor: "rgba(255, 170, 120, 0)",
     scaleFontColor: "rgba(140, 147, 181, 1)",
-    symbolActiveColor: "rgba(123, 108, 255, 0.12)",
+    symbolActiveColor: "rgba(255, 106, 26, 0.12)",
+  });
+
+// ---------------------------------------------------------------- company analysis
+
+export const symbolInfo = (symbol: string) => widgetUrl("symbol-info", { ...BRAND, symbol });
+
+export const companyProfile = (symbol: string) => widgetUrl("symbol-profile", { ...BRAND, symbol });
+
+export const financials = (symbol: string) => widgetUrl("financials", { ...BRAND, symbol, displayMode: "regular" });
+
+export const technicalAnalysis = (symbol: string) =>
+  widgetUrl("technical-analysis", { ...BRAND, symbol, interval: "1D", showIntervalTabs: true });
+
+/** Large orange area chart used on the home dashboard. */
+export const areaChart = (symbol: string) =>
+  widgetUrl("mini-symbol-overview", {
+    ...BRAND,
+    symbol,
+    dateRange: "1D",
+    chartOnly: false,
+    trendLineColor: "rgba(255, 106, 26, 1)",
+    underLineColor: "rgba(255, 106, 26, 0.45)",
+    underLineBottomColor: "rgba(255, 106, 26, 0)",
   });

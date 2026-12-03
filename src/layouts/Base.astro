@@ -19,8 +19,10 @@ const {
 
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "") || "/";
 const nav = [
+  { label: "Start here", path: "/guide/" },
   { label: "News", path: "/news/" },
   { label: "Markets", path: "/markets/" },
+  { label: "Analyze", path: "/analyze/" },
   { label: "Chart", path: "/chart/" },
   { label: "Calendar", path: "/calendar/" },
   { label: "About", path: "/about/" },
@@ -37,7 +39,7 @@ const isActive = (p: string) => path === p || (p !== "/" && path.startsWith(p));
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#06070d" />
+    <meta name="theme-color" content="#050302" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -89,6 +91,8 @@ const isActive = (p: string) => path === p || (p !== "/" && path.startsWith(p));
         </nav>
         <nav aria-label="TradePro">
           <h2 class="footer-heading">TradePro</h2>
+          <a href={href("/guide/")}>Start here</a>
+          <a href={href("/analyze/")}>Analyze a company</a>
           <a href={href("/news/")}>Market news</a>
           <a href={href("/calendar/")}>Economic calendar</a>
           <a href={href("/about/")}>About this project</a>
@@ -97,8 +101,8 @@ const isActive = (p: string) => path === p || (p !== "/" && path.startsWith(p));
       </div>
       <div class="shell footer-note">
         <p>
-          Prices, charts and headlines are provided by
-          <a href="https://www.tradingview.com/" rel="noopener noreferrer" target="_blank">TradingView</a>
+          Prices, charts and headlines are provided by{" "}
+          <a href="https://www.tradingview.com/" rel="noopener noreferrer" target="_blank">TradingView</a>{" "}
           and may be delayed. TradePro is for information only and is not financial advice.
         </p>
         <p>&copy; 2026 TradePro</p>

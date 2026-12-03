@@ -1,4 +1,5 @@
 ---
+import Help from "../../components/Help.astro";
 import Base from "../../layouts/Base.astro";
 import TvWidget from "../../components/TvWidget.astro";
 import { MARKETS, type Market } from "../../data/markets";
@@ -32,6 +33,7 @@ const heatmap =
   </section>
 
   <section class="shell section-tight" aria-labelledby="chart-heading">
+    <Help title="New here? How to read the chart">Each candle is one period (one day by default). Green closed higher than it opened, red closed lower. Pick a name below to switch the chart, and zoom out before judging a move.</Help>
     <div class="panel">
       <div class="panel-head">
         <h2 id="chart-heading" class="label-lg"><span id="chart-name" translate="no">{market.lead.title}</span> chart</h2>
