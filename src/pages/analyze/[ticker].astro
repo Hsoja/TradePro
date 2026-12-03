@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import TvWidget from "../../components/TvWidget.astro";
+import Help from "../../components/Help.astro";
+import Checklist from "../../components/Checklist.astro";
+import { COMPANIES, type Company } from "../../data/companies";
+import { advancedChart, companyProfile, financials, newsTimeline, symbolInfo, technicalAnalysis } from "../../lib/tradingview";
+import { href } from "../../lib/url";
+
+export function getStaticPaths() {
+  return COMPANIES.map((company) => ({ params: { ticker: company.slug }, props: { company } }));
+}
+
+const { company } = Astro.props as { company: Company };
+---
+
+<Base title={`${company.title} analysis | TradePro`} description={`${company.title}: business, financials, price trend and thesis checklist.`}>
+  <section class="page-head shell">
+    <a class="back-link small" href={href("/analyze/")}>All companies</a>
+    <h1 class="title-lg">{company.title}</h1>
+  </section>
+
+  <section class="shell section-tight">
+    <div class="panel"><TvWidget url={symbolInfo(company.symbol)} title={`${company.title} price summary`} size="sm" eager /></div>
+  </section>
+
+  <section class="section shell">
+    <h2 class="title">What it does</h2>
+    <div class="panel gap-top"><TvWidget url={companyProfile(company.symbol)} title={`${company.title} company profile`} size="md" /></div>
+  </section>
+
+  <section class="section shell">
+    <h2 class="title">Financial health</h2>
+    <Help title="Which numbers to look at first">Revenue (sales), net income (profit), free cash flow (cash left after investment) and total debt. Look at the direction over several years, not one quarter.</Help>
+    <div class="panel"><TvWidget url={financials(company.symbol)} title={`${company.title} financial statements`} size="xxl" /></div>
+  </section>
+
+  <section class="section shell">
+    <h2 class="title">Price trend</h2>
+    <Help title="What the gauge means">The technical gauge summarizes recent price indicators. It says nothing about the quality of the business, and its "buy" or "sell" labels come from TradingView, not from TradePro.</Help>
+    <div class="grid-2-1">
+      <div class="panel"><TvWidget url={advancedChart(company.symbol)} title={`${company.title} live chart`} size="lg" /></div>
+      <div class="panel"><TvWidget url={technicalAnalysis(company.symbol)} title={`${company.title} technical summary`} size="lg" /></div>
+    </div>
+  </section>
+
+  <section class="section shell">
+    <h2 class="title">News</h2>
+    <p class="muted">The feed below covers the whole market. For this company's own headlines, open <a href={`https://www.tradingview.com/symbols/${company.symbol.replace(":", "-")}/news/`} target="_blank" rel="noopener noreferrer">{company.title} news on TradingView</a>.</p>
+    <div class="panel gap-top"><TvWidget url={newsTimeline()} title="Top market stories" size="lg" /></div>
+  </section>
+
+  <section class="section shell">
+    <div class="section-head"><h2 class="title">Your thesis on {company.title}</h2></div>
+    <Checklist />
+  </section>
+</Base>

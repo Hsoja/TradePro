@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import Checklist from "../../components/Checklist.astro";
+import { COMPANIES } from "../../data/companies";
+import { href } from "../../lib/url";
+---
+
+<Base title="Analyze a company | TradePro" description="Business, financials, price trend and a thesis checklist for large companies.">
+  <section class="page-head shell">
+    <h1 class="title-lg">Analyze a company</h1>
+    <p class="lede">Pick a company to see what it does, its financial statements and its price trend. Then test your thesis with the checklist.</p>
+  </section>
+  <section class="shell section-tight">
+    <ul class="market-grid">
+      {COMPANIES.map((c) => (
+        <li>
+          <a class="market-card" href={href(`/analyze/${c.slug}/`)}>
+            <span class="market-card-name">{c.title}</span>
+            <span class="market-card-lead mono">{c.symbol}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="section shell" aria-labelledby="thesis">
+    <div class="section-head"><h2 id="thesis" class="title">Thesis checklist for any company</h2></div>
+    <Checklist />
+  </section>
+</Base>

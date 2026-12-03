@@ -158,6 +158,16 @@ function setupClock() {
   window.setInterval(tick, 1000);
 }
 
+/** Counts ticked boxes in each thesis checklist. Nothing is stored. */
+function setupChecklist() {
+  document.querySelectorAll<HTMLElement>("[data-checklist]").forEach((list) => {
+    const score = list.querySelector("[data-score]");
+    list.addEventListener("change", () => {
+      if (score) score.textContent = String(list.querySelectorAll("input:checked").length);
+    });
+  });
+}
+
 function init() {
   const canvas = document.querySelector<HTMLCanvasElement>("[data-trend-field]");
   if (canvas) startTrendField(canvas);
@@ -167,6 +177,7 @@ function init() {
   setupSymbolSwitcher();
   setupSessions();
   setupClock();
+  setupChecklist();
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

@@ -1,4 +1,5 @@
 ---
+import Help from "../components/Help.astro";
 import Base from "../layouts/Base.astro";
 import TvWidget from "../components/TvWidget.astro";
 import { MARKETS } from "../data/markets";
@@ -13,6 +14,7 @@ const picks = MARKETS.map((m) => m.lead);
     <p class="lede">Start from a benchmark below, or use the search box at the top left of the chart to open any symbol TradingView covers.</p>
   </section>
   <section class="shell section-tight">
+    <Help title="New here? How to read the chart">Each candle is one day by default. Green closed higher than it opened, red closed lower. Change the time range at the top of the chart to see the longer trend.</Help>
     <div class="panel">
       <div class="chips" data-symbols="main-chart" aria-label="Choose a symbol">
         {

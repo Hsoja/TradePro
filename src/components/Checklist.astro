@@ -1,0 +1,17 @@
+---
+import { THESIS } from "../data/thesis";
+const total = THESIS.reduce((n, g) => n + g.items.length, 0);
+---
+
+<div data-checklist>
+  <div class="checks">
+    {THESIS.map((g) => (
+      <fieldset>
+        <legend>{g.title}</legend>
+        {g.items.map((item) => <label><input type="checkbox" autocomplete="off" />{item}</label>)}
+      </fieldset>
+    ))}
+  </div>
+  <p class="score" aria-live="polite"><span data-score>0</span> of {total} questions answered with "yes"</p>
+  <p class="muted small">An unticked box is something to research or a weakness to weigh. The count is not a buy or sell signal, and nothing is saved when you leave the page.</p>
+</div>

@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import { href } from "../lib/url";
+
+const steps = [
+  { n: "Step 1", t: "Check the mood", d: "See whether the main markets are up or down today.", p: "/", a: "Open the home page" },
+  { n: "Step 2", t: "Find out why", d: "Read the top stories behind the biggest moves.", p: "/news/", a: "Read the news" },
+  { n: "Step 3", t: "Look ahead", d: "Note the rate decisions, jobs and inflation reports coming up.", p: "/calendar/", a: "Open the calendar" },
+  { n: "Step 4", t: "Study a company", d: "Review the business, financials, price and risks.", p: "/analyze/", a: "Analyze a company" },
+];
+const terms = [
+  ["Stock", "A share of ownership in a company."],
+  ["Index", "One number that tracks a group of stocks, such as the S&P 500."],
+  ["Market cap", "Share price times number of shares: the market value of a company."],
+  ["P/E ratio", "Share price divided by earnings per share. Compare it between similar companies."],
+  ["Free cash flow", "Cash left after running the business and investing in it."],
+  ["Guidance", "What a company says it expects for coming quarters."],
+  ["Volatility", "How much and how fast a price moves."],
+  ["Futures", "Contracts to trade something later at a price agreed now."],
+  ["Forex", "The market where currencies are exchanged."],
+];
+---
+
+<Base title="Start here | TradePro" description="How to use TradePro, and the market words you need.">
+  <section class="page-head shell">
+    <h1 class="title-lg">Start here</h1>
+    <p class="lede">New to markets? Follow these four steps. It is a simple daily routine, and you don't need an account.</p>
+  </section>
+  <section class="shell section-tight">
+    <ol class="steps">
+      {steps.map((s) => (
+        <li>
+          <a class="market-card" href={href(s.p)}>
+            <span class="market-card-lead mono">{s.n}</span>
+            <span class="market-card-name">{s.t}</span>
+            <span class="market-card-text">{s.d}</span>
+            <span class="market-card-lead">{s.a}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="section shell" aria-labelledby="words">
+    <div class="panel guide">
+      <h2 id="words" class="label-lg">Words you will see</h2>
+      <dl>{terms.map(([t, d]) => (<><dt>{t}</dt><dd>{d}</dd></>))}</dl>
+    </div>
+  </section>
+</Base>

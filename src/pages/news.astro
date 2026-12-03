@@ -1,4 +1,5 @@
 ---
+import Help from "../components/Help.astro";
 import Base from "../layouts/Base.astro";
 import TvWidget from "../components/TvWidget.astro";
 import { economicCalendar, newsTimeline } from "../lib/tradingview";
@@ -14,6 +15,7 @@ import { MARKETS } from "../data/markets";
   </section>
 
   <section class="shell section-tight">
+    <Help title="How to read a headline">Ask three things: what happened, which companies or markets it affects, and whether it changes long-term earnings or is only short-term noise. Check the date, and confirm big claims with the company's own filing or a second source.</Help>
     <div class="grid-2-1">
       <div class="panel">
         <div class="panel-head"><h2 class="label-lg">Top stories</h2></div>
