@@ -26,6 +26,8 @@ export const WIDGETS = [
   "timeline",
 ] as const;
 
+const SYMBOL_IN_QUERY = new Set<string>(["symbol-info", "symbol-profile", "financials", "technical-analysis"]);
+
 export type WidgetId = (typeof WIDGETS)[number];
 export type WidgetConfig = Record<string, unknown>;
 
@@ -71,7 +73,9 @@ export function widgetUrl(widget: WidgetId, config: WidgetConfig, locale = "en")
   }
   const settings = { width: "100%", height: "100%", ...config };
   const hash = encodeURIComponent(JSON.stringify(settings));
-  return `${WIDGET_HOST}/embed-widget/${widget}/?locale=${locale}#${hash}`;
+  // Single-symbol widgets read the symbol from the query string; without it they show AAPL.
+  const symbol = SYMBOL_IN_QUERY.has(widget) && typeof config.symbol === "string" ? `&symbol=${encodeURIComponent(config.symbol)}` : "";
+  return `${WIDGET_HOST}/embed-widget/${widget}/?locale=${locale}${symbol}#${hash}`;
 }
 
 // ---------------------------------------------------------------- widget presets
