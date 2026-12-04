@@ -3,6 +3,7 @@
   "description": "Market news and live prices portal built with Astro and TradingView widgets.",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
