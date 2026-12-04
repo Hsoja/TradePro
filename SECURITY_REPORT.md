@@ -50,3 +50,7 @@
 | R3 | TradingView may set its own cookies inside the iframes | Low | Disclosed in the privacy section; blocking third-party cookies doesn't break the site |
 | R4 | Market data availability depends on TradingView's free widget licensing | Info | A test blocks symbols known to be unavailable |
 | R5 | Per-market news filtering would need TradingView's web-component script on our origin | Info | Declined on purpose to keep `script-src 'self'`; the site shows TradingView's top stories instead |
+
+## 2026-12-04 · Dependency update
+
+`astro` updated in the lock file to clear advisory GHSA-r3h5-4585-7x3w (moderate). `npm audit`: 0 vulnerabilities; tests, build and `check:dist` passed.

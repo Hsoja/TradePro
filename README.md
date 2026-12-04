@@ -112,3 +112,7 @@ Embedding third-party content without trusting it, designing a strict Content Se
 ## Author
 
 **Katherine Mauricio Gonzalez**, Software Engineering student at Conestoga College, Waterloo, ON.
+
+## License
+
+Source code: [MIT](LICENSE). Third-party fonts, widgets and market data keep their own terms.
