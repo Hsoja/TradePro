@@ -6,7 +6,7 @@ import { join, relative } from "node:path";
 
 const DIST = "dist";
 const WIDGET_PREFIX = "https://www.tradingview-widget.com/embed-widget/";
-const ALLOWED_LINK_HOSTS = new Set(["www.tradingview.com", "github.com"]);
+const ALLOWED_LINK_HOSTS = new Set(["www.tradingview.com", "github.com", "www.sec.gov", "hsoja.github.io"]);
 const problems = [];
 
 if (!existsSync(DIST)) {

@@ -50,3 +50,26 @@
 | R3 | TradingView may set its own cookies inside the iframes | Low | Disclosed in the privacy section; blocking third-party cookies doesn't break the site |
 | R4 | Market data availability depends on TradingView's free widget licensing | Info | A test blocks symbols known to be unavailable |
 | R5 | Per-market news filtering would need TradingView's web-component script on our origin | Info | Declined on purpose to keep `script-src 'self'`; the site shows TradingView's top stories instead |
+
+## 2026-12-08: company analyzer, portfolio rebalancer and home redesign
+
+| Check | Result |
+|---|---|
+| `npm test` | 52 passed |
+| `npm run build` + `check:dist` | OK, 42 pages |
+| `npm audit` | 0 vulnerabilities (astro 7.4.5 to 7.4.14 fixes the moderate advisory; lockfile review: new packages come from the Astro team, no install scripts) |
+| gitleaks 8.28.0 (checksum verified): working tree and git history | No leaks |
+| `scripts/scan_exposed_files.sh` | OK |
+| Diff review (no `innerHTML`, `eval`, storage, `fetch`, cookies, forms, new network hosts) | Clean |
+| Browser (Chromium, 1280px and 390px) | No script errors, no horizontal scroll, markup typed into fields stays text |
+| axe-core WCAG 2.1 A and AA | 0 violations on the home page |
+| Semgrep, Bandit, OWASP ZAP | **Not verified** (not run in this environment) |
+| Live site headers (`frame-ancestors`) | Not verified; GitHub Pages ignores custom headers, same as before |
+
+Notes
+- The analyzer and the portfolio run in the browser with no network requests and store nothing.
+- External links added to the allowed list of `check-dist`: `www.sec.gov` and `hsoja.github.io` (links only).
+- Company figures come from Quant-lab's verified export (SPGI, COST, AAPL, UBER). SEC refused automated downloads from the build environment, so deuda, efectivo, EPS and NVDA are "no verificado" until `scripts/build_company_facts.py` is run from a normal machine.
+- Thresholds (margin 10%, debt 3x operating income, cash 80% of profit, P/E 30) are simple teaching rules without an authoritative source; the page says so.
+
+Verdict: 🟡 approved with risks (no high findings; unverified items above).

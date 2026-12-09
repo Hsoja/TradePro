@@ -1,15 +1,16 @@
 ---
+import Analyzer from "../components/Analyzer.astro";
+import Portfolio from "../components/Portfolio.astro";
 import Help from "../components/Help.astro";
 import Base from "../layouts/Base.astro";
 import TvWidget from "../components/TvWidget.astro";
 import SessionBoard from "../components/SessionBoard.astro";
 import { BONDS, MARKETS, TAPE, getMarket } from "../data/markets";
-import { areaChart, marketQuotes, technicalAnalysis, cryptoHeatmap, economicCalendar, marketOverview, newsTimeline, stockHeatmap, topMovers } from "../lib/tradingview";
+import { areaChart, technicalAnalysis, cryptoHeatmap, economicCalendar, marketOverview, newsTimeline, stockHeatmap, topMovers } from "../lib/tradingview";
 import { href } from "../lib/url";
 
 const pick = (slug: string) => getMarket(slug)!.symbols.slice(0, 6);
 const featured = ["Bitcoin", "S&P 500", "Nasdaq 100", "Gold", "EUR/USD"].map((title) => TAPE.find((s) => s.title === title)!);
-const watchlist = marketQuotes([{ name: "Crypto", symbols: pick("crypto").slice(0, 4) }, { name: "Stocks", symbols: pick("stocks").slice(0, 4) }]);
 const overview = marketOverview([
   { title: "Indices", symbols: pick("indices") },
   { title: "Futures", symbols: pick("futures") },
@@ -23,52 +24,24 @@ const overview = marketOverview([
 <Base>
   <nav class="quick shell" aria-label="Quick actions">
     <strong>I want to</strong>
+    <a class="chip" href="#analizar">Analyze a company</a>
+    <a class="chip" href="#portafolio">My portfolio</a>
     <a class="chip" href={href("/guide/")}>Learn the basics</a>
     <a class="chip" href={href("/news/")}>Read the news</a>
-    <a class="chip" href={href("/analyze/")}>Analyze a company</a>
     <a class="chip" href={href("/chart/")}>See a chart</a>
     <a class="chip" href={href("/calendar/")}>Check upcoming events</a>
   </nav>
 
-  <div class="shell dash">
-    <section class="panel dash-chart" aria-labelledby="dash-chart-title">
-      <div class="panel-head"><h2 id="dash-chart-title" class="label-lg"><span id="dash-name">{featured[0].title}</span> today</h2></div>
-      <div class="chips" data-symbols="dash-widget" data-label="dash-name" aria-label="Choose a market">
-        {featured.map((f, n) => (
-          <button type="button" class="chip" data-url={areaChart(f.symbol)} data-name={f.title} aria-pressed={n === 0 ? "true" : "false"}>{f.title}</button>
-        ))}
-      </div>
-      <div id="dash-widget"><TvWidget url={areaChart(featured[0].symbol)} title={`${featured[0].title} live chart`} size="md" eager /></div>
-    </section>
-    <section class="panel" aria-labelledby="mood">
-      <div class="panel-head"><h2 id="mood" class="label-lg">S&amp;P 500 signal gauge</h2></div>
-      <TvWidget url={technicalAnalysis("FOREXCOM:SPXUSD")} title="S&P 500 technical summary" size="md" eager />
-      <p class="muted tiny">TradingView's price indicators. Not advice.</p>
-    </section>
-    <section class="panel" aria-labelledby="watch">
-      <div class="panel-head"><h2 id="watch" class="label-lg">Watchlist</h2></div>
-      <TvWidget url={watchlist} title="Crypto and stock watchlist" size="md" eager />
-    </section>
-    <section class="panel dash-table" aria-labelledby="all-markets">
-      <div class="panel-head"><h2 id="all-markets" class="label-lg">Market snapshot</h2></div>
-      <TvWidget url={overview} title="Market overview by asset class" size="lg" />
-    </section>
-    <section class="promo dash-promo">
-      <h2 class="display-sm">Is this company worth following?</h2>
-      <p>Business, financials, price trend and a thesis checklist.</p>
-      <a class="btn" href={href("/analyze/")}>Analyze a company</a>
-    </section>
-  </div>
-
   <section class="hero shell">
     <div class="hero-copy">
       <p class="kicker"><span class="live-dot" aria-hidden="true"></span>Live market coverage</p>
-      <h1 class="display">The news that moves markets, as it happens.</h1>
-      <p class="lede">Headlines, prices and the economic calendar for stocks, crypto, futures, commodities and currencies, all on one screen.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href={href("/news/")}>Read today's news</a>
-        <a class="btn btn-ghost" href={href("/markets/")}>Browse markets</a>
+      <h1 class="display">TradePro</h1>
+      <p class="lede" lang="es">Noticias y precios en vivo. Y ahora, qué significan para ti, con hechos verificados.</p>
+      <div class="hero-actions" lang="es">
+        <a class="btn btn-primary" href="#analizar">Analizar una empresa</a>
+        <a class="btn btn-ghost" href="#portafolio">Ver mi portafolio</a>
       </div>
+      <Help>Exchange hours tell you which markets are trading right now. A green dot means open and a red dot means closed; when a market is closed its prices do not change.</Help>
       <SessionBoard />
     </div>
 
@@ -81,30 +54,42 @@ const overview = marketOverview([
     </section>
   </section>
 
-  <section class="section shell" aria-labelledby="snapshot">
-    <div class="section-head">
-      <div>
-        <h2 id="snapshot" class="title">Top US movers</h2>
-        <p class="muted">The biggest stock moves of the day.</p>
-      </div>
-    </div>
-    <Help>Green means the price rose today and red means it fell. An index, such as the S&amp;P 500, tracks a group of companies, so it shows the mood of a whole market. Top movers are the stocks with the biggest changes; a big move is a reason to read the news, not a signal to buy.</Help>
-    <div>
-      <div class="panel">
-        <TvWidget url={topMovers("US")} title="Top US stock movers today" size="lg" />
-      </div>
-    </div>
-  </section>
+  <Analyzer />
+  <Portfolio />
 
-  <section class="section shell" aria-labelledby="flows">
-    <div class="section-head">
-      <div>
-        <h2 id="flows" class="title">Where the money is moving</h2>
-        <p class="muted">Each block is sized by market value and coloured by today's change.</p>
+  <div class="shell dash">
+    <section class="panel dash-chart" aria-labelledby="dash-chart-title">
+      <div class="panel-head"><h2 id="dash-chart-title" class="label-lg"><span id="dash-name">{featured[0].title}</span> today</h2></div>
+      <Help>A chart draws the price over time: a line going up means it became more expensive, going down means cheaper. Pick a market to switch the chart.</Help>
+      <div class="chips" data-symbols="dash-widget" data-label="dash-name" aria-label="Choose a market">
+        {featured.map((f, n) => (
+          <button type="button" class="chip" data-url={areaChart(f.symbol)} data-name={f.title} aria-pressed={n === 0 ? "true" : "false"}>{f.title}</button>
+        ))}
       </div>
-    </div>
-    <Help>Bigger blocks are bigger companies or coins. A mostly green map means a broad rise; one red sector among green ones points to news specific to that industry.</Help>
-    <div class="panel" data-tabs>
+      <div id="dash-widget"><TvWidget url={areaChart(featured[0].symbol)} title={`${featured[0].title} live chart`} size="md" eager /></div>
+    </section>
+    <section class="panel" aria-labelledby="mood">
+      <div class="panel-head"><h2 id="mood" class="label-lg">S&amp;P 500 signal gauge</h2></div>
+      <Help>The gauge sums up price indicators: toward "sell" means recent prices have been weak, toward "buy" means strong. It describes the past, it does not predict the future.</Help>
+      <TvWidget url={technicalAnalysis("FOREXCOM:SPXUSD")} title="S&P 500 technical summary" size="md" eager />
+      <p class="muted tiny">TradingView's price indicators. Not advice.</p>
+    </section>
+  </div>
+
+  <div class="shell duo">
+    <section class="panel" aria-labelledby="all-markets">
+      <div class="panel-head"><h2 id="all-markets" class="label-lg">Market snapshot</h2></div>
+      <Help>One table with many markets at a glance. Green means the price rose and red means it fell compared with the previous close.</Help>
+      <TvWidget url={overview} title="Market overview by asset class" size="lg" />
+    </section>
+    <section class="panel" aria-labelledby="snapshot">
+      <div class="panel-head"><h2 id="snapshot" class="label-lg">Top US movers</h2></div>
+      <Help>Green means the price rose today and red means it fell. An index, such as the S&amp;P 500, tracks a group of companies, so it shows the mood of a whole market. Top movers are the stocks with the biggest changes; a big move is a reason to read the news, not a signal to buy.</Help>
+      <TvWidget url={topMovers("US")} title="Top US stock movers today" size="lg" />
+    </section>
+    <section class="panel" aria-labelledby="flows" data-tabs>
+      <div class="panel-head"><h2 id="flows" class="label-lg">Where the money is moving</h2></div>
+      <Help>Bigger blocks are bigger companies or coins. A mostly green map means a broad rise; one red sector among green ones points to news specific to that industry.</Help>
       <div class="tablist" role="tablist" aria-label="Heatmaps">
         <button role="tab" id="tab-hm-stocks" aria-controls="panel-hm-stocks" aria-selected="true">S&amp;P 500</button>
         <button role="tab" id="tab-hm-crypto" aria-controls="panel-hm-crypto" aria-selected="false" tabindex="-1">Crypto</button>
@@ -115,27 +100,22 @@ const overview = marketOverview([
       <div role="tabpanel" id="panel-hm-crypto" aria-labelledby="tab-hm-crypto" hidden>
         <TvWidget url={cryptoHeatmap()} title="Crypto heatmap" size="xl" deferred />
       </div>
-    </div>
-  </section>
-
-  <section class="section shell" aria-labelledby="calendar">
-    <div class="section-head">
-      <div>
-        <h2 id="calendar" class="title">On the economic calendar</h2>
-        <p class="muted">Rate decisions, jobs and inflation reports: the scheduled events most likely to move prices.</p>
+    </section>
+    <section class="panel" aria-labelledby="calendar">
+      <div class="panel-head">
+        <h2 id="calendar" class="label-lg">On the economic calendar</h2>
+        <a class="text-link small" href={href("/calendar/")}>Full calendar</a>
       </div>
-      <a class="text-link" href={href("/calendar/")}>Full calendar</a>
-    </div>
-    <Help>"Forecast" is what economists expect and "Actual" is the result. Prices tend to react most when the two differ.</Help>
-    <div class="panel">
+      <Help>"Forecast" is what economists expect and "Actual" is the result. Prices tend to react most when the two differ.</Help>
       <TvWidget url={economicCalendar()} title="Economic calendar" size="lg" />
-    </div>
-  </section>
+    </section>
+  </div>
 
   <section class="section shell" aria-labelledby="markets-heading">
     <div class="section-head">
       <h2 id="markets-heading" class="title">Follow a market</h2>
     </div>
+    <Help>Each card opens a page for one kind of market: indices, stocks, futures, crypto, commodities or currencies, with live prices and news.</Help>
     <ul class="market-grid">
       {
         MARKETS.map((m) => (

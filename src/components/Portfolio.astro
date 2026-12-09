@@ -1,0 +1,49 @@
+---
+import Help from "./Help.astro";
+import { PORTFOLIO_ASSETS } from "../data/portfolio";
+---
+
+<section id="portafolio" class="qa shell" lang="es" aria-labelledby="pf-title" data-portfolio>
+  <p class="qa-step">Mi portafolio</p>
+  <h2 id="pf-title" class="title">¿Cuánto se alejó tu portafolio de tu meta?</h2>
+  <p>Escribe cuánto tienes y cuánto quieres tener. Te mostramos la diferencia y las cantidades exactas. Es un cálculo, no una recomendación.</p>
+
+  <Help title="¿Primera vez? Cómo leer esto">
+    Imagina cinco cajitas de ahorro. Tú decides cuánto quieres en cada una, por ejemplo 45 de cada 100 en la primera. Con el tiempo unas cajitas crecen más que otras y se desordena. Aquí ves cuánto se movió y qué cantidades cambiarían de caja para volver a tu plan.
+  </Help>
+
+  <div class="qa-layer qa-scenario">
+    <p class="qa-tag" data-portfolio-tag></p>
+    <div class="pf-inputs">
+      <p class="pf-head"><span>Activo</span><span>Tengo (US$)</span><span>Quiero (%)</span></p>
+      {PORTFOLIO_ASSETS.map((a) => (
+        <div class="pf-row" data-asset={a.symbol}>
+          <span><strong translate="no">{a.symbol}</strong> <span class="qa-source">{a.name}</span></span>
+          <input type="number" min="0" step="0.01" inputmode="decimal" value={a.current} data-current aria-label={`${a.symbol}: cuánto tengo en dólares`} />
+          <input type="number" min="0" max="100" step="0.1" inputmode="decimal" value={a.target} data-target aria-label={`${a.symbol}: cuánto quiero en porcentaje`} />
+        </div>
+      ))}
+    </div>
+    <p class="qa-message" role="status" data-portfolio-message></p>
+    <p class="qa-total mono" data-portfolio-total></p>
+    <p class="qa-alert" role="alert" data-portfolio-alert hidden></p>
+    <table class="pf-table" data-portfolio-table>
+      <caption class="visually-hidden">Comparación entre tu portafolio actual y tu meta</caption>
+      <thead><tr><th scope="col">Activo</th><th scope="col">Actual</th><th scope="col">Meta</th><th scope="col">Diferencia</th><th scope="col">Acción</th><th scope="col">Monto</th></tr></thead>
+      <tbody>
+        {PORTFOLIO_ASSETS.map((a) => (
+          <tr data-out={a.symbol}>
+            <th scope="row" translate="no">{a.symbol}</th>
+            <td data-label="Actual" data-pct></td>
+            <td data-label="Meta" data-goal></td>
+            <td data-label="Diferencia" data-drift></td>
+            <td data-label="Acción" data-action class="pf-action"></td>
+            <td data-label="Monto" data-amount class="mono"></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="qa-source">La diferencia total es la parte del portafolio que tendría que cambiar de lugar. Más de 5% enciende la alerta. No incluye comisiones ni impuestos. Nada se guarda ni se envía.</p>
+  </div>
+  <p class="qa-disclaimer">No es asesoría financiera. Esto es educación con hechos verificados y escenarios simulados etiquetados.</p>
+</section>

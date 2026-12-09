@@ -1,0 +1,104 @@
+---
+import { filingChecks, redFlags, riskScore, NOT_VERIFIED, type Figure, type Figures } from "../lib/checks";
+
+interface Props {
+  ticker: string;
+  company: { name: string; form?: string; periodEnd?: string; filingDate?: string | null; url?: string; figures: Figures };
+  simulated?: boolean;
+}
+const { ticker, company, simulated = false } = Astro.props;
+const layer = simulated ? "qa-scenario" : "qa-verified";
+const checks = filingChecks(company.figures);
+const flags = redFlags(company.figures);
+const risk = riskScore(flags);
+const mark = { pasa: "PASA", "no-pasa": "NO PASA", "no-verificado": "NO VERIFICADO" };
+const state = (c: { status: string; question: string }) => `${c.question} ${mark[c.status as keyof typeof mark]}`;
+const verifiedChecks = checks.filter((c) => c.status !== "no-verificado");
+const fact = verifiedChecks.length ? verifiedChecks.map(state).join("; ") : "no verificado - no se calcula, no se rellena con 0";
+const raised = [...checks.filter((c) => c.status === "no-pasa").map((c) => c.question), ...flags.filter((f) => f.raised).map((f) => f.question)];
+const riskText = raised.length ? `Lo que no pasó o dio señal: ${raised.join(" ")}` : verifiedChecks.length ? "Con las cifras verificadas no hay señal que revisar, pero faltan datos." : "No hay riesgo calculable: faltan cifras verificadas.";
+const cited = (used: Figure[]) => (simulated ? [] : used.filter((f) => f.phrase));
+---
+
+<article class="qa-result" data-result={ticker} data-eps={company.figures.epsDiluted?.current?.value} hidden tabindex="-1" aria-label={`Resultado de ${company.name}`}>
+  <div class:list={["qa-layer", layer]}>
+    <p class="qa-tag">{simulated ? "🎲 Simulado · empresa inventada, cifras inventadas" : "✅ Verificado con cita · SEC EDGAR"}</p>
+    <h3>{company.name} <span class="mono">{ticker}</span></h3>
+    {!simulated && (
+      <p class="qa-source">
+        {company.form} del año que terminó el {company.periodEnd}.{" "}
+        <a href={company.url} rel="noopener noreferrer" target="_blank">Abrir el documento en SEC</a>
+      </p>
+    )}
+    <ul class="qa-checks">
+      {checks.map((c) => (
+        <li data-status={c.status}>
+          <div class="qa-row"><strong>{c.question}</strong><span class="qa-mark">{mark[c.status]}</span></div>
+          <p>{c.detail}</p>
+          {cited(c.used).length > 0 && (
+            <details>
+              <summary>Ver cita</summary>
+              {cited(c.used).map((f) => <blockquote translate="no">{f.tag} · {f.periodEnd}: “…{f.phrase}…”</blockquote>)}
+              {c.used.some((f) => !f.phrase) && <blockquote>Algunas cifras pasaron el verificador de Quant-lab, que no exportó su frase.</blockquote>}
+            </details>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="qa-layer qa-scenario">
+    <p class="qa-tag">🎲 Escenario con tu precio (el precio lo pones tú, no está verificado)</p>
+    <div class="qa-checks">
+      <div data-price-row data-status="no-verificado">
+        <div class="qa-row"><strong>¿Precio vs valor razonable?</strong><span class="qa-mark" data-price-mark>NO VERIFICADO</span></div>
+        <p data-price-detail>{NOT_VERIFIED}</p>
+      </div>
+    </div>
+    <p class="qa-source" data-horizon></p>
+  </div>
+
+  <div class:list={["qa-layer", layer]}>
+    <h3>¿Algo raro aquí?</h3>
+    <p class="qa-tag">{simulated ? "🎲 Simulado" : "✅ Solo cifras verificadas"}</p>
+    <p class="qa-score" data-level={risk.level}>
+      <span class="qa-score-num mono">{risk.score ?? "—"}<small>/100</small></span>
+      <strong>{risk.label}</strong>
+    </p>
+    <ul class="qa-checks">
+      {flags.map((f) => (
+        <li data-status={f.raised === null ? "no-verificado" : f.raised ? "no-pasa" : "pasa"}>
+          <div class="qa-row"><strong>{f.question}</strong><span class="qa-mark">{f.raised === null ? "NO VERIFICADO" : f.raised ? "SEÑAL" : "SIN SEÑAL"}</span></div>
+          <p>{f.plain}</p>
+          <p>{f.detail}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="qa-source">Son posibles señales de alerta, no una prueba de fraude: vale la pena investigarlas. Pueden tener una explicación normal (crecimiento rápido, una compra grande, crédito más largo). No sirven para bancos ni aseguradoras.</p>
+    {simulated && (
+      <p class="qa-source">Caso real para estudiar: el 22 de junio de 2020 Wirecard dijo que era probable que 1,900 millones de euros en cuentas fiduciarias de bancos no existieran, y el 25 de junio pidió la insolvencia. No calculamos su puntaje: no tenemos sus cifras verificadas. Y ojo: si el saldo es falso, estas tres señales pueden no verlo.</p>
+    )}
+  </div>
+
+  <div class="qa-layer qa-scenario" data-human data-fact={fact} data-risk={riskText} data-simulated={simulated ? "1" : undefined}>
+    <h3>Lo que el gráfico no ve</h3>
+    <p class="qa-quote">El dashboard te dice qué pasó, el humano en la tienda te dice por qué.</p>
+    <p class="qa-tag">✍️ Tus respuestas: las escribes tú, no están verificadas</p>
+    <label>¿Qué viste tú en la vida real?
+      <input type="text" maxlength="160" autocomplete="off" data-q1 placeholder="Ej.: en mi ciudad la tienda está vacía" /></label>
+    <label>¿Qué decisión tomaría el gerente que está ahí?
+      <input type="text" maxlength="160" autocomplete="off" data-q2 placeholder="Ej.: cerraría turnos o bajaría precios" /></label>
+    <p><strong>¿Qué riesgo ve el cálculo que tú no viste?</strong> <span class="qa-source">(Todavía no hay IA: son las reglas de arriba.)</span></p>
+    <p class="qa-source" data-q3>{riskText}</p>
+    <button type="button" class="qa-btn" data-summarize>Armar resumen</button>
+    <div class="qa-summary" role="status" aria-live="polite" data-summary hidden>
+      <p data-line1></p>
+      <p data-line2></p>
+      <p class="qa-source">Resumen armado con una plantilla, no con IA.</p>
+    </div>
+    <p>
+      <button type="button" class="qa-btn qa-btn-ghost" data-rag aria-describedby={`rag-${ticker}`}>Subir mi PDF y preguntar <span class="qa-soon">Próximamente</span></button>
+    </p>
+    <p class="qa-source" id={`rag-${ticker}`} role="status" data-rag-msg></p>
+  </div>
+</article>
