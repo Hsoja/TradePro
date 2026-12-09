@@ -4,6 +4,8 @@
  */
 import { WIDGET_HOST } from "../lib/tradingview";
 import { formatDuration, sessionStatus, type Session } from "../lib/sessions";
+import { setupAnalyzer } from "./analyzer";
+import { setupPortfolio } from "./portfolio";
 import { startTrendField } from "./trend-field";
 
 const SAFE_PREFIX = `${WIDGET_HOST}/embed-widget/`;
@@ -20,12 +22,34 @@ function loadIframe(frame: HTMLIFrameElement) {
   }
 }
 
+const WIDGET_FAIL = "No se pudo cargar el widget, pero tu análisis sigue aquí.";
+const WIDGET_TIMEOUT_MS = 15_000;
+
+/** Cross-origin frames give no error event, so a widget that is visible, has a URL and has not
+ * finished within the limit is reported as failed. The rest of the page is never touched. */
 function watchWidgetLoading() {
+  const watch = (box: HTMLElement, frame: HTMLIFrameElement) => {
+    box.classList.add("is-loading");
+    let timer = 0;
+    const done = () => { window.clearTimeout(timer); box.classList.remove("is-loading", "is-failed"); };
+    frame.addEventListener("load", done, { once: true });
+    const start = () => {
+      if (timer || !frame.getAttribute("src")) return;
+      timer = window.setTimeout(() => {
+        if (!box.classList.contains("is-loading")) return;
+        box.classList.add("is-failed");
+        const note = box.querySelector(".tv-loading");
+        if (note) note.textContent = WIDGET_FAIL;
+      }, WIDGET_TIMEOUT_MS);
+    };
+    if (!("IntersectionObserver" in window)) return start();
+    new IntersectionObserver((entries, observer) => {
+      if (entries.some((e) => e.isIntersecting)) { start(); if (timer) observer.disconnect(); }
+    }).observe(box);
+  };
   document.querySelectorAll<HTMLElement>("[data-widget]").forEach((box) => {
     const frame = box.querySelector("iframe");
-    if (!frame) return;
-    box.classList.add("is-loading");
-    frame.addEventListener("load", () => box.classList.remove("is-loading"), { once: true });
+    if (frame) watch(box, frame);
   });
 }
 
@@ -132,12 +156,12 @@ function setupSessions() {
       const state = row.querySelector("[data-state-label]");
       const time = row.querySelector("[data-time]");
       const change = row.querySelector("[data-change]");
-      if (state) state.textContent = status.open ? "Open" : "Closed";
+      if (state) state.textContent = status.open ? "Abierta" : "Cerrada";
       if (time) time.textContent = status.localTime;
-      if (change) change.textContent = `${status.open ? "Closes in" : "Opens in"} ${formatDuration(status.minutesToChange)}`;
+      if (change) change.textContent = `${status.open ? "Cierra en" : "Abre en"} ${formatDuration(status.minutesToChange)}`;
     });
     const summary = document.querySelector("[data-sessions-summary]");
-    if (summary) summary.textContent = openCount === 0 ? "All major exchanges are closed" : `${openCount} of ${rows.length} exchanges open now`;
+    if (summary) summary.textContent = openCount === 0 ? "Todas las bolsas principales están cerradas" : `${openCount} de ${rows.length} bolsas abiertas ahora`;
   };
   update();
   window.setInterval(update, 30_000);
@@ -178,6 +202,8 @@ function init() {
   setupSessions();
   setupClock();
   setupChecklist();
+  setupAnalyzer();
+  setupPortfolio();
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

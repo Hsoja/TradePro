@@ -1,0 +1,44 @@
+---
+import Help from "./Help.astro";
+import CompanyResult from "./CompanyResult.astro";
+import data from "../data/company-facts.json";
+import type { Figures } from "../lib/checks";
+import { SIMULATED, SIMULATED_TICKER } from "../data/simulated";
+import { href } from "../lib/url";
+
+const companies = Object.entries(data.companies);
+---
+
+<section id="analizar" class="qa shell" lang="es" aria-labelledby="qa-title" data-analyzer>
+  <p class="qa-step">Paso 1 de 2 · TradePro → Quant-lab</p>
+  <h2 id="qa-title" class="title">¿Vale la pena seguir esta empresa?</h2>
+  <p>Hechos del informe anual, cálculos a la vista. Nunca te decimos que compres o vendas.</p>
+
+  <Help title="¿Primera vez? Cómo leer esto">
+    Piensa en un puesto de limonada. ¿Vende más que el año pasado? ¿Le queda algo de cada vaso? ¿Debe mucho? ¿Hay monedas de verdad en la caja? ¿Y cuánto te piden por ser dueño de un pedacito?
+  </Help>
+
+  <div class="qa-inputs">
+    <label>Ticker <input type="text" data-ticker maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="NVDA" /></label>
+    <label>Tu precio (US$) <input type="number" data-price min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" /></label>
+    <label>Tu horizonte
+      <select data-years>
+        <option value="1">1 año</option>
+        <option value="3">3 años</option>
+        <option value="5" selected>5 años</option>
+        <option value="10">10 años o más</option>
+      </select>
+    </label>
+    <button type="button" class="qa-btn" data-run>Analizar una empresa</button>
+    <button type="button" class="qa-btn qa-btn-ghost" data-demo={SIMULATED_TICKER}>Ver ejemplo simulado</button>
+  </div>
+  <p class="qa-source">Disponibles en este prototipo: {companies.map(([t]) => t).join(", ")}. Nada de lo que escribes se guarda ni se envía.</p>
+  <p class="qa-message" role="status" data-message></p>
+
+  {companies.map(([ticker, company]) => <CompanyResult ticker={ticker} company={company as typeof company & { figures: Figures }} />)}
+  <CompanyResult ticker={SIMULATED_TICKER} company={{ name: "Limonada Ejemplo S.A.", figures: SIMULATED }} simulated />
+
+  <p class="qa-source">Fuente de las cifras: {data.source}.</p>
+  <p><a href="https://hsoja.github.io/quant-lab/" rel="noopener noreferrer" target="_blank">Paso 2: seguir en Quant-lab</a> · <a href={href("/analyze/")}>Ver todas las empresas</a></p>
+  <p class="qa-disclaimer">No es asesoría financiera. Esto es educación con hechos verificados y escenarios simulados etiquetados.</p>
+</section>

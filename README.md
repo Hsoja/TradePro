@@ -18,6 +18,9 @@ TradePro collects the top market stories, live quotes, interactive charts, heatm
 - 🗺️ **Heatmaps** for the S&P 500 and crypto, top US movers and forex cross rates.
 - 🗓️ **Economic calendar** filtered to the medium and high-impact releases that move markets.
 - 🕐 **Exchange hours board** showing which of six major exchanges are open now, computed in the browser for each time zone.
+- 🧮 **Company analyzer** (step 1 toward Quant-lab): pass or fail on revenue growth, margin, debt, cash and price, plus a small "anything odd?" check with three simple warning signs. Every figure is labelled verified with a citation or simulated, and a missing figure is shown as unverified, never as 0. Figures come from [Quant-lab](https://github.com/Hsoja/quant-lab)'s verified export.
+- ⚖️ **Portfolio rebalancer**: enter what you hold and what you want; it shows drift, a threshold alert and the exact amounts to buy or sell. All calculations run in the browser and nothing is stored.
+- 🧑‍🏫 **Plain-language help** ("New here?") on every section, and a note that the page is education, not financial advice.
 - ✨ **Animated background** of drifting price lines (lightweight canvas, paused in background tabs, still when reduced motion is on).
 - 🔐 **Private by design**: no accounts, forms, cookies or analytics; strict Content Security Policy; widgets isolated from the page.
 
@@ -42,7 +45,8 @@ TradePro collects the top market stories, live quotes, interactive charts, heatm
 TradePro/
 ├── src/
 │   ├── components/        Reusable UI: TvWidget (sandboxed TradingView iframe), SessionBoard, Logo
-│   ├── data/markets.ts    Markets, symbols, ticker tape and exchange hours (single source of truth)
+│   ├── data/              markets.ts (symbols, exchange hours), company-facts.json (verified figures), portfolio and simulated examples
+│   ├── lib/checks.ts, lib/rebalance.ts  Analyzer rules and portfolio maths (pure, unit-tested)
 │   ├── layouts/Base.astro Page shell: CSP, ticker tape, header, footer, background canvas
 │   ├── lib/
 │   │   ├── tradingview.ts Allow-listed widget URL builder with symbol validation
@@ -54,7 +58,7 @@ TradePro/
 │   └── styles/global.css  Design tokens and all styles
 ├── public/                favicon, robots.txt, _headers (security headers for Cloudflare/Netlify)
 ├── tests/                 Vitest suites: widget URLs, market data, sessions, security configuration
-├── scripts/               check-dist.mjs (post-build security scan), scan_exposed_files.sh
+├── scripts/               check-dist.mjs (post-build security scan), scan_exposed_files.sh, build_company_facts.py (refreshes company figures)
 ├── docs/                  Architecture, security model, deployment guide, screenshots
 ├── .github/               CI security pipeline, Pages deployment, Dependabot
 └── SECURITY_REPORT.md     Latest audit results and findings

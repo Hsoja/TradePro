@@ -1,0 +1,306 @@
+{
+ "source": "Quant-lab (extraídas de SEC EDGAR y pasadas por su verificador de citas)",
+ "built": "2026-12-08",
+ "companies": {
+  "SPGI": {
+   "name": "S&P Global",
+   "form": "10-K",
+   "periodEnd": "2025-12-31",
+   "filingDate": null,
+   "accession": "0000064040-26-000013",
+   "url": "https://www.sec.gov/Archives/edgar/data/64040/000006404026000013/",
+   "figures": {
+    "revenue": {
+     "current": {
+      "value": 15336000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "Ingresos",
+      "phrase": "ts of Income (in millions, except per share data) Year Ended December 31, 2025 2024 2023 Revenue $ 15,336"
+     },
+     "prior": {
+      "value": 14208000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "Ingresos",
+      "phrase": ""
+     }
+    },
+    "operatingIncome": {
+     "current": {
+      "value": 6478000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "Utilidad operativa",
+      "phrase": "n dispositions, net ( 273 ) ( 59 ) 70 Equity in income on unconsolidated subsidiaries ( 28 ) ( 43 ) ( 36 ) Operating profit 6,478"
+     },
+     "prior": null
+    },
+    "netIncome": {
+     "current": {
+      "value": 4471000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "Utilidad neta",
+      "phrase": "Less: net income attributable to noncontrolling interests ( 349 ) ( 315 ) ( 267 ) Net income attributable to S&P Global Inc. $ 4,471"
+     },
+     "prior": null
+    },
+    "operatingCashFlow": {
+     "current": null,
+     "prior": null
+    },
+    "capex": {
+     "current": {
+      "value": 195000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "CAPEX (compra de propiedad, planta y equipo)",
+      "phrase": "1,129 185 118 139 Corporate 15 13 14 10 6 4 Total $ 1,179 $ 1,173 $ 1,143 $ 195"
+     },
+     "prior": null
+    },
+    "epsDiluted": {
+     "current": null,
+     "prior": null
+    },
+    "receivables": {
+     "current": null,
+     "prior": null
+    },
+    "debtLongTerm": {
+     "current": null,
+     "prior": null
+    },
+    "debtShortTerm": {
+     "current": null,
+     "prior": null
+    },
+    "commercialPaper": {
+     "current": null,
+     "prior": null
+    }
+   }
+  },
+  "COST": {
+   "name": "Costco",
+   "form": "10-K",
+   "periodEnd": "2026-08-30",
+   "filingDate": null,
+   "accession": "0000909832-26-000093",
+   "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/",
+   "figures": {
+    "revenue": {
+     "current": {
+      "value": 303154000000.0,
+      "periodEnd": "2026-08-30",
+      "tag": "Ingresos",
+      "phrase": "2024 REVENUE Net sales $ 297,247 $ 269,912 $ 249,625 Membership fees 5,907 5,323 4,828 Total revenue 303,154"
+     },
+     "prior": {
+      "value": 275235000000.0,
+      "periodEnd": "2025-08-31",
+      "tag": "Ingresos",
+      "phrase": ""
+     }
+    },
+    "operatingIncome": {
+     "current": {
+      "value": 11685000000.0,
+      "periodEnd": "2026-08-30",
+      "tag": "Utilidad operativa",
+      "phrase": "Merchandise costs 264,279 239,886 222,358 Selling, general and administrative 27,190 24,966 22,810 Operating income 11,685"
+     },
+     "prior": null
+    },
+    "netIncome": {
+     "current": {
+      "value": 9226000000.0,
+      "periodEnd": "2026-08-30",
+      "tag": "Utilidad neta",
+      "phrase": "INCOME TAXES 12,251 10,818 9,740 Provision for income taxes 3,025 2,719 2,373 NET INCOME $ 9,226"
+     },
+     "prior": null
+    },
+    "operatingCashFlow": {
+     "current": null,
+     "prior": null
+    },
+    "capex": {
+     "current": {
+      "value": 6435000000.0,
+      "periodEnd": "2026-08-30",
+      "tag": "CAPEX (compra de propiedad, planta y equipo)",
+      "phrase": "rovided by operating activities 15,817 13,335 11,339 CASH FLOWS FROM INVESTING ACTIVITIES Additions to property and equipment ( 6,435"
+     },
+     "prior": null
+    },
+    "epsDiluted": {
+     "current": null,
+     "prior": null
+    },
+    "receivables": {
+     "current": null,
+     "prior": null
+    },
+    "debtLongTerm": {
+     "current": null,
+     "prior": null
+    },
+    "debtShortTerm": {
+     "current": null,
+     "prior": null
+    },
+    "commercialPaper": {
+     "current": null,
+     "prior": null
+    }
+   }
+  },
+  "AAPL": {
+   "name": "Apple",
+   "form": "10-K",
+   "periodEnd": "2026-09-26",
+   "filingDate": null,
+   "accession": "0000320193-26-000026",
+   "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+   "figures": {
+    "revenue": {
+     "current": {
+      "value": 478834000000.0,
+      "periodEnd": "2026-09-26",
+      "tag": "Ingresos",
+      "phrase": "4 Net sales: Products $ 355,533 $ 307,003 $ 294,866 Services 123,301 109,158 96,169 Total net sales 478,834"
+     },
+     "prior": {
+      "value": 416161000000.0,
+      "periodEnd": "2025-09-27",
+      "tag": "Ingresos",
+      "phrase": ""
+     }
+    },
+    "operatingIncome": {
+     "current": {
+      "value": 158063000000.0,
+      "periodEnd": "2026-09-26",
+      "tag": "Utilidad operativa",
+      "phrase": "ral and administrative 29,774 27,601 26,097 Total operating expenses 75,539 62,151 57,467 Operating income 158,063"
+     },
+     "prior": null
+    },
+    "netIncome": {
+     "current": {
+      "value": 132175000000.0,
+      "periodEnd": "2026-09-26",
+      "tag": "Utilidad neta",
+      "phrase": "before provision for income taxes 159,237 132,729 123,485 Provision for income taxes 27,062 20,719 29,749 Net income $ 132,175"
+     },
+     "prior": null
+    },
+    "operatingCashFlow": {
+     "current": null,
+     "prior": null
+    },
+    "capex": {
+     "current": {
+      "value": 9041000000.0,
+      "periodEnd": "2026-09-26",
+      "tag": "CAPEX (compra de propiedad, planta y equipo)",
+      "phrase": "51,211 Proceeds from sales of marketable securities 14,280 12,890 11,135 Payments for acquisition of property, plant and equipment ( 9,041"
+     },
+     "prior": null
+    },
+    "epsDiluted": {
+     "current": null,
+     "prior": null
+    },
+    "receivables": {
+     "current": null,
+     "prior": null
+    },
+    "debtLongTerm": {
+     "current": null,
+     "prior": null
+    },
+    "debtShortTerm": {
+     "current": null,
+     "prior": null
+    },
+    "commercialPaper": {
+     "current": null,
+     "prior": null
+    }
+   }
+  },
+  "UBER": {
+   "name": "Uber",
+   "form": "10-K",
+   "periodEnd": "2025-12-31",
+   "filingDate": null,
+   "accession": "0001543151-26-000015",
+   "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/",
+   "figures": {
+    "revenue": {
+     "current": {
+      "value": 52017000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "Ingresos",
+      "phrase": "amounts) Year Ended December 31, 2023 2024 2025 Revenue $ 37,281 $ 43,978 $ 52,017"
+     },
+     "prior": {
+      "value": 43978000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "Ingresos",
+      "phrase": ""
+     }
+    },
+    "operatingIncome": {
+     "current": {
+      "value": 5565000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "Utilidad operativa",
+      "phrase": "rtization 823 711 719 Total costs and expenses 36,171 41,179 46,452 Income from operations 1,110 2,799 5,565"
+     },
+     "prior": null
+    },
+    "netIncome": {
+     "current": {
+      "value": 10053000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "Utilidad neta",
+      "phrase": "non-controlling interests, net of tax 269 ( 11 ) 40 Net income attributable to Uber Technologies, Inc. $ 1,887 $ 9,856 $ 10,053"
+     },
+     "prior": null
+    },
+    "operatingCashFlow": {
+     "current": null,
+     "prior": null
+    },
+    "capex": {
+     "current": {
+      "value": 336000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "CAPEX (compra de propiedad, planta y equipo)",
+      "phrase": "s 3,585 7,137 10,099 Cash flows from investing activities Purchases of property and equipment ( 223 ) ( 242 ) ( 336"
+     },
+     "prior": null
+    },
+    "epsDiluted": {
+     "current": null,
+     "prior": null
+    },
+    "receivables": {
+     "current": null,
+     "prior": null
+    },
+    "debtLongTerm": {
+     "current": null,
+     "prior": null
+    },
+    "debtShortTerm": {
+     "current": null,
+     "prior": null
+    },
+    "commercialPaper": {
+     "current": null,
+     "prior": null
+    }
+   }
+  }
+ }
+}

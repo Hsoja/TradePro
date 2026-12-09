@@ -2,10 +2,10 @@
 import { SESSIONS } from "../data/markets";
 ---
 
-<section class="sessions" aria-labelledby="sessions-heading">
+<section class="sessions" lang="es" aria-labelledby="sessions-heading">
   <div class="sessions-head">
     <h2 id="sessions-heading" class="label-lg">Exchange hours</h2>
-    <p class="muted small" data-sessions-summary aria-live="polite">Checking exchange hours</p>
+    <p class="muted small" data-sessions-summary aria-live="polite">Revisando los horarios</p>
   </div>
   <ul class="session-list">
     {
@@ -16,14 +16,14 @@ import { SESSIONS } from "../data/markets";
             <strong>{s.city}</strong>
             <span class="muted small">{s.exchange}</span>
           </span>
-          <span class="session-time mono" data-time>--:--</span>
+          <span class="session-time mono" data-time>{s.open}–{s.close}</span>
           <span class="session-state">
-            <span data-state-label>{s.open} to {s.close}</span>
+            <span data-state-label>Horario regular</span>
             <span class="muted small" data-change />
           </span>
         </li>
       ))
     }
   </ul>
-  <p class="muted tiny">Regular hours, Monday to Friday. Public holidays aren't included.</p>
+  <p class="muted tiny">Hora local de cada bolsa, de lunes a viernes. No incluye feriados ni pausas de almuerzo.</p>
 </section>
