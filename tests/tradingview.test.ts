@@ -72,3 +72,12 @@ describe("single-symbol widgets", () => {
     expect(widgetUrl(id, { symbol: "NASDAQ:NVDA" })).toContain("&symbol=NASDAQ%3ANVDA#");
   });
 });
+
+describe("home signal gauge", () => {
+  it("uses a symbol that free widgets can show (SPY), not the blocked FOREXCOM:SPXUSD", async () => {
+    const fs = await import("node:fs");
+    const page = fs.readFileSync("src/pages/index.astro", "utf8");
+    expect(page).toContain('technicalAnalysis("AMEX:SPY")');
+    expect(page).not.toContain('technicalAnalysis("FOREXCOM:SPXUSD")');
+  });
+});
