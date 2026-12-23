@@ -31,14 +31,14 @@ Riesgos abiertos: los datos de `src/data/daily.ts` se actualizan a mano (la pág
 ### Checklist de 27 puntos (MODO A)
 
 - [x] 02 Llaves fuera del navegador (C) | SÍ | `tests/security.test.ts`, `check:dist`
-- [x] 04 HTTPS (A) | SÍ | prueba de fuentes `https` en `tests/daily.test.ts`, `check:dist`
-- [x] 06 Validación (A) | SÍ | `TICKER_RE` en `tests/daily.test.ts`, `tests/portfolio.test.ts`
-- [x] 07 XSS (A) | SÍ | navegador: marcado en la lista se rechaza; solo `textContent`
+- [x] 04 HTTPS (A) | SÍ | ningún `http://` en los enlaces de `dist/`; fuentes `https` en `tests/daily.test.ts`; el sitio en vivo envía HSTS
+- [x] 06 Validación (A) | SÍ | `tests/rebalance.test.ts`; en Chromium, `-3`, vacío y meta `150` muestran mensaje claro y ocultan la tabla
+- [x] 07 XSS (A) | SÍ | Chromium: `<script>` e `<img onerror>` en el resumen del evaluador salen como texto, sin diálogos ni nodos nuevos
 - [x] 11 Variables de entorno (C) | SÍ | no hay secretos ni variables `PUBLIC_*`
-- [ ] 14 Cabeceras (M) | NO | CSP por `<meta>` sí; GitHub Pages no envía HSTS propio configurable, `X-Frame-Options` ni `frame-ancestors`
+- [ ] 14 Cabeceras (M) | NO | en vivo (`curl -I`, 2026-12-22): hay HSTS; faltan `X-Frame-Options` y `nosniff` (GitHub Pages no permite configurarlas). CSP por `<meta>` sí
 - [x] 21 Dependencias (M) | SÍ | `npm audit`: 0
 - [x] 22 Paquetes sin uso (M) | SÍ | no se agregó ninguno
-- [x] 23 Archivos expuestos (A) | SÍ | `dist/` servido en local: `/.env`, `.env.backup`, `db.sql`, `/.git/config` dan 404; en el sitio publicado no se probó
+- [x] 23 Archivos expuestos (A) | SÍ | sitio en vivo: `/.env`, `/.env.backup`, `/db.sql`, `/.git/config` dan 404 (`db.sql` dio un 503 aislado y luego 404 tres veces)
 - [x] 24 Historial de Git (C) | SÍ | gitleaks sin hallazgos
 - [x] 25 Llave comprometida (C) | SÍ | no hay ninguna llave que revocar: gitleaks sobre todo el historial sin hallazgos
 - [x] 26 Revisión a fondo (A) | SÍ | diff: sin `innerHTML`, `eval`, `fetch`, almacenamiento, formularios ni red nueva
