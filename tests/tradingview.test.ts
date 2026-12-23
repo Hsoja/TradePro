@@ -72,3 +72,10 @@ describe("single-symbol widgets", () => {
     expect(widgetUrl(id, { symbol: "NASDAQ:NVDA" })).toContain("&symbol=NASDAQ%3ANVDA#");
   });
 });
+
+describe("news timeline locale", () => {
+  it("stays on English because TradingView fails in Spanish", () => {
+    expect(new URL(newsTimeline()).searchParams.get("locale")).toBe("en");
+    expect(new URL(newsTimeline("compact")).searchParams.get("locale")).toBe("en");
+  });
+});
