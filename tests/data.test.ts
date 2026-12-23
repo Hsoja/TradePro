@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BONDS, MARKETS, SESSIONS, TAPE, getMarket } from "../src/data/markets";
+import { NEWS } from "../src/data/daily";
 import { isSymbol } from "../src/lib/tradingview";
 
 describe("market data", () => {
@@ -26,5 +27,13 @@ describe("market data", () => {
 
   it("uses valid IANA time zones for exchanges", () => {
     SESSIONS.forEach((s) => expect(() => new Intl.DateTimeFormat("en", { timeZone: s.tz })).not.toThrow());
+  });
+});
+
+describe("written headlines", () => {
+  it("are listed newest first and each has an https source", () => {
+    const dates = NEWS.map((n) => n.date);
+    expect(dates).toEqual([...dates].sort().reverse());
+    NEWS.forEach((n) => expect(n.source.url.startsWith("https://")).toBe(true));
   });
 });

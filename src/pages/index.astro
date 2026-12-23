@@ -11,7 +11,7 @@ import SessionBoard from "../components/SessionBoard.astro";
 import { MARKETS, BONDS, TAPE, getMarket } from "../data/markets";
 import { BANKS, BONDS_US, CALENDAR, CALENDAR_COVERS_UNTIL, MACRO, NEWS, NOT_VERIFIED, TODAY, VERIFIED_ON, sources } from "../data/daily";
 import { CONCEPTS } from "../data/concepts";
-import { dayLabel, nextEvent } from "../lib/daily";
+import { addDays, dayLabel, nextEvent } from "../lib/daily";
 import { areaChart, cryptoHeatmap, economicCalendar, marketOverview, marketQuotes, newsTimeline, stockHeatmap, topMovers } from "../lib/tradingview";
 import { href } from "../lib/url";
 
@@ -52,6 +52,8 @@ const mood = marketQuotes([
   { name: "Acciones de la bolsa de Nueva York hoy", symbols: [q("USI:ADVN.NY", "Cuántas suben"), q("USI:DECL.NY", "Cuántas bajan")] },
 ]);
 const upcoming = nextEvent(CALENDAR, new Date());
+// Los titulares escritos a mano valen 3 días desde el más nuevo.
+const headlinesExpire = addDays(NEWS[0].date, 3);
 const builtAt = new Intl.DateTimeFormat("es", { timeZone: "America/Toronto", dateStyle: "long", timeStyle: "short" }).format(new Date());
 const allSources = [...new Map(Object.values(sources).map((s) => [s.name, s])).values()];
 ---
@@ -86,6 +88,18 @@ const allSources = [...new Map(Object.values(sources).map((s) => [s.name, s])).v
         <h2 id="top-stories" class="label-lg">Titulares principales</h2>
         <a class="text-link small" href={href("/news/")}>Todas las noticias</a>
       </div>
+      <div class="hero-headlines" data-expires={headlinesExpire}>
+        <p class="stale-note">{NOT_VERIFIED}: no hay titulares revisados más nuevos.</p>
+        <ul data-value>
+          {NEWS.slice(0, 3).map((n) => (
+            <li>
+              <p class="news-head">{n.headline}</p>
+              <p class="muted small">{dayLabel(n.date)} · <Src source={n.source} /></p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p class="muted small hero-note">Abajo, titulares en vivo de TradingView (en inglés, sin revisar).</p>
       <TvWidget url={newsTimeline()} title="Titulares principales del mercado" size="fill" eager />
     </section>
   </section>
