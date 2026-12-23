@@ -45,6 +45,8 @@ Riesgos abiertos: los datos de `src/data/daily.ts` se actualizan a mano (la pág
 - [x] 27 Pruebas e informe (A) | SÍ | esta sección
 - N/A (MODO A): 01, 03, 05, 08, 09, 10, 12, 13, 15, 16, 17, 18, 19, 20
 
+**Excepción aceptada (2026-12-22):** la dueña aceptó el punto 14 y aprobó fusionar el PR #17 y publicarlo.
+
 **Conteo:** Probado SÍ: 12 · NO: 1 · NO VERIFICADO: 0 · N/A: 14 (total 27). El punto en NO es de severidad media (límite de GitHub Pages) y no bloquea.
 
 ---
