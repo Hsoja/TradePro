@@ -111,7 +111,7 @@ export const newsTimeline = (displayMode: "regular" | "compact" = "regular") =>
     ...BRAND,
     feedMode: "all_symbols",
     displayMode,
-  });
+  }, "en"); // TradingView's timeline shows an error page with locale "es"
 
 export const economicCalendar = () =>
   widgetUrl("events", {
