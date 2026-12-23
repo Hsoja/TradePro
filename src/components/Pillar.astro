@@ -1,0 +1,25 @@
+---
+/** Marco común de cada bloque: título, "Cómo leer esto", contenido, fuente y aviso de retraso. */
+import { dayLabel } from "../lib/daily";
+import { VERIFIED_ON } from "../data/daily";
+interface Props {
+  n: number;
+  title: string;
+  how: string;
+  live?: boolean;
+  checked?: boolean;
+}
+const { n, title, how, live = false, checked = false } = Astro.props;
+---
+
+<section id={`pilar-${n}`} class="pillar shell" aria-labelledby={`pilar-${n}-title`}>
+  <h2 id={`pilar-${n}-title`} class="title">{title}</h2>
+  <p class="how"><strong>Cómo leer esto:</strong> {how}</p>
+  <slot />
+  {(live || checked) && (
+    <p class="stamp">
+      {checked && <span>Datos escritos: revisados a mano el {dayLabel(VERIFIED_ON)}. </span>}
+      {live && <span>Precios: dato de mercado de TradingView, se actualiza solo mientras la página está abierta; según la bolsa puede llegar en vivo o con retraso. Verde = subió y rojo = bajó, comparado con el cierre anterior.</span>}
+    </p>
+  )}
+</section>

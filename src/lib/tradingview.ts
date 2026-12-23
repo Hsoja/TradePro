@@ -41,7 +41,7 @@ export const IFRAME_SANDBOX =
   "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox";
 
 export const BRAND = {
-  colorTheme: "dark",
+  colorTheme: "light",
   isTransparent: true,
 } as const;
 
@@ -60,7 +60,7 @@ function collectSymbols(value: unknown, found: string[] = []): string[] {
   return found;
 }
 
-export function widgetUrl(widget: WidgetId, config: WidgetConfig, locale = "en"): string {
+export function widgetUrl(widget: WidgetId, config: WidgetConfig, locale = "es"): string {
   if (!(WIDGETS as readonly string[]).includes(widget)) {
     throw new Error(`Unknown TradingView widget: ${widget}`);
   }
@@ -93,10 +93,10 @@ export const advancedChart = (symbol: string, interval = "D") =>
     symbol,
     interval,
     timezone: "Etc/UTC",
-    theme: "dark",
+    theme: "light",
     style: "1",
-    backgroundColor: "rgba(18, 11, 8, 1)",
-    gridColor: "rgba(255, 170, 120, 0.06)",
+    backgroundColor: "rgba(255, 255, 255, 1)",
+    gridColor: "rgba(20, 70, 130, 0.08)",
     allow_symbol_change: true,
     hide_side_toolbar: false,
     save_image: false,
@@ -117,7 +117,7 @@ export const economicCalendar = () =>
   widgetUrl("events", {
     ...BRAND,
     importanceFilter: "0,1",
-    countryFilter: "us,ca,eu,gb,cn,jp,de",
+    countryFilter: "us,ca,mx,eu,gb,cn,jp,de",
   });
 
 export const marketQuotes = (groups: { name: string; symbols: { symbol: string; title: string }[] }[]) =>
@@ -137,15 +137,15 @@ export const marketOverview = (tabs: { title: string; symbols: { symbol: string;
     showChart: true,
     showSymbolLogo: true,
     showFloatingTooltip: true,
-    plotLineColorGrowing: "rgba(198, 224, 58, 1)",
-    plotLineColorFalling: "rgba(255, 107, 107, 1)",
-    gridLineColor: "rgba(255, 170, 120, 0)",
-    scaleFontColor: "rgba(140, 147, 181, 1)",
-    belowLineFillColorGrowing: "rgba(198, 224, 58, 0.12)",
-    belowLineFillColorFalling: "rgba(255, 107, 107, 0.12)",
-    belowLineFillColorGrowingBottom: "rgba(198, 224, 58, 0)",
-    belowLineFillColorFallingBottom: "rgba(255, 107, 107, 0)",
-    symbolActiveColor: "rgba(255, 106, 26, 0.12)",
+    plotLineColorGrowing: "rgba(20, 108, 46, 1)",
+    plotLineColorFalling: "rgba(180, 35, 24, 1)",
+    gridLineColor: "rgba(20, 70, 130, 0)",
+    scaleFontColor: "rgba(61, 74, 92, 1)",
+    belowLineFillColorGrowing: "rgba(20, 108, 46, 0.12)",
+    belowLineFillColorFalling: "rgba(180, 35, 24, 0.12)",
+    belowLineFillColorGrowingBottom: "rgba(20, 108, 46, 0)",
+    belowLineFillColorFallingBottom: "rgba(180, 35, 24, 0)",
+    symbolActiveColor: "rgba(21, 101, 192, 0.12)",
     tabs: tabs.map((t) => ({
       title: t.title,
       symbols: t.symbols.map((s) => ({ s: s.symbol, d: s.title })),
@@ -154,7 +154,7 @@ export const marketOverview = (tabs: { title: string; symbols: { symbol: string;
 
 export const stockHeatmap = (dataSource = "SPX500") =>
   widgetUrl("stock-heatmap", {
-    colorTheme: "dark",
+    colorTheme: "light",
     isTransparent: true,
     dataSource,
     blockSize: "market_cap_basic",
@@ -169,7 +169,7 @@ export const stockHeatmap = (dataSource = "SPX500") =>
 
 export const cryptoHeatmap = () =>
   widgetUrl("crypto-coins-heatmap", {
-    colorTheme: "dark",
+    colorTheme: "light",
     isTransparent: true,
     dataSource: "Crypto",
     blockSize: "market_cap_calc",
@@ -195,11 +195,11 @@ export const topMovers = (exchange = "US") =>
     showChart: true,
     showSymbolLogo: true,
     showFloatingTooltip: false,
-    plotLineColorGrowing: "rgba(198, 224, 58, 1)",
-    plotLineColorFalling: "rgba(255, 107, 107, 1)",
-    gridLineColor: "rgba(255, 170, 120, 0)",
-    scaleFontColor: "rgba(140, 147, 181, 1)",
-    symbolActiveColor: "rgba(255, 106, 26, 0.12)",
+    plotLineColorGrowing: "rgba(20, 108, 46, 1)",
+    plotLineColorFalling: "rgba(180, 35, 24, 1)",
+    gridLineColor: "rgba(20, 70, 130, 0)",
+    scaleFontColor: "rgba(61, 74, 92, 1)",
+    symbolActiveColor: "rgba(21, 101, 192, 0.12)",
   });
 
 // ---------------------------------------------------------------- company analysis
@@ -213,14 +213,14 @@ export const financials = (symbol: string) => widgetUrl("financials", { ...BRAND
 export const technicalAnalysis = (symbol: string) =>
   widgetUrl("technical-analysis", { ...BRAND, symbol, interval: "1D", showIntervalTabs: true });
 
-/** Large orange area chart used on the home dashboard. */
+/** Large blue area chart used on the home dashboard. */
 export const areaChart = (symbol: string) =>
   widgetUrl("mini-symbol-overview", {
     ...BRAND,
     symbol,
     dateRange: "1D",
     chartOnly: false,
-    trendLineColor: "rgba(255, 106, 26, 1)",
-    underLineColor: "rgba(255, 106, 26, 0.45)",
-    underLineBottomColor: "rgba(255, 106, 26, 0)",
+    trendLineColor: "rgba(21, 101, 192, 1)",
+    underLineColor: "rgba(21, 101, 192, 0.3)",
+    underLineBottomColor: "rgba(21, 101, 192, 0)",
   });

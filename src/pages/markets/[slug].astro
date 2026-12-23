@@ -24,21 +24,21 @@ const heatmap =
   market.heatmap === "stocks" ? stockHeatmap() : market.heatmap === "crypto" ? cryptoHeatmap() : market.heatmap === "forex" ? forexCrossRates() : null;
 ---
 
-<Base title={`${market.name} news and prices | TradePro`} description={market.summary}>
+<Base title={`${market.name}: precios y noticias | TradePro`} description={market.summary}>
   <section class="page-head shell">
-    <a class="back-link small" href={href("/markets/")}>All markets</a>
+    <a class="back-link small" href={href("/markets/")}>Todos los mercados</a>
     <h1 class="title-lg">{market.name}</h1>
     <p class="lede">{market.summary}</p>
-    <p class="watch"><strong>What moves it:</strong> {market.watch}</p>
+    <p class="watch"><strong>Qué lo mueve:</strong> {market.watch}</p>
   </section>
 
   <section class="shell section-tight" aria-labelledby="chart-heading">
-    <Help title="New here? How to read the chart">Each candle is one period (one day by default). Green closed higher than it opened, red closed lower. Pick a name below to switch the chart, and zoom out before judging a move.</Help>
+    <Help title="¿Primera vez? Cómo leer el gráfico">Cada barra (vela) es un día. Verde: cerró más arriba de donde abrió; roja: más abajo. Elige un nombre abajo para cambiar el gráfico.</Help>
     <div class="panel">
       <div class="panel-head">
-        <h2 id="chart-heading" class="label-lg"><span id="chart-name" translate="no">{market.lead.title}</span> chart</h2>
+        <h2 id="chart-heading" class="label-lg"><span id="chart-name" translate="no">{market.lead.title}</span> (gráfico)</h2>
       </div>
-      <div class="chips" data-symbols="market-chart" data-label="chart-name" aria-label="Choose a symbol">
+      <div class="chips" data-symbols="market-chart" data-label="chart-name" aria-label="Elegir mercado">
         {
           market.symbols.map((s, i) => (
             <button type="button" class="chip" data-url={advancedChart(s.symbol)} data-name={s.title} aria-pressed={i === 0 ? "true" : "false"}>
@@ -48,7 +48,7 @@ const heatmap =
         }
       </div>
       <div id="market-chart">
-        <TvWidget url={advancedChart(market.lead.symbol)} title={`${market.lead.title} live chart`} size="xl" eager />
+        <TvWidget url={advancedChart(market.lead.symbol)} title={`Gráfico de ${market.lead.title}`} size="xl" eager />
       </div>
     </div>
   </section>
@@ -56,12 +56,12 @@ const heatmap =
   <section class="section shell" aria-labelledby="news-heading">
     <div class="grid-2-1">
       <div class="panel">
-        <div class="panel-head"><h2 id="news-heading" class="label-lg">Latest market headlines</h2><a class="text-link small" href={href("/news/")}>All news</a></div>
-        <TvWidget url={newsTimeline()} title="Latest market headlines" size="lg" />
+        <div class="panel-head"><h2 id="news-heading" class="label-lg">Titulares (en inglés)</h2><a class="text-link small" href={href("/news/")}>Todas las noticias</a></div>
+        <TvWidget url={newsTimeline()} title="Titulares del mercado" size="lg" />
       </div>
       <div class="panel">
-        <div class="panel-head"><h2 class="label-lg">Quotes</h2></div>
-        <TvWidget url={marketQuotes([{ name: market.short, symbols: market.symbols }])} title={`${market.name} quotes`} size="lg" />
+        <div class="panel-head"><h2 class="label-lg">Precios</h2></div>
+        <TvWidget url={marketQuotes([{ name: market.short, symbols: market.symbols }])} title={`Precios: ${market.name}`} size="lg" />
       </div>
     </div>
   </section>
@@ -69,17 +69,17 @@ const heatmap =
   {
     (heatmap || market.movers) && (
       <section class="section shell" aria-labelledby="breadth-heading">
-        <h2 id="breadth-heading" class="title">{market.heatmap === "forex" ? "Cross rates" : "Market breadth"}</h2>
+        <h2 id="breadth-heading" class="title">{market.heatmap === "forex" ? "Cambios entre monedas" : "Cómo va el grupo"}</h2>
         <div class={market.movers && heatmap ? "grid-2-1" : ""}>
           {heatmap && (
             <div class="panel">
-              <TvWidget url={heatmap} title={`${market.name} ${market.heatmap === "forex" ? "cross rates" : "heatmap"}`} size="xl" />
+              <TvWidget url={heatmap} title={`Mapa: ${market.name}`} size="xl" />
             </div>
           )}
           {market.movers && (
             <div class="panel">
-              <div class="panel-head"><h3 class="label-lg">Top movers</h3></div>
-              <TvWidget url={topMovers("US")} title="Top US stock movers" size="xl" />
+              <div class="panel-head"><h3 class="label-lg">Las que más se mueven</h3></div>
+              <TvWidget url={topMovers("US")} title="Acciones que más se mueven" size="xl" />
             </div>
           )}
         </div>
@@ -87,8 +87,8 @@ const heatmap =
     )
   }
 
-  <nav class="section shell" aria-label="Other markets">
-    <h2 class="title">Other markets</h2>
+  <nav class="section shell" aria-label="Otros mercados">
+    <h2 class="title">Otros mercados</h2>
     <ul class="chips chips-links">
       {others.map((m) => <li><a class="chip" href={href(`/markets/${m.slug}/`)}>{m.short}</a></li>)}
     </ul>

@@ -6,6 +6,7 @@ import { WIDGET_HOST } from "../lib/tradingview";
 import { formatDuration, sessionStatus, type Session } from "../lib/sessions";
 import { setupAnalyzer } from "./analyzer";
 import { setupPortfolio } from "./portfolio";
+import { setupDaily } from "./daily";
 import { startTrendField } from "./trend-field";
 
 const SAFE_PREFIX = `${WIDGET_HOST}/embed-widget/`;
@@ -122,7 +123,7 @@ function setupSymbolSwitcher() {
         // iframe, so swap in a fresh element (same sandbox and attributes) instead.
         const next = current.cloneNode(false) as HTMLIFrameElement;
         next.removeAttribute("data-src");
-        next.title = `${button.dataset.name ?? "Symbol"} live chart`;
+        next.title = `Gráfico de ${button.dataset.name ?? "mercado"}`;
         const box = current.parentElement;
         box?.classList.add("is-loading");
         next.addEventListener("load", () => box?.classList.remove("is-loading"), { once: true });
@@ -168,11 +169,11 @@ function setupSessions() {
 }
 
 function setupClock() {
-  const clock = document.querySelector("[data-utc-clock]");
+  const clock = document.querySelector("[data-toronto-clock]");
   if (!clock) return;
   const tick = () => {
-    clock.textContent = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "UTC",
+    clock.textContent = new Intl.DateTimeFormat("es", {
+      timeZone: "America/Toronto",
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit",
@@ -204,6 +205,7 @@ function init() {
   setupChecklist();
   setupAnalyzer();
   setupPortfolio();
+  setupDaily();
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

@@ -4,7 +4,7 @@ import TvWidget from "../../components/TvWidget.astro";
 import Help from "../../components/Help.astro";
 import Checklist from "../../components/Checklist.astro";
 import { COMPANIES, type Company } from "../../data/companies";
-import { advancedChart, companyProfile, financials, newsTimeline, symbolInfo, technicalAnalysis } from "../../lib/tradingview";
+import { advancedChart, companyProfile, financials, newsTimeline, symbolInfo } from "../../lib/tradingview";
 import { href } from "../../lib/url";
 
 export function getStaticPaths() {
@@ -14,44 +14,41 @@ export function getStaticPaths() {
 const { company } = Astro.props as { company: Company };
 ---
 
-<Base title={`${company.title} analysis | TradePro`} description={`${company.title}: business, financials, price trend and thesis checklist.`}>
+<Base title={`Análisis de ${company.title} | TradePro`} description={`${company.title}: negocio, números, precio y preguntas.`}>
   <section class="page-head shell">
-    <a class="back-link small" href={href("/analyze/")}>All companies</a>
+    <a class="back-link small" href={href("/analyze/")}>Todas las empresas</a>
     <h1 class="title-lg" translate="no">{company.title}</h1>
   </section>
 
   <section class="shell section-tight">
-    <div class="panel"><TvWidget url={symbolInfo(company.symbol)} title={`${company.title} price summary`} size="sm" eager /></div>
+    <div class="panel"><TvWidget url={symbolInfo(company.symbol)} title={`Precio de ${company.title}`} size="sm" eager /></div>
   </section>
 
   <section class="section shell">
-    <h2 class="title">What it does</h2>
-    <div class="panel gap-top"><TvWidget url={companyProfile(company.symbol)} title={`${company.title} company profile`} size="md" /></div>
+    <h2 class="title">Qué hace</h2>
+    <div class="panel gap-top"><TvWidget url={companyProfile(company.symbol)} title={`Perfil de ${company.title}`} size="md" /></div>
   </section>
 
   <section class="section shell">
-    <h2 class="title">Financial health</h2>
-    <Help title="Which numbers to look at first">Revenue (sales), net income (profit), free cash flow (cash left after investment) and total debt. Look at the direction over several years, not one quarter.</Help>
-    <div class="panel"><TvWidget url={financials(company.symbol)} title={`${company.title} financial statements`} size="xxl" /></div>
+    <h2 class="title">Salud de sus números</h2>
+    <Help title="Qué números mirar primero">Ingresos (ventas), ganancia neta, flujo de caja libre (dinero que queda después de invertir) y deuda total. Mira la dirección de varios años, no de un solo trimestre.</Help>
+    <div class="panel"><TvWidget url={financials(company.symbol)} title={`Estados financieros de ${company.title}`} size="xxl" /></div>
   </section>
 
   <section class="section shell">
-    <h2 class="title">Price trend</h2>
-    <Help title="What the gauge means">The technical gauge summarizes recent price indicators. It says nothing about the quality of the business, and its "buy" or "sell" labels come from TradingView, not from TradePro.</Help>
-    <div class="grid-2-1">
-      <div class="panel"><TvWidget url={advancedChart(company.symbol)} title={`${company.title} live chart`} size="lg" /></div>
-      <div class="panel"><TvWidget url={technicalAnalysis(company.symbol)} title={`${company.title} technical summary`} size="lg" /></div>
-    </div>
+    <h2 class="title">Cómo se ha movido el precio</h2>
+    <Help title="Cómo leer esto">Cada barra es un día. El gráfico muestra lo que ya pasó; no dice si el negocio es bueno ni predice el futuro.</Help>
+    <div class="panel"><TvWidget url={advancedChart(company.symbol)} title={`Gráfico de ${company.title}`} size="lg" /></div>
   </section>
 
   <section class="section shell">
-    <h2 class="title">News</h2>
-    <p class="muted">The feed below covers the whole market. For this company's own headlines, open <a href={`https://www.tradingview.com/symbols/${company.symbol.replace(":", "-")}/news/`} target="_blank" rel="noopener noreferrer">{company.title} news on TradingView</a>.</p>
-    <div class="panel gap-top"><TvWidget url={newsTimeline()} title="Top market stories" size="lg" /></div>
+    <h2 class="title">Noticias</h2>
+    <p class="muted">Los titulares de abajo son de todo el mercado. Para los de esta empresa abre <a href={`https://www.tradingview.com/symbols/${company.symbol.replace(":", "-")}/news/`} target="_blank" rel="noopener noreferrer">noticias de {company.title} en TradingView</a>.</p>
+    <div class="panel gap-top"><TvWidget url={newsTimeline()} title="Titulares del mercado" size="lg" /></div>
   </section>
 
   <section class="section shell">
-    <div class="section-head"><h2 class="title">Your thesis on {company.title}</h2></div>
+    <div class="section-head"><h2 class="title">Tu idea sobre {company.title}</h2></div>
     <Checklist />
   </section>
 </Base>

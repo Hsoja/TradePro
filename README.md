@@ -28,6 +28,10 @@ TradePro collects the top market stories, live quotes, interactive charts, heatm
 | --- | --- |
 | ![Stocks page with a live NVIDIA chart and symbol chips](docs/screenshots/market.jpg) | ![Economic calendar with this week's releases and a reading guide](docs/screenshots/calendar.jpg) |
 
+## Daily data
+
+The written data on the home page (daily summary, calendar, central banks, bonds, macro table and news) lives in [`src/data/daily.ts`](src/data/daily.ts) and is updated by hand, with a source link for each item. Items past their expiry date show "No verificado todavía" instead of old figures. The interface is in Spanish.
+
 ## Tech stack
 
 | Layer | Technologies |

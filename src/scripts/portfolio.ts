@@ -2,7 +2,7 @@
 import { rebalance, usd, type Row } from "../lib/rebalance";
 
 const sign = (n: number) => `${n >= 0 ? "+" : "-"}${Math.abs(n).toFixed(1)} pts`;
-const verbs: Record<Row["action"], string> = { comprar: "Comprar", vender: "Vender", mantener: "Mantener" };
+const verbs: Record<Row["action"], string> = { comprar: "Falta", vender: "Sobra", mantener: "En meta" };
 
 export function setupPortfolio() {
   const root = document.querySelector<HTMLElement>("[data-portfolio]");
@@ -33,7 +33,7 @@ export function setupPortfolio() {
     table.hidden = false;
     total.textContent = `Total: ${usd(result.totalCents)}`;
     alert.hidden = !result.alert;
-    alert.textContent = `Tu portafolio se movió ${result.totalDriftPct.toFixed(1)}% de tu meta, ¿quieres rebalancear?`;
+    alert.textContent = `${edited ? "" : "Ejemplo simulado: "}Tu portafolio se movió ${result.totalDriftPct.toFixed(1)}% de tu meta, ¿quieres rebalancear?`;
     result.rows.forEach((r) => {
       const out = root.querySelector<HTMLElement>(`[data-out="${r.symbol}"]`);
       if (!out) return;

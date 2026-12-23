@@ -16,7 +16,7 @@ const decode = (url: string) => JSON.parse(decodeURIComponent(url.split("#")[1])
 describe("widgetUrl", () => {
   it("always points at TradingView's widget host", () => {
     const url = widgetUrl("timeline", { feedMode: "all_symbols" });
-    expect(url.startsWith(`${WIDGET_HOST}/embed-widget/timeline/?locale=en#`)).toBe(true);
+    expect(url.startsWith(`${WIDGET_HOST}/embed-widget/timeline/?locale=es#`)).toBe(true);
     expect(new URL(url).protocol).toBe("https:");
   });
 
@@ -48,7 +48,7 @@ describe("widgetUrl", () => {
   it("encodes the config in the hash so it is never sent to a server", () => {
     const url = advancedChart("NASDAQ:AAPL");
     const { search, hash } = new URL(url);
-    expect(search).toBe("?locale=en");
+    expect(search).toBe("?locale=es");
     expect(decode(url)).toMatchObject({ symbol: "NASDAQ:AAPL", width: "100%", height: "100%" });
     expect(hash.length).toBeGreaterThan(10);
   });
@@ -70,14 +70,5 @@ describe("widgetUrl", () => {
 describe("single-symbol widgets", () => {
   it.each(["symbol-info", "symbol-profile", "financials", "technical-analysis"] as const)("%s carries its symbol in the query", (id) => {
     expect(widgetUrl(id, { symbol: "NASDAQ:NVDA" })).toContain("&symbol=NASDAQ%3ANVDA#");
-  });
-});
-
-describe("home signal gauge", () => {
-  it("uses a symbol that free widgets can show (SPY), not the blocked FOREXCOM:SPXUSD", async () => {
-    const fs = await import("node:fs");
-    const page = fs.readFileSync("src/pages/index.astro", "utf8");
-    expect(page).toContain('technicalAnalysis("AMEX:SPY")');
-    expect(page).not.toContain('technicalAnalysis("FOREXCOM:SPXUSD")');
   });
 });

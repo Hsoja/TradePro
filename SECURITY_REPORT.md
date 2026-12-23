@@ -1,5 +1,54 @@
 # Security report
 
+## 2026-12-22: página diaria en español (rama `feat/pagina-diaria`)
+
+MODO A (solo sitio estático). Datos que toca: textos y cifras públicas escritas a mano (`src/data/daily.ts`) y lo que la persona escribe en portafolio, evaluador y lista (no sale del navegador). Riesgos: texto del usuario pintado como HTML, enlaces externos nuevos, cifras viejas presentadas como actuales.
+
+**Veredicto: 🟡 aprobado con riesgos.** Sin hallazgos altos abiertos. No se fusiona a `main` sin la aprobación de la dueña.
+
+| Comprobación | Resultado |
+|---|---|
+| `npm test` | 61 pruebas, todas pasan |
+| `npm run build` + `check:dist` | Correcto, 42 páginas, 1 script |
+| `npm audit --audit-level=high` | 0 vulnerabilidades (ver S1) |
+| gitleaks 8.21.2, historial completo | Sin filtraciones |
+| `scripts/scan_exposed_files.sh` | Correcto |
+| Chromium 360, 390 y 1280 px | Sin errores de script, sin desplazamiento horizontal, nada en `localStorage`, `sessionStorage` ni cookies |
+| axe-core WCAG 2.1 A y AA (portada, `analyze/aapl`, `legal`; 390 y 1280 px; sin el interior de los iframes) | 0 infracciones |
+| Recuadros de TradingView en vivo (índices, divisas, oro, bitcoin) | Cargan |
+| OWASP ZAP, Semgrep | **No verificado** |
+
+| ID | Severidad | Hallazgo | Estado |
+|---|---|---|---|
+| S1 | Alta (solo al construir) | `domutils` y `css-what` vulnerables, traídos por `astro` > `svgo` (ya estaban en `main`; no llegan al navegador) | Corregido con `overrides` en `package.json` (`css-select` 7, `css-what` 8). Quitar cuando `svgo` los actualice |
+
+Cambios de control: `check-dist` permite enlaces (no cargas) a las fuentes citadas: federalreserve.gov, bankofcanada.ca, banxico.org.mx, bls.gov, bea.gov, census.gov, statcan.gc.ca, inegi.org.mx, finance.yahoo.com, fool.com, nationthailand.com e investing.com. Sin APIs, claves, backend, formularios ni scripts de dominios nuevos; la CSP no cambia.
+
+Riesgos abiertos: los datos de `src/data/daily.ts` se actualizan a mano (la página marca "No verificado todavía" cuando vencen); algunas fuentes son de prensa y no oficiales (AP vía Yahoo, The Motley Fool, The Nation, Investing.com); el reloj del visitante decide cuándo vencen.
+
+### Checklist de 27 puntos (MODO A)
+
+- [x] 02 Llaves fuera del navegador (C) | SÍ | `tests/security.test.ts`, `check:dist`
+- [x] 04 HTTPS (A) | SÍ | prueba de fuentes `https` en `tests/daily.test.ts`, `check:dist`
+- [x] 06 Validación (A) | SÍ | `TICKER_RE` en `tests/daily.test.ts`, `tests/portfolio.test.ts`
+- [x] 07 XSS (A) | SÍ | navegador: marcado en la lista se rechaza; solo `textContent`
+- [x] 11 Variables de entorno (C) | SÍ | no hay secretos ni variables `PUBLIC_*`
+- [ ] 14 Cabeceras (M) | NO | CSP por `<meta>` sí; GitHub Pages no envía HSTS propio configurable, `X-Frame-Options` ni `frame-ancestors`
+- [x] 21 Dependencias (M) | SÍ | `npm audit`: 0
+- [x] 22 Paquetes sin uso (M) | SÍ | no se agregó ninguno
+- [x] 23 Archivos expuestos (A) | SÍ | `dist/` servido en local: `/.env`, `.env.backup`, `db.sql`, `/.git/config` dan 404; en el sitio publicado no se probó
+- [x] 24 Historial de Git (C) | SÍ | gitleaks sin hallazgos
+- [x] 25 Llave comprometida (C) | SÍ | no hay ninguna llave que revocar: gitleaks sobre todo el historial sin hallazgos
+- [x] 26 Revisión a fondo (A) | SÍ | diff: sin `innerHTML`, `eval`, `fetch`, almacenamiento, formularios ni red nueva
+- [x] 27 Pruebas e informe (A) | SÍ | esta sección
+- N/A (MODO A): 01, 03, 05, 08, 09, 10, 12, 13, 15, 16, 17, 18, 19, 20
+
+**Conteo:** Probado SÍ: 12 · NO: 1 · NO VERIFICADO: 0 · N/A: 14 (total 27). El punto en NO es de severidad media (límite de GitHub Pages) y no bloquea.
+
+---
+
+## Informes anteriores
+
 **Date:** 2026-11-05 · **Branch:** `feat/news-portal` · **Scope:** full rebuild of the site, dependencies, CI and the Git history of the public repository.
 
 **Verdict: 🟢 Approved.** No high or medium findings are open. Residual risks are low and documented below.
