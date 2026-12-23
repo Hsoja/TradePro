@@ -51,6 +51,8 @@ Riesgos abiertos: los datos de `src/data/daily.ts` se actualizan a mano (la pág
 
 ---
 
+**Cloudflare Pages (2026-12-22):** en https://hsoja-tradepro.pages.dev (commit 86910a0) el punto 14 sí se cumple: `curl -I` muestra CSP, HSTS, `X-Frame-Options: DENY` y `nosniff`; `/.env`, `/.env.backup`, `/db.sql` y `/.git/config` dan 404. La copia de GitHub Pages sigue sin esas cabeceras.
+
 ## Informes anteriores
 
 **Date:** 2026-11-05 · **Branch:** `feat/news-portal` · **Scope:** full rebuild of the site, dependencies, CI and the Git history of the public repository.

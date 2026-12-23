@@ -4,7 +4,7 @@
 
 TradePro collects the top market stories, live quotes, interactive charts, heatmaps and the economic calendar in a single fast, static site. All live data comes from [TradingView](https://www.tradingview.com/)'s public widgets, embedded in sandboxed iframes, so the site needs no API keys, no backend and no user accounts.
 
-🔗 **Live site:** https://hsoja.github.io/TradePro/
+🔗 **Live site:** https://hsoja-tradepro.pages.dev/ (Cloudflare Pages, with security headers) · mirror: https://hsoja.github.io/TradePro/
 
 > 📰 TradePro is an information site, not a trading platform. It doesn't hold money, place orders or give financial advice.
 
