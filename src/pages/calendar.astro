@@ -4,33 +4,33 @@ import TvWidget from "../components/TvWidget.astro";
 import { economicCalendar } from "../lib/tradingview";
 ---
 
-<Base title="Economic calendar | TradePro" description="Upcoming rate decisions, jobs reports and inflation data that move markets.">
+<Base title="Calendario económico | TradePro" description="Decisiones de tasas, empleo e inflación que mueven los mercados.">
   <section class="page-head shell">
-    <h1 class="title-lg">Economic calendar</h1>
-    <p class="lede">Medium and high-impact releases for the US, Canada, the euro area, the UK, Germany, China and Japan. Times are shown in your time zone.</p>
+    <h1 class="title-lg">Calendario económico</h1>
+    <p class="lede">Datos de importancia media y alta de EE. UU., Canadá, México, Europa, Reino Unido, China y Japón. Las horas salen en tu zona horaria. Algunos nombres de datos vienen en inglés.</p>
   </section>
   <section class="shell section-tight">
     <div class="grid-2-1">
       <div class="panel">
-        <TvWidget url={economicCalendar()} title="Economic calendar" size="xxl" eager />
+        <TvWidget url={economicCalendar()} title="Calendario económico" size="xxl" eager />
       </div>
       <aside class="panel guide" aria-labelledby="guide-heading">
-        <h2 id="guide-heading" class="label-lg">How to read it</h2>
+        <h2 id="guide-heading" class="label-lg">Cómo leer esto</h2>
         <dl>
-          <dt>Actual</dt>
-          <dd>The number just released.</dd>
-          <dt>Forecast</dt>
-          <dd>What economists expected. Markets react to the gap between the two, not the number itself.</dd>
-          <dt>Prior</dt>
-          <dd>The previous reading, sometimes revised.</dd>
+          <dt>Actual (real)</dt>
+          <dd>El número que acaba de salir.</dd>
+          <dt>Forecast (esperado)</dt>
+          <dd>Lo que se esperaba. El mercado reacciona a la diferencia entre los dos.</dd>
+          <dt>Prior (anterior)</dt>
+          <dd>El dato anterior, a veces corregido.</dd>
         </dl>
-        <h3 class="label">Events that usually move markets</h3>
+        <h3 class="label">Datos que suelen mover los mercados</h3>
         <ul class="plain-list">
-          <li>Central bank rate decisions (Fed, ECB, Bank of Canada)</li>
-          <li>Consumer price index (inflation)</li>
-          <li>Non-farm payrolls and unemployment rate</li>
-          <li>GDP and retail sales</li>
-          <li>Purchasing managers' indices (PMI)</li>
+          <li>Decisiones de tasas de los bancos centrales</li>
+          <li>Inflación (cuánto suben los precios)</li>
+          <li>Empleo y desempleo</li>
+          <li>PIB (todo lo que produce un país) y ventas en tiendas</li>
+          <li>Encuestas a encargados de compras (PMI)</li>
         </ul>
       </aside>
     </div>

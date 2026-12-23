@@ -60,7 +60,7 @@ function collectSymbols(value: unknown, found: string[] = []): string[] {
   return found;
 }
 
-export function widgetUrl(widget: WidgetId, config: WidgetConfig, locale = "en"): string {
+export function widgetUrl(widget: WidgetId, config: WidgetConfig, locale = "es"): string {
   if (!(WIDGETS as readonly string[]).includes(widget)) {
     throw new Error(`Unknown TradingView widget: ${widget}`);
   }
@@ -117,7 +117,7 @@ export const economicCalendar = () =>
   widgetUrl("events", {
     ...BRAND,
     importanceFilter: "0,1",
-    countryFilter: "us,ca,eu,gb,cn,jp,de",
+    countryFilter: "us,ca,mx,eu,gb,cn,jp,de",
   });
 
 export const marketQuotes = (groups: { name: string; symbols: { symbol: string; title: string }[] }[]) =>

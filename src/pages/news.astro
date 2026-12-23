@@ -7,32 +7,32 @@ import { href } from "../lib/url";
 import { MARKETS } from "../data/markets";
 ---
 
-<Base title="Market news | TradePro" description="The top stories moving stocks, crypto, futures, commodities and forex, next to today's economic calendar.">
+<Base title="Noticias | TradePro" description="Titulares de los mercados junto al calendario económico.">
   <section class="page-head shell">
-    <p class="kicker"><span class="live-dot" aria-hidden="true"></span>Updated continuously</p>
-    <h1 class="title-lg">Market news</h1>
-    <p class="lede">TradingView's top stories across every market, next to the economic events scheduled to move prices. Headlines open on TradingView in a new tab.</p>
+    <p class="kicker"><span class="live-dot" aria-hidden="true"></span>Se actualiza solo</p>
+    <h1 class="title-lg">Noticias</h1>
+    <p class="lede">Titulares de TradingView (en inglés y sin clasificar) junto a los datos que vienen. Se abren en TradingView en otra pestaña.</p>
   </section>
 
   <section class="shell section-tight">
-    <Help title="How to read a headline">Ask three things: what happened, which companies or markets it affects, and whether it changes long-term earnings or is only short-term noise. Check the date, and confirm big claims with the company's own filing or a second source.</Help>
+    <Help title="Cómo leer un titular">Pregunta tres cosas: qué pasó, a qué empresas o mercados afecta y si cambia algo a largo plazo o es ruido. Mira la fecha y confirma lo importante con una segunda fuente.</Help>
     <div class="grid-2-1">
       <div class="panel">
-        <div class="panel-head"><h2 class="label-lg">Top stories</h2></div>
-        <TvWidget url={newsTimeline()} title="Top market stories" size="xxl" eager />
+        <div class="panel-head"><h2 class="label-lg">Titulares</h2></div>
+        <TvWidget url={newsTimeline()} title="Titulares del mercado" size="xxl" eager />
       </div>
       <div class="panel">
         <div class="panel-head">
-          <h2 class="label-lg">Coming up</h2>
-          <a class="text-link small" href={href("/calendar/")}>Full calendar</a>
+          <h2 class="label-lg">Lo que viene</h2>
+          <a class="text-link small" href={href("/calendar/")}>Calendario completo</a>
         </div>
-        <TvWidget url={economicCalendar()} title="Economic calendar" size="xxl" />
+        <TvWidget url={economicCalendar()} title="Calendario económico" size="xxl" />
       </div>
     </div>
   </section>
 
-  <nav class="section shell" aria-label="Markets">
-    <h2 class="title">Follow the story in each market</h2>
+  <nav class="section shell" aria-label="Mercados">
+    <h2 class="title">Cada mercado</h2>
     <ul class="chips chips-links">
       {MARKETS.map((m) => <li><a class="chip" href={href(`/markets/${m.slug}/`)}>{m.name}</a></li>)}
     </ul>

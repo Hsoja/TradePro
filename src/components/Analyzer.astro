@@ -12,14 +12,14 @@ const companies = Object.entries(data.companies);
 <section id="analizar" class="qa shell" lang="es" aria-labelledby="qa-title" data-analyzer>
   <p class="qa-step">Paso 1 de 2 · TradePro → Quant-lab</p>
   <h2 id="qa-title" class="title">¿Vale la pena seguir esta empresa?</h2>
-  <p>Hechos del informe anual, cálculos a la vista. Nunca te decimos que compres o vendas.</p>
+  <p>Hechos del informe anual, cálculos a la vista. Es para aprender, no para decirte qué hacer con tu dinero.</p>
 
   <Help title="¿Primera vez? Cómo leer esto">
     Piensa en un puesto de limonada. ¿Vende más que el año pasado? ¿Le queda algo de cada vaso? ¿Debe mucho? ¿Hay monedas de verdad en la caja? ¿Y cuánto te piden por ser dueño de un pedacito?
   </Help>
 
   <div class="qa-inputs">
-    <label>Ticker <input type="text" data-ticker maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="NVDA" /></label>
+    <label>Símbolo de la empresa (ticker) <input type="text" data-ticker maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="NVDA" /></label>
     <label>Tu precio (US$) <input type="number" data-price min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" /></label>
     <label>Tu horizonte
       <select data-years>

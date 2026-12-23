@@ -8,10 +8,10 @@ import { href } from "../../lib/url";
 const quotes = marketQuotes(MARKETS.map((m) => ({ name: m.short, symbols: m.symbols })));
 ---
 
-<Base title="Markets | TradePro" description="Live prices for indices, stocks, futures, crypto, commodities and forex.">
+<Base title="Mercados | TradePro" description="Precios de índices, acciones, futuros, cripto, materias primas y divisas.">
   <section class="page-head shell">
-    <h1 class="title-lg">Markets</h1>
-    <p class="lede">Every asset class we follow, with live quotes. Open one for its chart, heatmap and news.</p>
+    <h1 class="title-lg">Mercados</h1>
+    <p class="lede">Todo lo que seguimos. Abre uno para ver su gráfico, mapa y noticias.</p>
   </section>
 
   <section class="shell section-tight">
@@ -31,9 +31,9 @@ const quotes = marketQuotes(MARKETS.map((m) => ({ name: m.short, symbols: m.symb
   </section>
 
   <section class="section shell" aria-labelledby="quotes">
-    <h2 id="quotes" class="title">Live quotes</h2>
+    <h2 id="quotes" class="title">Precios del momento</h2>
     <div class="panel">
-      <TvWidget url={quotes} title="Live quotes by asset class" size="xl" />
+      <TvWidget url={quotes} title="Precios por tipo de mercado" size="xl" />
     </div>
   </section>
 </Base>

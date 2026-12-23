@@ -14,25 +14,25 @@ interface Props {
 }
 
 const {
-  title = "TradePro: market news and live prices",
-  description = "The headlines moving stocks, crypto, futures, commodities and currencies, with live prices and charts from TradingView.",
+  title = "TradePro: mercados explicados en simple",
+  description = "Precios, noticias y calendario de los mercados, explicados en español simple.",
 } = Astro.props;
 
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "") || "/";
 const nav = [
-  { label: "Start here", path: "/guide/" },
-  { label: "News", path: "/news/" },
-  { label: "Markets", path: "/markets/" },
-  { label: "Analyze", path: "/analyze/" },
-  { label: "Chart", path: "/chart/" },
-  { label: "Calendar", path: "/calendar/" },
-  { label: "About", path: "/about/" },
+  { label: "Para empezar", path: "/guide/" },
+  { label: "Noticias", path: "/news/" },
+  { label: "Mercados", path: "/markets/" },
+  { label: "Analizar", path: "/analyze/" },
+  { label: "Gráfico", path: "/chart/" },
+  { label: "Calendario", path: "/calendar/" },
+  { label: "Acerca de", path: "/about/" },
 ];
 const isActive = (p: string) => path === p || (p !== "/" && path.startsWith(p));
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,29 +48,29 @@ const isActive = (p: string) => path === p || (p !== "/" && path.startsWith(p));
   </head>
   <body>
     <canvas class="trend-field" data-trend-field aria-hidden="true"></canvas>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
 
     <div class="tape">
-      <TvWidget url={tickerTape(TAPE)} title="Live prices ticker" size="tape" eager />
-    </div>
+        <TvWidget url={tickerTape(TAPE)} title="Cinta de precios" size="tape" eager />
+      </div>
 
     <header class="site-header">
       <div class="shell header-row">
-        <a class="brand" href={href("/")} aria-label="TradePro home">
+        <a class="brand" href={href("/")} aria-label="TradePro, inicio">
           <Logo />
           <span class="brand-word">TradePro</span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
           <span class="nav-toggle-bars" aria-hidden="true"></span>
-          <span class="visually-hidden">Menu</span>
+          <span class="visually-hidden">Menú</span>
         </button>
-        <nav id="site-nav" class="site-nav" aria-label="Main">
+        <nav id="site-nav" class="site-nav" aria-label="Principal">
           {nav.map((item) => (
             <a href={href(item.path)} aria-current={isActive(item.path) ? "page" : undefined}>{item.label}</a>
           ))}
-          <span class="utc" title="Coordinated Universal Time">
+          <span class="utc" title="Hora de Toronto">
             <span class="live-dot" aria-hidden="true"></span>
-            <span class="mono" data-utc-clock>--:--:--</span> UTC
+            <span class="mono" data-toronto-clock>--:--:--</span> Toronto
           </span>
         </nav>
       </div>
@@ -83,21 +83,21 @@ const isActive = (p: string) => path === p || (p !== "/" && path.startsWith(p));
     <footer class="site-footer">
       <div class="shell footer-grid">
         <div class="footer-brand">
-          <a class="brand" href={href("/")} aria-label="TradePro home"><Logo /><span class="brand-word">TradePro</span></a>
-          <p>The news and numbers moving global markets, in one place. Built as a portfolio project.</p>
+          <a class="brand" href={href("/")} aria-label="TradePro, inicio"><Logo /><span class="brand-word">TradePro</span></a>
+          <p>Lo que pasa en los mercados del mundo, en un solo lugar. Proyecto de portafolio.</p>
         </div>
-        <nav aria-label="Markets">
-          <h2 class="footer-heading">Markets</h2>
+        <nav aria-label="Mercados">
+          <h2 class="footer-heading">Mercados</h2>
           {MARKETS.map((m) => <a href={href(`/markets/${m.slug}/`)}>{m.short}</a>)}
         </nav>
         <nav aria-label="TradePro">
           <h2 class="footer-heading">TradePro</h2>
-          <a href={href("/guide/")}>Start here</a>
-          <a href={href("/analyze/")}>Analyze a company</a>
-          <a href={href("/news/")}>Market news</a>
-          <a href={href("/calendar/")}>Economic calendar</a>
-          <a href={href("/about/")}>About this project</a>
-          <a href={href("/legal/")}>Disclaimer and privacy</a>
+          <a href={href("/guide/")}>Para empezar</a>
+          <a href={href("/analyze/")}>Analizar una empresa</a>
+          <a href={href("/news/")}>Noticias</a>
+          <a href={href("/calendar/")}>Calendario económico</a>
+          <a href={href("/about/")}>Acerca del proyecto</a>
+          <a href={href("/legal/")}>Aviso y privacidad</a>
         </nav>
       </div>
       <div class="shell">
@@ -106,9 +106,9 @@ const isActive = (p: string) => path === p || (p !== "/" && path.startsWith(p));
       <div class="shell footer-note">
         <p class="footer-disclaimer" lang="es">No es asesoría financiera. Esto es educación con hechos verificados y escenarios simulados etiquetados.</p>
         <p>
-          Prices, charts and headlines are provided by{" "}
+          Precios, gráficos y titulares vienen de{" "}
           <a href="https://www.tradingview.com/" rel="noopener noreferrer" target="_blank">TradingView</a>{" "}
-          and may be delayed. TradePro is for information only and is not financial advice.
+          y pueden tener retraso. TradePro es solo información.
         </p>
         <p>&copy; 2026 TradePro</p>
       </div>

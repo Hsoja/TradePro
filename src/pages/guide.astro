@@ -3,28 +3,28 @@ import Base from "../layouts/Base.astro";
 import { href } from "../lib/url";
 
 const steps = [
-  { n: "Step 1", t: "Check the mood", d: "See whether the main markets are up or down today.", p: "/", a: "Open the home page" },
-  { n: "Step 2", t: "Find out why", d: "Read the top stories behind the biggest moves.", p: "/news/", a: "Read the news" },
-  { n: "Step 3", t: "Look ahead", d: "Note the rate decisions, jobs and inflation reports coming up.", p: "/calendar/", a: "Open the calendar" },
-  { n: "Step 4", t: "Study a company", d: "Review the business, financials, price and risks.", p: "/analyze/", a: "Analyze a company" },
+  { n: "Paso 1", t: "Mira cómo va el día", d: "Lee las cuatro líneas de “Hoy en 1 minuto”.", p: "/", a: "Abrir la portada" },
+  { n: "Paso 2", t: "Entiende por qué", d: "Lee las noticias detrás de los movimientos grandes.", p: "/news/", a: "Ver noticias" },
+  { n: "Paso 3", t: "Mira lo que viene", d: "Anota las decisiones de tasas, empleo e inflación.", p: "/calendar/", a: "Abrir el calendario" },
+  { n: "Paso 4", t: "Estudia una empresa", d: "Revisa el negocio, sus números, el precio y los riesgos.", p: "/analyze/", a: "Analizar una empresa" },
 ];
 const terms = [
-  ["Stock", "A share of ownership in a company."],
-  ["Index", "One number that tracks a group of stocks, such as the S&P 500."],
-  ["Market cap", "Share price times number of shares: the market value of a company."],
-  ["P/E ratio", "Share price divided by earnings per share. Compare it between similar companies."],
-  ["Free cash flow", "Cash left after running the business and investing in it."],
-  ["Guidance", "What a company says it expects for coming quarters."],
-  ["Volatility", "How much and how fast a price moves."],
-  ["Futures", "Contracts to trade something later at a price agreed now."],
-  ["Forex", "The market where currencies are exchanged."],
+  ["Acción", "Un pedacito de la propiedad de una empresa."],
+  ["Índice", "Un número que sigue a un grupo de empresas, como el S&P 500."],
+  ["Valor de mercado", "Precio de la acción por el número de acciones: lo que vale la empresa en la bolsa."],
+  ["Precio / ganancia (P/E)", "El precio de la acción dividido entre la ganancia por acción. Sirve para comparar empresas parecidas."],
+  ["Flujo de caja libre", "El dinero que queda después de operar e invertir."],
+  ["Guía de la empresa", "Lo que la empresa dice que espera para los próximos meses."],
+  ["Volatilidad", "Cuánto y qué tan rápido se mueve un precio."],
+  ["Futuros", "Acuerdos para comprar o entregar algo después a un precio fijado hoy."],
+  ["Divisas (forex)", "El mercado donde se cambian monedas."],
 ];
 ---
 
-<Base title="Start here | TradePro" description="How to use TradePro, and the market words you need.">
+<Base title="Para empezar | TradePro" description="Cómo usar TradePro y las palabras que necesitas.">
   <section class="page-head shell">
-    <h1 class="title-lg">Start here</h1>
-    <p class="lede">New to markets? Follow these four steps. It is a simple daily routine, and you don't need an account.</p>
+    <h1 class="title-lg">Para empezar</h1>
+    <p class="lede">¿Nunca viste un mercado? Sigue estos cuatro pasos cada día. No necesitas cuenta.</p>
   </section>
   <section class="shell section-tight">
     <ol class="steps">
@@ -42,7 +42,7 @@ const terms = [
   </section>
   <section class="section shell" aria-labelledby="words">
     <div class="panel guide">
-      <h2 id="words" class="label-lg">Words you will see</h2>
+      <h2 id="words" class="label-lg">Palabras que vas a ver</h2>
       <dl>{terms.map(([t, d]) => (<><dt>{t}</dt><dd>{d}</dd></>))}</dl>
     </div>
   </section>

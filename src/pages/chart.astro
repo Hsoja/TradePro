@@ -8,15 +8,15 @@ import { advancedChart } from "../lib/tradingview";
 const picks = MARKETS.map((m) => m.lead);
 ---
 
-<Base title="Live chart | TradePro" description="A full TradingView chart for any stock, index, future, crypto or currency pair.">
+<Base title="Gráfico | TradePro" description="Gráfico de TradingView para acciones, índices, futuros, cripto o divisas.">
   <section class="page-head shell">
-    <h1 class="title-lg">Live chart</h1>
-    <p class="lede">Start from a benchmark below, or use the search box at the top left of the chart to open any symbol TradingView covers.</p>
+    <h1 class="title-lg">Gráfico</h1>
+    <p class="lede">Elige un mercado abajo o usa el buscador del gráfico para abrir otro símbolo.</p>
   </section>
   <section class="shell section-tight">
-    <Help title="New here? How to read the chart">Each candle is one day by default. Green closed higher than it opened, red closed lower. Change the time range at the top of the chart to see the longer trend.</Help>
+    <Help title="¿Primera vez? Cómo leer el gráfico">Cada barra (vela) es un día. Verde: cerró más arriba de donde abrió; roja: más abajo. Cambia el periodo arriba del gráfico para ver más tiempo.</Help>
     <div class="panel">
-      <div class="chips" data-symbols="main-chart" aria-label="Choose a symbol">
+      <div class="chips" data-symbols="main-chart" aria-label="Elegir mercado">
         {
           picks.map((s, i) => (
             <button type="button" class="chip" data-url={advancedChart(s.symbol)} data-name={s.title} aria-pressed={i === 0 ? "true" : "false"}>
@@ -26,7 +26,7 @@ const picks = MARKETS.map((m) => m.lead);
         }
       </div>
       <div id="main-chart">
-        <TvWidget url={advancedChart(picks[0].symbol)} title={`${picks[0].title} live chart`} size="xxl" eager />
+        <TvWidget url={advancedChart(picks[0].symbol)} title={`Gráfico de ${picks[0].title}`} size="xxl" eager />
       </div>
     </div>
   </section>
