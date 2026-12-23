@@ -1,4 +1,5 @@
 ---
+import Help from "../components/Help.astro";
 import Analyzer from "../components/Analyzer.astro";
 import Portfolio from "../components/Portfolio.astro";
 import Watchlist from "../components/Watchlist.astro";
@@ -55,11 +56,39 @@ const builtAt = new Intl.DateTimeFormat("es", { timeZone: "America/Toronto", dat
 const allSources = [...new Map(Object.values(sources).map((s) => [s.name, s])).values()];
 ---
 
-<Base title="TradePro: el mercado de hoy en 3 minutos" description="Qué pasó, por qué, qué viene hoy y si te afecta. Información en español simple, no es asesoría financiera." tape={false}>
-  <div class="shell">
-    <h1 class="visually-hidden">TradePro: el mercado de hoy explicado en simple</h1>
-    <SessionBoard />
-  </div>
+<Base title="TradePro: el mercado de hoy en 3 minutos" description="Qué pasó, por qué, qué viene hoy y si te afecta. Información en español simple, no es asesoría financiera.">
+  <nav class="quick shell" aria-label="Accesos rápidos">
+    <strong>Quiero</strong>
+    <a class="chip" href="#pilar-1">Hoy en 1 minuto</a>
+    <a class="chip" href="#analizar">Analizar empresa</a>
+    <a class="chip" href="#portafolio">Portafolio</a>
+    <a class="chip" href={href("/guide/")}>Lo básico</a>
+    <a class="chip" href={href("/news/")}>Noticias</a>
+    <a class="chip" href={href("/chart/")}>Gráfico</a>
+    <a class="chip" href={href("/calendar/")}>Calendario</a>
+  </nav>
+
+  <section class="hero shell">
+    <div class="hero-copy">
+      <p class="kicker"><span class="live-dot" aria-hidden="true"></span>Mercados en vivo</p>
+      <h1 class="display">TradePro</h1>
+      <p class="lede">Noticias y precios en vivo. Y ahora, qué significan para ti, con hechos verificados.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#analizar">Analizar una empresa</a>
+        <a class="btn btn-ghost" href="#portafolio">Ver mi portafolio</a>
+      </div>
+      <Help>El horario de cada bolsa te dice qué mercados están negociando ahora. Punto verde es abierta y rojo es cerrada; si está cerrada, sus precios no cambian.</Help>
+      <SessionBoard />
+    </div>
+
+    <section class="panel hero-news" aria-labelledby="top-stories">
+      <div class="panel-head">
+        <h2 id="top-stories" class="label-lg">Titulares principales</h2>
+        <a class="text-link small" href={href("/news/")}>Todas las noticias</a>
+      </div>
+      <TvWidget url={newsTimeline()} title="Titulares principales del mercado" size="fill" eager />
+    </section>
+  </section>
 
   <Pillar n={1} title="Hoy en 1 minuto" how="Cuatro líneas cortas. Lo no comprobado se dice." checked>
     <div class="panel today" data-summary-day={TODAY.day}>
@@ -141,7 +170,8 @@ const allSources = [...new Map(Object.values(sources).map((s) => [s.name, s])).v
     <div class="panel"><TvWidget url={regions} title="Índices del mundo por región" size="xl" eager /></div>
     <p class="muted small">México: el índice oficial (IPC) en puntos: {NOT_VERIFIED}; los widgets actuales no lo muestran. En su lugar ves el fondo EWW, que sigue a esa bolsa en dólares. Algunos índices vienen de un intermediario y pueden diferir un poco del oficial.</p>
 
-    <section class="panel dash-chart sub" aria-labelledby="dash-chart-title">
+    <div class="dash">
+    <section class="panel dash-chart" aria-labelledby="dash-chart-title">
       <div class="panel-head"><h3 id="dash-chart-title" class="label-lg">Gráfico de <span id="dash-name">{featured[0].title}</span></h3></div>
       <p class="how">La línea hacia arriba significa que el precio subió; hacia abajo, que bajó.</p>
       <div class="chips" data-symbols="dash-widget" data-label="dash-name" aria-label="Elegir mercado">
@@ -152,10 +182,12 @@ const allSources = [...new Map(Object.values(sources).map((s) => [s.name, s])).v
       <div id="dash-widget"><TvWidget url={areaChart(featured[0].symbol)} title={`Gráfico de ${featured[0].title}`} size="md" /></div>
     </section>
 
-    <details class="help more">
-      <summary>Tabla completa: índices, futuros, materias primas, divisas, bonos y cripto</summary>
+    <section class="panel" aria-labelledby="all-markets">
+      <h3 id="all-markets" class="label-lg">Resumen de mercados</h3>
+      <p class="muted small">Índices, futuros, materias primas, divisas, bonos y cripto en una tabla.</p>
       <TvWidget url={overview} title="Resumen de mercados" size="lg" />
-    </details>
+    </section>
+    </div>
 
     <h3 class="label-lg sub">Seguir un mercado</h3>
     <ul class="market-grid">

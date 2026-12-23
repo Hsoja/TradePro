@@ -11,13 +11,11 @@ import { CSP } from "../lib/security";
 interface Props {
   title?: string;
   description?: string;
-  tape?: boolean;
 }
 
 const {
   title = "TradePro: mercados explicados en simple",
   description = "Precios, noticias y calendario de los mercados, explicados en español simple.",
-  tape = true,
 } = Astro.props;
 
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "") || "/";
@@ -42,7 +40,7 @@ const isActive = (p: string) => path === p || (p !== "/" && path.startsWith(p));
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#050302" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -52,13 +50,11 @@ const isActive = (p: string) => path === p || (p !== "/" && path.startsWith(p));
     <canvas class="trend-field" data-trend-field aria-hidden="true"></canvas>
     <a class="skip-link" href="#main">Saltar al contenido</a>
 
-    {tape && (
-      <div class="tape">
+    <div class="tape">
         <TvWidget url={tickerTape(TAPE)} title="Cinta de precios" size="tape" eager />
       </div>
-    )}
 
-    <header class:list={["site-header", !tape && "no-tape"]}>
+    <header class="site-header">
       <div class="shell header-row">
         <a class="brand" href={href("/")} aria-label="TradePro, inicio">
           <Logo />

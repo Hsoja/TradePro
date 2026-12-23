@@ -4,6 +4,8 @@
 
 MODO A (solo sitio estático). Datos que toca: textos y cifras públicas escritas a mano (`src/data/daily.ts`) y lo que la persona escribe en portafolio, evaluador y lista (no sale del navegador). Riesgos: texto del usuario pintado como HTML, enlaces externos nuevos, cifras viejas presentadas como actuales.
 
+Actualización: a pedido de la dueña se restauró el diseño oscuro original; las funciones nuevas usan ese mismo estilo. Se repitieron pruebas, build, `check:dist`, `npm audit`, navegador y axe.
+
 **Veredicto: 🟡 aprobado con riesgos.** Sin hallazgos altos abiertos. No se fusiona a `main` sin la aprobación de la dueña.
 
 | Comprobación | Resultado |
