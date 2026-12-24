@@ -22,8 +22,13 @@ describe("fechas de la página diaria", () => {
     expect(inRange("2026-12-29", "2026-12-22", "semana")).toBe(false);
   });
   it("elige el evento importante que falta y ninguno cuando ya pasaron", () => {
-    expect(nextEvent(CALENDAR, at("2026-12-22T19:00:00-05:00"))?.importance).toBe("alta");
-    expect(nextEvent(CALENDAR, at("2027-01-05T12:00:00-05:00"))).toBeUndefined();
+    // Ejemplos fijos: la prueba no depende de los datos del día.
+    const events = [
+      { date: "2026-12-23", time: "07:00", importance: "media" as const },
+      { date: "2026-12-23", time: "08:30", importance: "alta" as const },
+    ];
+    expect(nextEvent(events, at("2026-12-22T19:00:00-05:00"))?.importance).toBe("alta");
+    expect(nextEvent(events, at("2027-01-05T12:00:00-05:00"))).toBeUndefined();
   });
   it("marca datos vencidos", () => {
     expect(isExpired("2026-12-24", at("2026-12-24T12:00:00-05:00"))).toBe(false);
