@@ -4,7 +4,7 @@
 
 TradePro collects the top market stories, live quotes, interactive charts, heatmaps and the economic calendar in a single fast, static site. All live data comes from [TradingView](https://www.tradingview.com/)'s public widgets, embedded in sandboxed iframes, so the site needs no API keys, no backend and no user accounts.
 
-🔗 **Live site:** https://hsoja-tradepro.pages.dev/ (Cloudflare Pages, with security headers) · mirror: https://hsoja.github.io/TradePro/
+🔗 **Live site:** https://hsoja-tradepro.pages.dev/ (Cloudflare Pages, with security headers). The old GitHub Pages address redirects there.
 
 > 📰 TradePro is an information site, not a trading platform. It doesn't hold money, place orders or give financial advice.
 
@@ -22,7 +22,7 @@ TradePro collects the top market stories, live quotes, interactive charts, heatm
 - ⚖️ **Portfolio rebalancer**: enter what you hold and what you want; it shows drift, a threshold alert and the exact amounts to buy or sell. All calculations run in the browser and nothing is stored.
 - 🧑‍🏫 **Plain-language help** ("New here?") on every section, and a note that the page is education, not financial advice.
 - ✨ **Animated background** of drifting price lines (lightweight canvas, paused in background tabs, still when reduced motion is on).
-- 🔐 **Private by design**: no accounts, forms, cookies or analytics; strict Content Security Policy; widgets isolated from the page.
+- 🔐 **Private by design**: no accounts, forms, cookies, analytics or browser storage; strict Content Security Policy; widgets isolated from the page.
 
 | Market page | Economic calendar |
 | --- | --- |
@@ -30,7 +30,7 @@ TradePro collects the top market stories, live quotes, interactive charts, heatm
 
 ## Daily data
 
-The written data on the home page (daily summary, calendar, central banks, bonds, macro table and news) lives in [`src/data/daily.ts`](src/data/daily.ts) and is updated by hand, with a source link for each item. Items past their expiry date show "No verificado todavía" instead of old figures. The interface is in Spanish.
+The written data on the home page (daily summary, calendar, central banks, bonds, macro table and news) lives in [`src/data/daily.ts`](src/data/daily.ts) (exchange holidays in [`src/data/holidays.ts`](src/data/holidays.ts)) and is updated by hand, with a source link for each item. Items past their expiry date show "No verificado todavía" instead of old figures. The interface is in Spanish.
 
 ## Tech stack
 
@@ -40,8 +40,8 @@ The written data on the home page (daily summary, calendar, central banks, bonds
 | Live data | TradingView embed widgets (news timeline, advanced chart, market overview, quotes, heatmaps, hotlists, economic calendar, ticker tape) |
 | Styling | Hand-written CSS design system, self-hosted Schibsted Grotesk and IBM Plex Mono fonts |
 | Animation | HTML canvas 2D, no libraries |
-| Testing & QA | Vitest (40 tests), post-build security scanner, npm audit, Gitleaks |
-| CI/CD | GitHub Actions with pinned action SHAs and read-only permissions, Dependabot, GitHub Pages |
+| Testing & QA | Vitest, post-build security scanner, npm audit, Gitleaks |
+| CI/CD | GitHub Actions with pinned action SHAs and read-only permissions, Dependabot, Cloudflare Pages |
 
 ## Project structure
 
@@ -98,7 +98,7 @@ No `.env` file or API keys are needed.
 - **Strict CSP**: `script-src 'self'`, `style-src 'self'`, `frame-src` limited to TradingView's widget host, `form-action 'none'`, no inline code anywhere (enforced by a build check).
 - **Security headers** (`public/_headers`): HSTS, `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `nosniff`, Referrer and Permissions policies.
 - **No personal data**: no accounts, forms, cookies, analytics or local storage. Fonts are self-hosted.
-- **Supply chain**: two runtime dependencies (Astro and fonts), no install scripts, `npm audit` and Gitleaks in CI, Dependabot updates.
+- **Supply chain**: three runtime dependencies (Astro and two font packages), no install scripts, `npm audit` and Gitleaks in CI, Dependabot updates.
 
 Details: [docs/SECURITY.md](docs/SECURITY.md) and [SECURITY_REPORT.md](SECURITY_REPORT.md).
 
@@ -106,7 +106,7 @@ Details: [docs/SECURITY.md](docs/SECURITY.md) and [SECURITY_REPORT.md](SECURITY_
 
 - [Architecture](docs/ARCHITECTURE.md): pages, components, data flow and design decisions
 - [Security model](docs/SECURITY.md): threats, controls and how to report a vulnerability
-- [Deployment](docs/DEPLOYMENT.md): GitHub Pages, Cloudflare Pages and Netlify
+- [Deployment](docs/DEPLOYMENT.md): Cloudflare Pages, Netlify and the GitHub Pages redirect
 - [Security report](SECURITY_REPORT.md): latest audit results
 
 ## Data and attribution

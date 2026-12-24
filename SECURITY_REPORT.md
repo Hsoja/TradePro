@@ -1,5 +1,44 @@
 # Security report
 
+## 2026-12-23: endurecimiento (rama `fix/security-hardening`)
+
+MODO A. **Veredicto: 🟡 aprobado con riesgos.** Sin hallazgos altos abiertos. Sin fusionar: falta la aprobación de la dueña.
+
+Cambios: GitHub Pages solo redirige a Cloudflare (no instala ni construye nada); gitleaks se descarga con SHA-256 fijo; dirección canónica; dependencias y acciones al día.
+
+| Comprobación | Resultado |
+|---|---|
+| `npm test` | 69 pruebas, todas pasan |
+| `npm run build` + `check:dist` | Correcto, 42 páginas, 1 script |
+| `npm audit` | 0 vulnerabilidades |
+| gitleaks 8.28.0, historial completo | Sin filtraciones |
+| `scripts/scan_exposed_files.sh` | Correcto |
+| Semgrep (JavaScript, TypeScript, GitHub Actions) | 0 hallazgos |
+| OWASP ZAP 2.16.1, vista previa local | 0 altos; 1 medio y 1 bajo por cabeceras que la vista local no envía |
+| axe-core WCAG 2.1 A y AA | 0 infracciones |
+| Revisión del diff | Sin red, almacenamiento ni permisos nuevos; el despliegue de Pages ya no ejecuta `npm` |
+
+### Checklist de 27 puntos
+
+- [x] 02 Llaves fuera del navegador (C) | SÍ | `check:dist`, gitleaks
+- [x] 04 HTTPS (A) | SÍ | `http://` redirige a `https://`
+- [x] 06 Validación (A) | SÍ | `tests/rebalance.test.ts`; Chromium rechaza `-3` y símbolos inválidos
+- [x] 07 XSS (A) | SÍ | Chromium: HTML escrito en los campos no se ejecuta
+- [x] 11 Variables de entorno (C) | SÍ | sin variables `PUBLIC_*` ni secretos
+- [ ] 14 Cabeceras (M) | NO hasta fusionar | Cloudflare cumple; la copia de GitHub Pages aún sirve el sitio. Al fusionar solo servirá la redirección
+- [x] 21 Dependencias (M) | SÍ | `npm audit`: 0
+- [x] 22 Paquetes sin uso (M) | SÍ | las tres dependencias se usan
+- [x] 23 Archivos expuestos (A) | SÍ | en Cloudflare `/.env`, `/.env.backup`, `/db.sql`, `/.git/config` dan 404
+- [x] 24 Historial de Git (C) | SÍ | gitleaks sin hallazgos
+- [x] 25 Llave comprometida (C) | SÍ | no hay llaves que revocar
+- [x] 26 Revisión a fondo (A) | SÍ | diff, Semgrep, ZAP
+- [x] 27 Pruebas e informe (A) | SÍ | esta sección
+- N/A (MODO A): 01, 03, 05, 08, 09, 10, 12, 13, 15, 16, 17, 18, 19, 20
+
+**Conteo:** Probado SÍ: 12 · NO: 1 · NO VERIFICADO: 0 · N/A: 14 (total 27).
+
+Riesgos que quedan: verificación en dos pasos de las cuentas (no verificada); `main` no exige revisión de otra persona; datos y feriados escritos a mano; widgets de TradingView (terceros, aislados); correo antiguo en cachés de GitHub (R1).
+
 ## 2026-12-23: datos del día y feriados de bolsas (PR #20 y #21)
 
 MODO A. Probado sobre los dos PR combinados (hora de Toronto, noche del 23).

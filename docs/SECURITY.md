@@ -15,8 +15,8 @@ Please don't open a public issue. Use **Report a vulnerability** on the reposito
 | Visitors' privacy | Tracking or data collection (Information disclosure) | No forms, cookies, analytics or storage; fonts self-hosted; `Referrer-Policy: strict-origin-when-cross-origin` |
 | Maintainer's data | Personal email, keys or tokens in the public repo (Information disclosure) | No secrets needed; Gitleaks on full history; build scan for emails and key patterns; `.gitignore` and `scan_exposed_files.sh` |
 | Widget URLs | A crafted symbol or widget name breaks out of the URL (Tampering) | Allow-listed widget types, `EXCHANGE:TICKER` regex, config only in the URL hash, URL prefix re-checked at build and at runtime |
-| Build pipeline | Malicious dependency or workflow change (Elevation of privilege) | Two runtime dependencies, no install scripts, `npm ci --ignore-scripts`, `npm audit`, actions pinned by SHA, `permissions: contents: read`, Dependabot |
-| Availability | Hosting abuse | Static files on a CDN (GitHub Pages, Cloudflare or Netlify) |
+| Build pipeline | Malicious dependency or workflow change (Elevation of privilege) | Three runtime dependencies, no install scripts, `npm ci --ignore-scripts`, `npm audit`, actions pinned by SHA, `permissions: contents: read`, Dependabot |
+| Availability | Hosting abuse | Static files on a CDN (Cloudflare; GitHub Pages only redirects) |
 
 **Trust boundary:** our origin ↔ `www.tradingview-widget.com`. Everything inside the iframes is TradingView's responsibility and can't reach our DOM.
 
@@ -38,10 +38,10 @@ Please don't open a public issue. Use **Report a vulnerability** on the reposito
 
 ## Hosting notes
 
-GitHub Pages doesn't support custom headers, so on Pages the CSP comes only from the `<meta>` tag (which can't express `frame-ancestors`) and HSTS comes from `github.io` itself. For full header coverage, deploy to Cloudflare Pages or Netlify, which read `public/_headers`. See [DEPLOYMENT.md](DEPLOYMENT.md).
+The site is served by Cloudflare Pages, which reads `public/_headers`. GitHub Pages can't send custom headers, so it only publishes a redirect. See [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## If something goes wrong
 
-1. **Contain:** revert the offending commit on `main`; Pages redeploys automatically.
+1. **Contain:** revert the offending commit on `main`; Cloudflare redeploys automatically.
 2. **Secrets:** if anything sensitive is ever committed, rotate it first, then remove it from history (with the owner's approval) and record it in `SECURITY_REPORT.md`.
 3. **Fix and prove:** add a test or build check that reproduces the problem.
