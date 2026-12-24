@@ -1,18 +1,43 @@
 # Security report
 
-## 2026-12-23: exchange holidays and copy fixes (branch fix/holidays-earnings-copy)
+## 2026-12-23: datos del día y feriados de bolsas (PR #20 y #21)
 
-| Check | Result |
-| --- | --- |
-| `npm test` | OK, 67 tests |
-| `npm run build` + `check:dist` | OK, 42 pages, 1 script |
-| `npm audit` | OK, 0 vulnerabilities |
-| `scripts/scan_exposed_files.sh` | OK |
-| Diff review | OK: no new dependencies, network calls, HTML injection or CI changes |
-| gitleaks | Not run locally; runs in CI |
-| Semgrep, OWASP ZAP | Not verified |
+MODO A. Probado sobre los dos PR combinados (hora de Toronto, noche del 23).
 
-Residual risk: the holiday list is written by hand and covers up to 2027-12-31.
+**Veredicto: 🟡 aprobado con riesgos.** Sin hallazgos altos. La dueña pidió publicar si cumplía.
+
+| Comprobación | Resultado |
+|---|---|
+| `npm test` | 67 pruebas, todas pasan |
+| `npm run build` + `check:dist` | Correcto, 42 páginas, 1 script |
+| `npm audit` | 0 vulnerabilidades |
+| gitleaks 8.28.0 (checksum verificado), historial completo | Sin filtraciones |
+| `scripts/scan_exposed_files.sh` | Correcto |
+| Semgrep (reglas JavaScript y TypeScript) | 0 hallazgos |
+| OWASP ZAP 2.16.1 sobre la vista previa local | 0 altos. 1 medio y 1 bajo por cabeceras que la vista previa local no envía (Cloudflare sí) |
+| axe-core WCAG 2.1 A y AA (portada, `analyze`, `legal`; 390 y 1280 px) | 0 infracciones |
+| Revisión del diff | Sin dependencias, red, almacenamiento ni cambios de CI nuevos |
+
+### Checklist de 27 puntos
+
+- [x] 02 Llaves fuera del navegador (C) | SÍ | `check:dist`, gitleaks
+- [x] 04 HTTPS (A) | SÍ | en `dist/` solo el espacio de nombres SVG usa `http://`; `http://` redirige a `https://` en Cloudflare
+- [x] 06 Validación (A) | SÍ | `tests/rebalance.test.ts`; en Chromium, `-3` y símbolos inválidos se rechazan
+- [x] 07 XSS (A) | SÍ | Chromium: etiquetas HTML escritas en los campos no se ejecutan
+- [x] 11 Variables de entorno (C) | SÍ | sin variables `PUBLIC_*` ni secretos
+- [ ] 14 Cabeceras (M) | NO | Cloudflare cumple (`curl -I`); la copia de GitHub Pages no puede (excepción aceptada el 2026-12-22)
+- [x] 21 Dependencias (M) | SÍ | `npm audit`: 0
+- [x] 22 Paquetes sin uso (M) | SÍ | las tres dependencias se usan
+- [x] 23 Archivos expuestos (A) | SÍ | `/.env`, `/.env.backup`, `/db.sql`, `/.git/config` dan 404 en Cloudflare y GitHub Pages
+- [x] 24 Historial de Git (C) | SÍ | gitleaks sin hallazgos
+- [x] 25 Llave comprometida (C) | SÍ | no hay llaves que revocar
+- [x] 26 Revisión a fondo (A) | SÍ | diff revisado, Semgrep
+- [x] 27 Pruebas e informe (A) | SÍ | esta sección
+- N/A (MODO A): 01, 03, 05, 08, 09, 10, 12, 13, 15, 16, 17, 18, 19, 20
+
+**Conteo:** Probado SÍ: 12 · NO: 1 · NO VERIFICADO: 0 · N/A: 14 (total 27).
+
+Riesgo residual: datos y feriados se escriben a mano; los feriados cubren hasta el 2027-12-31.
 
 ## 2026-12-22: página diaria en español (rama `feat/pagina-diaria`)
 
