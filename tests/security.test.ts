@@ -40,3 +40,12 @@ describe("security configuration", () => {
     }
   });
 });
+
+describe("GitHub Pages mirror", () => {
+  it.each(["index.html", "404.html"])("%s only redirects to the site with security headers", (name) => {
+    const page = readFileSync(new URL(`../mirror/${name}`, import.meta.url), "utf8");
+    expect(page).toContain('content="0; url=https://hsoja-tradepro.pages.dev/"');
+    expect(page).toContain("default-src 'none'");
+    expect(page).not.toMatch(/<script|<iframe|<form/i);
+  });
+});

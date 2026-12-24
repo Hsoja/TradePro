@@ -2,15 +2,9 @@
 
 `npm run build` produces a fully static site in `dist/`. Any static host works; these are the three tested setups.
 
-## GitHub Pages (current)
+## GitHub Pages (redirect only)
 
-The workflow `.github/workflows/deploy-pages.yml` runs on every push to `main`: it installs with `npm ci --ignore-scripts`, runs the tests, builds with `BASE_PATH=/TradePro/`, runs the build security check and publishes `dist/`.
-
-One-time setup: **Settings → Pages → Source: GitHub Actions**.
-
-Live URL: https://hsoja.github.io/TradePro/
-
-Limitation: Pages ignores `public/_headers`, so `frame-ancestors`, `X-Frame-Options` and the other HTTP-only headers aren't sent. The CSP still applies through the `<meta>` tag.
+The live site is https://hsoja-tradepro.pages.dev/ (Cloudflare Pages, built from `main`). GitHub Pages can't send custom headers, so `.github/workflows/deploy-pages.yml` publishes only the two static files in `mirror/`, which redirect https://hsoja.github.io/TradePro/ to the live site. It installs and builds nothing.
 
 ## Cloudflare Pages or Netlify (full security headers)
 
@@ -27,5 +21,5 @@ Both hosts read `dist/_headers` and send the full policy, including `frame-ances
 
 - [ ] The home page shows the ticker, top stories and market snapshot.
 - [ ] Browser devtools show no Content Security Policy violations in the console.
-- [ ] Response headers include `Content-Security-Policy` (Cloudflare/Netlify) or the page has the CSP `<meta>` tag (Pages).
+- [ ] Response headers include `Content-Security-Policy` (Cloudflare/Netlify).
 - [ ] `/.git/config` and `/.env` return 404.

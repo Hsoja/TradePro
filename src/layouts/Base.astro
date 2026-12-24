@@ -39,6 +39,7 @@ const isActive = (p: string) => path === p || (p !== "/" && path.startsWith(p));
     {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={CSP.meta} />}
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{title}</title>
+    <link rel="canonical" href={new URL(path, "https://hsoja-tradepro.pages.dev").href} />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#050302" />
     <meta property="og:title" content={title} />
