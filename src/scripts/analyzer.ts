@@ -13,7 +13,7 @@ export function setupAnalyzer() {
     const symbol = ticker.value.trim().toUpperCase();
     root.querySelectorAll<HTMLElement>("[data-result]").forEach((r) => (r.hidden = true));
     if (!/^[A-Z][A-Z.-]{0,9}$/.test(symbol)) {
-      message.textContent = "Escribe un ticker, por ejemplo NVDA.";
+      message.textContent = "Escribe un ticker, por ejemplo AAPL.";
       return;
     }
     const result = root.querySelector<HTMLElement>(`[data-result="${symbol}"]`);

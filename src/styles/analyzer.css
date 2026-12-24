@@ -74,6 +74,5 @@
 @media (max-width: 900px) { .duo { grid-template-columns: minmax(0, 1fr); } }
 .tv.is-failed > .tv-loading { animation: none; background: none; padding: 1rem; text-align: center; color: var(--text); }
 .qa-source a { color: inherit; }
-.footer-future { margin-top: 1rem; font-size: 0.8rem; color: var(--muted); }
 .footer-disclaimer { width: 100%; padding: 0.8rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); color: var(--text); font-size: 0.9rem; }
 .session[data-state="closed"] [data-state-label] { color: #ff9d9d; }

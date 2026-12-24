@@ -1,5 +1,6 @@
 ---
 import { SESSIONS } from "../data/markets";
+import { HOLIDAYS, HOLIDAYS_COVER_UNTIL } from "../data/holidays";
 ---
 
 <section class="sessions" lang="es" aria-labelledby="sessions-heading">
@@ -10,7 +11,7 @@ import { SESSIONS } from "../data/markets";
   <ul class="session-list">
     {
       SESSIONS.map((s) => (
-        <li class="session" data-session={s.id} data-tz={s.tz} data-open={s.open} data-close={s.close} data-state="unknown">
+        <li class="session" data-session={s.id} data-tz={s.tz} data-open={s.open} data-close={s.close} data-closed={HOLIDAYS[s.id].closed.join(" ")} data-half={Object.entries(HOLIDAYS[s.id].half).map((h) => h.join("@")).join(" ")} data-covers-until={HOLIDAYS_COVER_UNTIL} data-state="unknown">
           <span class="session-dot" aria-hidden="true" />
           <span class="session-name">
             <strong>{s.city}</strong>
@@ -25,5 +26,5 @@ import { SESSIONS } from "../data/markets";
       ))
     }
   </ul>
-  <p class="muted tiny">Hora local de cada bolsa, de lunes a viernes. No incluye feriados ni pausas de almuerzo.</p>
+  <p class="muted tiny">Hora local de cada bolsa. Cuenta feriados y medias jornadas revisados a mano; no cuenta pausas de almuerzo ni cierres de emergencia.</p>
 </section>
