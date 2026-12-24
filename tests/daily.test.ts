@@ -50,7 +50,7 @@ describe("portada", () => {
   it("mantiene el orden de los 11 pilares y no usa el medidor de señales", async () => {
     const fs = await import("node:fs");
     const page = fs.readFileSync("src/pages/index.astro", "utf8");
-    const marks = ["<SessionBoard", ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<Pillar n={${n}}`), 'id="pilar-10"', "<Pillar n={11}"];
+    const marks = ["<SessionBoard", ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<Pillar n={${n}}`), 'id="pilar-10"', "<Pillar n={11}"];
     const positions = marks.map((mark) => page.indexOf(mark));
     expect(positions.every((p) => p >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);

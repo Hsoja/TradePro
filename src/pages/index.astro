@@ -293,26 +293,6 @@ const allSources = [...new Map(Object.values(sources).map((s) => [s.name, s])).v
     </details>
   </Pillar>
 
-  <Pillar n={9} title="Empresas que reportan hoy" how="Un reporte grande puede mover todo el índice. Se compara lo que se esperaba con lo que salió.">
-    <div class="panel">
-      <table class="stack">
-        <caption class="visually-hidden">Reportes de resultados de hoy y mañana</caption>
-        <thead><tr><th scope="col">Empresa</th><th scope="col">Antes o después del cierre</th><th scope="col">Qué se espera</th><th scope="col">Qué salió</th></tr></thead>
-        <tbody>
-          {["Hoy", "Mañana"].map((when) => (
-            <tr>
-              <th scope="row">{when}: {NOT_VERIFIED}</th>
-              <td data-label="Antes o después del cierre">{NOT_VERIFIED}</td>
-              <td data-label="Qué se espera">{NOT_VERIFIED}</td>
-              <td data-label="Qué salió">{NOT_VERIFIED}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p class="muted small">Falta una fuente oficial: la página de inversionistas de cada empresa o sus avisos a la SEC (el regulador de EE. UU.).</p>
-    </div>
-  </Pillar>
-
   <div id="pilar-10" class="money">
     <div class="shell">
       <h2 class="title">Mi dinero</h2>

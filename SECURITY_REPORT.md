@@ -1,5 +1,19 @@
 # Security report
 
+## 2026-12-23: exchange holidays and copy fixes (branch fix/holidays-earnings-copy)
+
+| Check | Result |
+| --- | --- |
+| `npm test` | OK, 67 tests |
+| `npm run build` + `check:dist` | OK, 42 pages, 1 script |
+| `npm audit` | OK, 0 vulnerabilities |
+| `scripts/scan_exposed_files.sh` | OK |
+| Diff review | OK: no new dependencies, network calls, HTML injection or CI changes |
+| gitleaks | Not run locally; runs in CI |
+| Semgrep, OWASP ZAP | Not verified |
+
+Residual risk: the holiday list is written by hand and covers up to 2027-12-31.
+
 ## 2026-12-22: página diaria en español (rama `feat/pagina-diaria`)
 
 MODO A (solo sitio estático). Datos que toca: textos y cifras públicas escritas a mano (`src/data/daily.ts`) y lo que la persona escribe en portafolio, evaluador y lista (no sale del navegador). Riesgos: texto del usuario pintado como HTML, enlaces externos nuevos, cifras viejas presentadas como actuales.

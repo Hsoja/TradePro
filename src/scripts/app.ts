@@ -150,6 +150,9 @@ function setupSessions() {
         tz: row.dataset.tz ?? "UTC",
         open: row.dataset.open ?? "09:30",
         close: row.dataset.close ?? "16:00",
+        closed: (row.dataset.closed ?? "").split(" "),
+        half: Object.fromEntries((row.dataset.half ?? "").split(" ").map((h) => h.split("@"))),
+        coversUntil: row.dataset.coversUntil,
       };
       const status = sessionStatus(session, now);
       if (status.open) openCount += 1;
@@ -157,7 +160,10 @@ function setupSessions() {
       const state = row.querySelector("[data-state-label]");
       const time = row.querySelector("[data-time]");
       const change = row.querySelector("[data-change]");
-      if (state) state.textContent = status.open ? "Abierta" : "Cerrada";
+      if (state) {
+        const label = status.open ? (status.earlyClose ? "Abierta, cierra antes" : "Abierta") : status.holiday ? "Feriado" : "Cerrada";
+        state.textContent = status.holidaysChecked ? label : `${label} (feriados sin revisar)`;
+      }
       if (time) time.textContent = status.localTime;
       if (change) change.textContent = `${status.open ? "Cierra en" : "Abre en"} ${formatDuration(status.minutesToChange)}`;
     });
