@@ -65,7 +65,7 @@ TradePro/
 ├── scripts/               check-dist.mjs (post-build security scan), scan_exposed_files.sh, build_company_facts.py (refreshes company figures)
 ├── docs/                  Architecture, security model, deployment guide, screenshots
 ├── .github/               CI security pipeline, Pages deployment, Dependabot
-└── SECURITY_REPORT.md     Latest audit results and findings
+└── SECURITY_REPORT.md     public security summary
 ```
 
 How the pieces fit together is explained in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -107,7 +107,7 @@ Details: [docs/SECURITY.md](docs/SECURITY.md) and [SECURITY_REPORT.md](SECURITY_
 - [Architecture](docs/ARCHITECTURE.md): pages, components, data flow and design decisions
 - [Security model](docs/SECURITY.md): threats, controls and how to report a vulnerability
 - [Deployment](docs/DEPLOYMENT.md): Cloudflare Pages, Netlify and the GitHub Pages redirect
-- [Security report](SECURITY_REPORT.md): latest audit results
+- [Security report](SECURITY_REPORT.md): public summary
 
 ## Data and attribution
 

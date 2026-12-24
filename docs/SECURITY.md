@@ -43,5 +43,5 @@ The site is served by Cloudflare Pages, which reads `public/_headers`. GitHub Pa
 ## If something goes wrong
 
 1. **Contain:** revert the offending commit on `main`; Cloudflare redeploys automatically.
-2. **Secrets:** if anything sensitive is ever committed, rotate it first, then remove it from history (with the owner's approval) and record it in `SECURITY_REPORT.md`.
+2. **Secrets:** if anything sensitive is ever committed, rotate it first, then remove it from history (with the owner's approval) and record it privately.
 3. **Fix and prove:** add a test or build check that reproduces the problem.
