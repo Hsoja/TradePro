@@ -16,7 +16,7 @@ const BUNDLE_HOST_PATTERN = new RegExp(
   `https?://(?!(?:${ALLOWED_BUNDLE_HOSTS.map((h) => h.replace(/\./g, "\\.")).join("|")})(?=[/"'\`]|$))[a-z0-9.-]+\\.[a-z]{2,}`,
   "i",
 );
-const ALLOWED_LINK_HOSTS = new Set(["www.tradingview.com", "github.com", "www.sec.gov", "hsoja.github.io",
+const ALLOWED_LINK_HOSTS = new Set(["www.tradingview.com", "github.com", "www.sec.gov", "hsoja.github.io", "www.coingecko.com",
   // Fuentes de los datos escritos en src/data/daily.ts
   "www.federalreserve.gov", "www.bankofcanada.ca", "www.banxico.org.mx", "www.bls.gov", "www.bea.gov", "www.census.gov",
   "www150.statcan.gc.ca", "www.inegi.org.mx", "finance.yahoo.com", "www.fool.com", "www.nationthailand.com", "www.investing.com"]);
