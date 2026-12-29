@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { getCryptoStats } from "../src/lib/market-data";
+import { __resetCryptoStatsCacheForTests, getCryptoStats } from "../src/lib/market-data";
 
 /** Turns a plain price list into CoinGecko's `[timestamp, price]` pairs. */
 function points(prices: number[]): [number, number][] {
@@ -38,6 +38,7 @@ function stubFetch(impl: (url: string) => Promise<Response>) {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  __resetCryptoStatsCacheForTests();
 });
 
 describe("getCryptoStats", () => {
@@ -135,5 +136,23 @@ describe("getCryptoStats", () => {
 
     expect(calls.some((url) => url.includes("coins/bitcoin/market_chart"))).toBe(true);
     expect(calls.some((url) => url.includes("coins/ethereum/market_chart"))).toBe(true);
+  });
+
+  it("never asks CoinGecko twice in the same page load, success or failure alike", async () => {
+    const fetchMock = vi.fn(async () => mockResponse(true, { prices: points(BITCOIN_PRICES) }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const first = await getCryptoStats();
+    const second = await getCryptoStats();
+
+    expect(second).toEqual(first);
+    expect(fetchMock).toHaveBeenCalledTimes(2); // one for bitcoin, one for ethereum — never four
+
+    fetchMock.mockClear();
+    fetchMock.mockImplementation(async () => mockResponse(false, {}));
+    const third = await getCryptoStats();
+
+    expect(third).toEqual(first); // still the cached result, not a fresh (failed) request
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

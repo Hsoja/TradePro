@@ -59,10 +59,25 @@ async function fetchEthereumStats(): Promise<CryptoStats> {
   }
 }
 
+/** Memoized for the life of the page: at most one round trip to CoinGecko per page load, no matter
+ * how many times or from how many places `getCryptoStats` is called, success or failure alike (a
+ * rate-limited or down CoinGecko is not retried in a loop). A page reload clears this, same as any
+ * other module state; there is no cache across reloads, since this file may not use any of the
+ * browser's persistent storage (docs/SECURITY.md, "External data exception"). */
+let cached: Promise<Record<CryptoSymbol, CryptoStats>> | null = null;
+
 /** Always queries BTC and ETH together, each one failing or succeeding on its own
  * (docs/SECURITY.md, "External data exception"): never built from which positions the visitor
  * actually has. */
-export async function getCryptoStats(): Promise<Record<CryptoSymbol, CryptoStats>> {
-  const [btc, eth] = await Promise.all([fetchBitcoinStats(), fetchEthereumStats()]);
-  return { "BITSTAMP:BTCUSD": btc, "BITSTAMP:ETHUSD": eth };
+export function getCryptoStats(): Promise<Record<CryptoSymbol, CryptoStats>> {
+  if (!cached) {
+    cached = Promise.all([fetchBitcoinStats(), fetchEthereumStats()])
+      .then(([btc, eth]) => ({ "BITSTAMP:BTCUSD": btc, "BITSTAMP:ETHUSD": eth }) as const);
+  }
+  return cached;
+}
+
+/** Test-only: clears the memoized result so each test starts without state from the one before. */
+export function __resetCryptoStatsCacheForTests(): void {
+  cached = null;
 }
