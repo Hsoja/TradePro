@@ -2,6 +2,7 @@
 import Help from "../components/Help.astro";
 import Analyzer from "../components/Analyzer.astro";
 import Portfolio from "../components/Portfolio.astro";
+import Positions from "../components/Positions.astro";
 import Watchlist from "../components/Watchlist.astro";
 import Pillar from "../components/Pillar.astro";
 import Src from "../components/Src.astro";
@@ -12,7 +13,7 @@ import { MARKETS, BONDS, TAPE, getMarket } from "../data/markets";
 import { BANKS, BONDS_US, CALENDAR, CALENDAR_COVERS_UNTIL, MACRO, NEWS, NOT_VERIFIED, TODAY, VERIFIED_ON, sources } from "../data/daily";
 import { CONCEPTS } from "../data/concepts";
 import { addDays, dayLabel, nextEvent } from "../lib/daily";
-import { areaChart, cryptoHeatmap, economicCalendar, marketOverview, marketQuotes, newsTimeline, stockHeatmap, topMovers } from "../lib/tradingview";
+import { BRAND, areaChart, cryptoHeatmap, economicCalendar, marketOverview, marketQuotes, newsTimeline, stockHeatmap, topMovers, widgetUrl } from "../lib/tradingview";
 import { href } from "../lib/url";
 
 const q = (symbol: string, title: string) => ({ symbol, title });
@@ -51,6 +52,46 @@ const mood = marketQuotes([
   { name: "Miedo", symbols: [q("CAPITALCOM:VIX", "VIX (índice del miedo)")] },
   { name: "Acciones de la bolsa de Nueva York hoy", symbols: [q("USI:ADVN.NY", "Cuántas suben"), q("USI:DECL.NY", "Cuántas bajan")] },
 ]);
+// Solo los datos grandes de las dos economías de la tabla macro (EE. UU. y Canadá).
+const macroCalendar = widgetUrl("events", { ...BRAND, importanceFilter: "1", countryFilter: "us,ca" });
+// Los tres índices ya se usan en el sitio (ver src/data/markets.ts); "SameScale" es el modo de
+// comparación de TradingView para magnitudes distintas. Confirmado en el navegador el 2026-12-29:
+// sí normaliza a cambio % (eje en %, cada línea con su propio % de cambio).
+const indicesCompare = widgetUrl("advanced-chart", {
+  symbol: "FOREXCOM:SPXUSD",
+  compareSymbols: [
+    { symbol: "FOREXCOM:NSXUSD", position: "SameScale" },
+    { symbol: "FOREXCOM:DJI", position: "SameScale" },
+  ],
+  interval: "D",
+  timezone: "Etc/UTC",
+  theme: "dark",
+  style: "1",
+  backgroundColor: "rgba(18, 11, 8, 1)",
+  gridColor: "rgba(255, 170, 120, 0.06)",
+  allow_symbol_change: false,
+  hide_side_toolbar: false,
+  save_image: false,
+  calendar: false,
+  support_host: "https://www.tradingview.com",
+});
+// Inflación y tasa ya son porcentajes/tasas, no precios: "NewPriceScale" mantiene el valor real de
+// cada una en su propio eje, sin convertirlas a cambio %.
+const inflationVsRates = widgetUrl("advanced-chart", {
+  symbol: "ECONOMICS:USIRYY",
+  compareSymbols: [{ symbol: "ECONOMICS:USINTR", position: "NewPriceScale" }],
+  interval: "M",
+  timezone: "Etc/UTC",
+  theme: "dark",
+  style: "1",
+  backgroundColor: "rgba(18, 11, 8, 1)",
+  gridColor: "rgba(255, 170, 120, 0.06)",
+  allow_symbol_change: false,
+  hide_side_toolbar: false,
+  save_image: false,
+  calendar: false,
+  support_host: "https://www.tradingview.com",
+});
 const upcoming = nextEvent(CALENDAR, new Date());
 // Los titulares escritos a mano valen 3 días desde el más nuevo.
 const headlinesExpire = addDays(NEWS[0].date, 3);
@@ -241,6 +282,21 @@ const allSources = [...new Map(Object.values(sources).map((s) => [s.name, s])).v
       </table>
       <p class="muted small">Las cifras son hechos de la fuente. “Ayuda” o “presiona” es una lectura general (opinión), no un pronóstico.</p>
     </div>
+    <div class="panel sub">
+      <h3 class="label-lg">Calendario en vivo: datos grandes de EE. UU. y Canadá</h3>
+      <p class="muted small"><strong>Este recuadro en vivo de TradingView no está verificado:</strong> a diferencia de la tabla de arriba, no lo revisamos. Sus nombres de datos pueden salir en inglés: “Forecast” es lo esperado y “Actual” es lo que salió.</p>
+      <TvWidget url={macroCalendar} title="Calendario económico de EE. UU. y Canadá en vivo" size="md" />
+    </div>
+    <div class="panel sub">
+      <h3 class="label-lg">Comparación en vivo: S&amp;P 500 vs. Nasdaq 100 y Dow</h3>
+      <p class="muted small"><strong>Este recuadro en vivo de TradingView no está verificado:</strong> a diferencia de la tabla de arriba, no lo revisamos. Compara los tres índices en cambio porcentual, no en precio.</p>
+      <TvWidget url={indicesCompare} title="S&P 500 comparado con Nasdaq 100 y Dow" size="md" />
+    </div>
+    <div class="panel sub">
+      <h3 class="label-lg">Comparación en vivo: inflación vs. tasa de la Reserva Federal (EE. UU.)</h3>
+      <p class="muted small"><strong>Este recuadro en vivo de TradingView no está verificado:</strong> a diferencia de la tabla de arriba, no lo revisamos. Muestra el valor real de cada dato (no un cambio porcentual), con datos mensuales.</p>
+      <TvWidget url={inflationVsRates} title="Inflación anual de EE. UU. comparada con la tasa de la Fed" size="md" />
+    </div>
   </Pillar>
 
   <Pillar n={7} title="Dónde se mueve el dinero" how="Verde = ese grupo gana hoy, rojo = pierde. Cíclica es lo que se puede posponer (un carro); defensiva es lo que no se puede posponer (comida, luz, salud)." live>
@@ -296,9 +352,10 @@ const allSources = [...new Map(Object.values(sources).map((s) => [s.name, s])).v
   <div id="pilar-10" class="money">
     <div class="shell">
       <h2 class="title">Mi dinero</h2>
-      <p class="how"><strong>Cómo leer esto:</strong> primero revisas si tu reparto se alejó de tu plan; luego anotas empresas que quieres vigilar y las evalúas. Todo se calcula en tu navegador.</p>
+      <p class="how"><strong>Cómo leer esto:</strong> primero revisas si tu reparto se alejó de tu plan; después anotas tus posiciones y ves cuánto ganan o pierden; luego anotas empresas que quieres vigilar y las evalúas. Todo se calcula en tu navegador.</p>
     </div>
     <Portfolio />
+    <Positions />
     <div class="shell"><Watchlist /></div>
     <Analyzer />
   </div>

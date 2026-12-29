@@ -387,3 +387,42 @@ button { font: inherit; color: inherit; }
 .legend dt { font-weight: 750; margin-top: 0.4rem; }
 .legend dd { margin: 0; color: var(--muted); }
 .site-nav > a { font-size: 0.92rem; }
+
+/* Positions log --------------------------------------------------------------- */
+.pos-entry { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+@media (max-width: 900px) { .pos-entry { grid-template-columns: minmax(0, 1fr); } }
+.pos-results > * + * { margin-top: 1rem; }
+.pos-list { list-style: none; display: grid; }
+.pos-list li { padding: 0.7rem 0; border-top: 1px solid var(--line); }
+.pos-list button { justify-self: start; }
+/* The price field and its button stay together; the button drops under the field when narrow. */
+.pos-mark { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem; }
+.pos-mark label { flex: 1 1 9rem; }
+[data-positions] input[aria-invalid="true"] { border-color: var(--down); }
+/* analyzer.css loads later and restyles text inputs inside .qa-layer: keep the size and the error border. */
+[data-positions] .qa-inputs input[type="text"] { min-height: 2.9rem; padding: 0.5rem 1rem; }
+[data-positions] .qa-inputs input[type="text"][aria-invalid="true"] { border-color: var(--down); }
+/* The same error border for the figures of the rebalancer and the company analyzer. */
+[data-portfolio] input[type="text"][aria-invalid="true"], [data-analyzer] input[type="text"][aria-invalid="true"] { border-color: var(--down); }
+.pos-sub { display: block; font-size: 0.82rem; font-weight: 400; color: var(--muted); }
+.pos-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; }
+.pos-stats dt { color: var(--muted); font-size: 0.85rem; font-weight: 650; }
+.pos-stats dd { overflow-wrap: anywhere; }
+.pos-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.pos-chart { display: block; overflow: visible; font-size: 0.82rem; fill: var(--text); }
+.pos-bar { fill: var(--accent); }
+.pos-bar[data-tone="up"] { fill: var(--up); }
+.pos-bar[data-tone="down"] { fill: var(--down); }
+.pos-zero { stroke: var(--line-strong); }
+.pos-tone[data-tone="up"] { color: var(--up); }
+.pos-tone[data-tone="down"] { color: var(--down); }
+/* Six columns don't fit under 900px: stack the rows, as .pf-table already does under 640px. */
+[data-positions] .pf-table tbody th, [data-positions] .pf-table tbody td { overflow-wrap: anywhere; }
+@media (min-width: 641px) and (max-width: 900px) {
+  [data-positions] .pf-table thead { display: none; }
+  [data-positions] .pf-table, [data-positions] .pf-table tbody, [data-positions] .pf-table tr,
+  [data-positions] .pf-table th, [data-positions] .pf-table td { display: block; }
+  [data-positions] .pf-table tr { padding: 0.6rem 0; border-top: 1px solid var(--line); }
+  [data-positions] .pf-table th, [data-positions] .pf-table td { border: 0; padding: 0.15rem 0; }
+  [data-positions] .pf-table td::before { content: attr(data-label) ": "; color: var(--muted); }
+}

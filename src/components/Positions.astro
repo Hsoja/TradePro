@@ -1,0 +1,96 @@
+---
+import Help from "./Help.astro";
+import TvWidget from "./TvWidget.astro";
+import { INSTRUMENTS } from "../lib/positions";
+import { areaChart } from "../lib/tradingview";
+import { NUMBER_HINT } from "../lib/rebalance";
+
+const first = INSTRUMENTS[0];
+---
+
+<section id="posiciones" class="qa shell" lang="es" aria-labelledby="pos-title" data-positions>
+  <p class="qa-step">Mis posiciones</p>
+  <h2 id="pos-title" class="title">¿Cuánto ganan o pierden tus posiciones?</h2>
+  <p>Anota lo que ya tienes y el precio actual. Te mostramos la ganancia o pérdida (PNL). Aquí no se compra ni se vende nada.</p>
+
+  <Help title="¿Primera vez? Cómo leer esto">
+    El precio de entrada es el que pagaste por cada unidad. El precio actual es el de ahora: míralo en la cotización de referencia y escríbelo tú. PNL es cuánto ganarías o perderías si el precio fuera ese. No incluye comisiones, impuestos ni dividendos, y solo cuenta posiciones que ganan cuando el precio sube.
+  </Help>
+
+  <p class="qa-alert" role="alert" data-pos-loss hidden></p>
+  <p class="qa-alert" role="status" data-pos-future hidden></p>
+
+  <div class="chips" role="group" data-symbols="pos-quote" data-label="pos-name" aria-label="Instrumento de la posición">
+    {INSTRUMENTS.map((q, n) => (
+      <button type="button" class="chip" data-symbol={q.symbol} data-url={areaChart(q.symbol)} data-name={q.title} aria-pressed={n === 0 ? "true" : "false"}>{q.title}</button>
+    ))}
+  </div>
+
+  <div class="pos-entry">
+    <div class="qa-layer">
+      <p class="small muted">Cotización de referencia de TradingView. La página no puede leer su precio.</p>
+      <div id="pos-quote"><TvWidget url={areaChart(first.symbol)} title={`Gráfico de ${first.title}`} size="sm" /></div>
+    </div>
+    <div class="qa-layer qa-scenario">
+      <p class="qa-tag">✍️ Tus cifras: las escribes tú, no están verificadas</p>
+      <p><strong>Nueva posición: <span id="pos-name">{first.title}</span></strong></p>
+      <p class="small" id="pos-decimal-hint">{NUMBER_HINT}</p>
+      <div class="qa-inputs">
+        <label>Precio de entrada (US$) <input type="text" inputmode="decimal" autocomplete="off" aria-describedby="pos-decimal-hint" data-hint="pos-decimal-hint" data-pos-field="entryPrice" /></label>
+        <label>Cantidad <input type="text" inputmode="decimal" autocomplete="off" aria-describedby="pos-decimal-hint" data-hint="pos-decimal-hint" data-pos-field="quantity" /></label>
+        <label>Fecha de entrada <input type="date" min="1900-01-01" autocomplete="off" data-pos-field="entryDate" /></label>
+        <label>Precio actual (US$, opcional) <input type="text" inputmode="decimal" autocomplete="off" aria-describedby="pos-decimal-hint" data-hint="pos-decimal-hint" data-pos-field="markPrice" /></label>
+      </div>
+      <button type="button" class="qa-btn" data-pos-add>Guardar posición</button>
+      <p id="pos-message" class="qa-message" role="status" data-pos-message></p>
+    </div>
+  </div>
+
+  <p class="qa-source">Las posiciones quedan guardadas en este navegador y no se envían a nadie. Quien use este mismo navegador puede verlas. Puedes borrarlas cuando quieras.</p>
+  <p class="qa-message" role="status" data-pos-storage></p>
+  <p class="empty" data-pos-empty>Aún no tienes posiciones registradas.</p>
+
+  <div class="pos-results" data-pos-results hidden>
+    <div class="qa-layer qa-scenario">
+      <h3 class="label-lg">Precio actual de cada posición</h3>
+      <p class="small muted">Cámbialo cuando quieras. No se actualiza solo.</p>
+      <p class="small" id="pos-mark-hint">{NUMBER_HINT}</p>
+      <p class="small" id="pos-mark-confirm">Pulsa Enter o Guardar precio.</p>
+      <ul class="pos-list" data-pos-list></ul>
+      <p id="pos-mark-message" class="qa-message" role="status" data-pos-mark-message></p>
+    </div>
+
+    <dl class="pos-stats">
+      <div class="panel"><dt>Valor actual</dt><dd class="big mono" data-pos-value></dd></div>
+      <div class="panel"><dt>Costo de entrada</dt><dd class="big mono" data-pos-cost></dd></div>
+      <div class="panel"><dt>PNL en US$</dt><dd class="big mono pos-tone" data-pos-pnl></dd></div>
+      <div class="panel"><dt>PNL %</dt><dd class="big mono pos-tone" data-pos-pct></dd></div>
+    </dl>
+    <p class="qa-source" data-pos-note></p>
+
+    <div class="pos-charts">
+      <figure class="panel">
+        <figcaption class="label-lg">Valor por activo</figcaption>
+        <p class="small muted" data-pos-value-empty hidden>Falta el precio actual para dibujar esta gráfica.</p>
+        <svg class="pos-chart" width="100%" role="img" data-pos-value-chart></svg>
+      </figure>
+      <figure class="panel">
+        <figcaption class="label-lg">PNL % por posición</figcaption>
+        <p class="small muted">A la derecha de la línea gana; a la izquierda pierde.</p>
+        <svg class="pos-chart" width="100%" role="img" data-pos-pnl-chart></svg>
+      </figure>
+    </div>
+
+    <div class="qa-layer">
+      <h3 class="label-lg">Posiciones</h3>
+      <table class="pf-table">
+        <caption class="visually-hidden">Posiciones registradas, solo lectura</caption>
+        <thead><tr><th scope="col">Instrumento</th><th scope="col">Cantidad</th><th scope="col">Precio de entrada</th><th scope="col">Precio actual (mark)</th><th scope="col">PNL %</th><th scope="col">Valor de la posición</th><th scope="col">Volatilidad (30d)</th></tr></thead>
+        <tbody data-pos-rows></tbody>
+      </table>
+    </div>
+  </div>
+
+  <button type="button" class="qa-btn qa-btn-ghost" data-pos-clear hidden>Borrar todas las posiciones</button>
+  <p class="qa-disclaimer">No es asesoría financiera. El precio actual y las demás cifras que registras son las que tú escribes; no están verificadas. La cotización de referencia es de TradingView y no entra en esos cálculos. La volatilidad de Bitcoin y Ethereum usa datos históricos de <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a> — Powered by CoinGecko.</p>
+</section>

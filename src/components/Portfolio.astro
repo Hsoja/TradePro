@@ -1,6 +1,7 @@
 ---
 import Help from "./Help.astro";
 import { PORTFOLIO_ASSETS } from "../data/portfolio";
+import { NUMBER_HINT, decimalText } from "../lib/rebalance";
 ---
 
 <section id="portafolio" class="qa shell" lang="es" aria-labelledby="pf-title" data-portfolio>
@@ -15,17 +16,18 @@ import { PORTFOLIO_ASSETS } from "../data/portfolio";
 
   <div class="qa-layer qa-scenario">
     <p class="qa-tag" data-portfolio-tag></p>
+    <p class="small" id="pf-hint">{NUMBER_HINT}</p>
     <div class="pf-inputs">
       <p class="pf-head"><span>Activo</span><span>Tengo (US$)</span><span>Quiero (%)</span></p>
       {PORTFOLIO_ASSETS.map((a) => (
         <div class="pf-row" data-asset={a.symbol}>
           <span><strong translate="no">{a.symbol}</strong> <span class="qa-source">{a.name}</span></span>
-          <input type="number" min="0" step="0.01" inputmode="decimal" value={a.current} data-current aria-label={`${a.symbol}: cuánto tengo en dólares`} />
-          <input type="number" min="0" max="100" step="0.1" inputmode="decimal" value={a.target} data-target aria-label={`${a.symbol}: cuánto quiero en porcentaje`} />
+          <input type="text" inputmode="decimal" autocomplete="off" value={decimalText(a.current)} data-current aria-describedby="pf-hint" data-hint="pf-hint" aria-label={`${a.symbol}: cuánto tengo en dólares`} />
+          <input type="text" inputmode="decimal" autocomplete="off" value={decimalText(a.target)} data-target aria-describedby="pf-hint" data-hint="pf-hint" aria-label={`${a.symbol}: cuánto quiero en porcentaje`} />
         </div>
       ))}
     </div>
-    <p class="qa-message" role="status" data-portfolio-message></p>
+    <p id="pf-message" class="qa-message" role="status" data-portfolio-message></p>
     <p class="qa-total mono" data-portfolio-total></p>
     <table class="pf-table" data-portfolio-table>
       <caption class="visually-hidden">Comparación entre tu portafolio actual y tu meta</caption>
@@ -43,7 +45,7 @@ import { PORTFOLIO_ASSETS } from "../data/portfolio";
         ))}
       </tbody>
     </table>
-    <p class="qa-source">La diferencia total es la parte del portafolio que tendría que cambiar de lugar. Más de 5% enciende la alerta. No incluye comisiones ni impuestos. Nada se guarda ni se envía.</p>
+    <p class="qa-source">La diferencia total es la parte del portafolio que tendría que cambiar de lugar. Más de 5% enciende la alerta. No incluye comisiones ni impuestos. Las cifras de esta comparación no se guardan ni se envían.</p>
   </div>
   <p class="qa-disclaimer">No es asesoría financiera. Esto es educación con hechos verificados y escenarios simulados etiquetados.</p>
 </section>

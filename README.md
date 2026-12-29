@@ -2,7 +2,7 @@
 
 **A real-time market news portal: the headlines, prices and events that move stocks, crypto, futures, commodities and currencies, on one screen.**
 
-TradePro collects the top market stories, live quotes, interactive charts, heatmaps and the economic calendar in a single fast, static site. All live data comes from [TradingView](https://www.tradingview.com/)'s public widgets, embedded in sandboxed iframes, so the site needs no API keys, no backend and no user accounts.
+TradePro collects the top market stories, live quotes, interactive charts, heatmaps and the economic calendar in a single fast, static site. Live prices and charts come from [TradingView](https://www.tradingview.com/)'s public widgets, embedded in sandboxed iframes, so the site needs no API keys, no backend and no user accounts.
 
 🔗 **Live site:** https://hsoja-tradepro.pages.dev/ (Cloudflare Pages, with security headers). The old GitHub Pages address redirects there.
 
@@ -16,13 +16,13 @@ TradePro collects the top market stories, live quotes, interactive charts, heatm
 - 📈 **Live prices** in a scrolling ticker, a multi-asset market snapshot and per-market quote boards.
 - 🕯️ **Interactive charts**: a full TradingView chart on every market page, with one-click symbol switching and search for any ticker.
 - 🗺️ **Heatmaps** for the S&P 500 and crypto, top US movers and forex cross rates.
-- 🗓️ **Economic calendar** filtered to the medium and high-impact releases that move markets.
+- 🗓️ **Economic calendar** in two live versions: the main one (home, news and calendar pages) is filtered to the medium and high-impact releases that move markets, while the one in the home page's "Semáforo macro" section shows only high-impact releases from the US and Canada.
 - 🕐 **Exchange hours board** showing which of six major exchanges are open now, computed in the browser for each time zone.
 - 🧮 **Company analyzer** (step 1 toward Quant-lab): pass or fail on revenue growth, margin, debt, cash and price, plus a small "anything odd?" check with three simple warning signs. Every figure is labelled verified with a citation or simulated, and a missing figure is shown as unverified, never as 0. Figures come from [Quant-lab](https://github.com/Hsoja/quant-lab)'s verified export.
 - ⚖️ **Portfolio rebalancer**: enter what you hold and what you want; it shows drift, a threshold alert and the exact amounts to buy or sell. All calculations run in the browser and nothing is stored.
 - 🧑‍🏫 **Plain-language help** ("New here?") on every section, and a note that the page is education, not financial advice.
 - ✨ **Animated background** of drifting price lines (lightweight canvas, paused in background tabs, still when reduced motion is on).
-- 🔐 **Private by design**: no accounts, forms, cookies, analytics or browser storage; strict Content Security Policy; widgets isolated from the page.
+- 🔐 **Private by design**: no accounts, forms, cookies or analytics; the only storage is the portfolio tracker's own positions, kept in the visitor's browser and never sent anywhere; strict Content Security Policy; widgets isolated from the page.
 
 | Market page | Economic calendar |
 | --- | --- |
@@ -97,8 +97,9 @@ No `.env` file or API keys are needed.
 - **No third-party code on the page.** TradingView widgets are built as plain iframe URLs from an allow-list of widget types and validated symbols, instead of loading TradingView's loader script. Each iframe is cross-origin and sandboxed, so it can't read or change TradePro.
 - **Strict CSP**: `script-src 'self'`, `style-src 'self'`, `frame-src` limited to TradingView's widget host, `form-action 'none'`, no inline code anywhere (enforced by a build check).
 - **Security headers** (`public/_headers`): HSTS, `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `nosniff`, Referrer and Permissions policies.
-- **No personal data**: no accounts, forms, cookies, analytics or local storage. Fonts are self-hosted.
+- **No personal data**: no accounts, forms, cookies or analytics. The portfolio tracker stores the visitor's own positions in `localStorage`, confined to one file and enforced by a test — never sent to any server. Fonts are self-hosted.
 - **Supply chain**: three runtime dependencies (Astro and two font packages), no install scripts, `npm audit` and Gitleaks in CI, Dependabot updates.
+- **Local security gate**: once per clone, run `git config core.hooksPath .githooks` (blocks committing `.env`/`.pem`/`.key` and runs Gitleaks on staged changes; `pre-push` runs the full gate). Run it by hand anytime with `python3 -I security/gate.py --local`. CI runs the same checks independently (not by calling the script) and only merges once its `security-gate` job, which requires both other jobs to succeed, is green — enforced as a required status check in branch protection.
 
 Details: [docs/SECURITY.md](docs/SECURITY.md) and [SECURITY_REPORT.md](SECURITY_REPORT.md).
 
