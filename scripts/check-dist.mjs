@@ -6,6 +6,16 @@ import { join, relative } from "node:path";
 
 const DIST = "dist";
 const WIDGET_PREFIX = "https://www.tradingview-widget.com/embed-widget/";
+// Hosts the compiled JS bundle itself is allowed to reference (widget URLs, the
+// one fetch() call to CoinGecko's public API in src/lib/market-data.ts).
+const ALLOWED_BUNDLE_HOSTS = ["www.tradingview-widget.com", "api.coingecko.com"];
+// The lookahead must also require a boundary (/, quote or end) right after the
+// allowed host, or "api.coingecko.com.evil.com" would pass by starting with an
+// allowed name.
+const BUNDLE_HOST_PATTERN = new RegExp(
+  `https?://(?!(?:${ALLOWED_BUNDLE_HOSTS.map((h) => h.replace(/\./g, "\\.")).join("|")})(?=[/"'\`]|$))[a-z0-9.-]+\\.[a-z]{2,}`,
+  "i",
+);
 const ALLOWED_LINK_HOSTS = new Set(["www.tradingview.com", "github.com", "www.sec.gov", "hsoja.github.io",
   // Fuentes de los datos escritos en src/data/daily.ts
   "www.federalreserve.gov", "www.bankofcanada.ca", "www.banxico.org.mx", "www.bls.gov", "www.bea.gov", "www.census.gov",
@@ -64,8 +74,11 @@ for (const file of html) {
 
 for (const file of js) {
   const code = readFileSync(file, "utf8");
-  if (/\.innerHTML\s*=|insertAdjacentHTML|document\.write\(|\beval\(|new Function\(/.test(code)) fail(file, "dangerous DOM API in bundle");
-  if (/https?:\/\/(?!www\.tradingview-widget\.com)[a-z0-9.-]+\.[a-z]{2,}/i.test(code.replace(/http:\/\/www\.w3\.org\/[^"']*/g, ""))) {
+  if (/\.innerHTML\s*(\+?=)|\.outerHTML\s*(\+?=)|insertAdjacentHTML|document\.write\(|\beval\(|new Function\(/.test(code)) fail(file, "dangerous DOM API in bundle");
+  // Only strip a w3.org URL when it's fully inside one pair of matching quotes
+  // or backticks (the SVG namespace literal, which minifiers render either
+  // way), so it can't eat into a later, real URL.
+  if (BUNDLE_HOST_PATTERN.test(code.replace(/(["'`])http:\/\/www\.w3\.org\/[^"'`]*\1/g, "$1$1"))) {
     fail(file, "bundle references an unexpected external URL");
   }
 }

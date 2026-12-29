@@ -2,6 +2,7 @@
 import Help from "../components/Help.astro";
 import Analyzer from "../components/Analyzer.astro";
 import Portfolio from "../components/Portfolio.astro";
+import Positions from "../components/Positions.astro";
 import Watchlist from "../components/Watchlist.astro";
 import Pillar from "../components/Pillar.astro";
 import Src from "../components/Src.astro";
@@ -296,9 +297,10 @@ const allSources = [...new Map(Object.values(sources).map((s) => [s.name, s])).v
   <div id="pilar-10" class="money">
     <div class="shell">
       <h2 class="title">Mi dinero</h2>
-      <p class="how"><strong>Cómo leer esto:</strong> primero revisas si tu reparto se alejó de tu plan; luego anotas empresas que quieres vigilar y las evalúas. Todo se calcula en tu navegador.</p>
+      <p class="how"><strong>Cómo leer esto:</strong> primero revisas si tu reparto se alejó de tu plan; después anotas tus posiciones y ves cuánto ganan o pierden; luego anotas empresas que quieres vigilar y las evalúas. Todo se calcula en tu navegador.</p>
     </div>
     <Portfolio />
+    <Positions />
     <div class="shell"><Watchlist /></div>
     <Analyzer />
   </div>
