@@ -54,6 +54,44 @@ const mood = marketQuotes([
 ]);
 // Solo los datos grandes de las dos economías de la tabla macro (EE. UU. y Canadá).
 const macroCalendar = widgetUrl("events", { ...BRAND, importanceFilter: "1", countryFilter: "us,ca" });
+// Los tres índices ya se usan en el sitio (ver src/data/markets.ts); "SameScale" es el modo de
+// comparación de TradingView para magnitudes distintas. Confirmado en el navegador el 2026-12-29:
+// sí normaliza a cambio % (eje en %, cada línea con su propio % de cambio).
+const indicesCompare = widgetUrl("advanced-chart", {
+  symbol: "FOREXCOM:SPXUSD",
+  compareSymbols: [
+    { symbol: "FOREXCOM:NSXUSD", position: "SameScale" },
+    { symbol: "FOREXCOM:DJI", position: "SameScale" },
+  ],
+  interval: "D",
+  timezone: "Etc/UTC",
+  theme: "dark",
+  style: "1",
+  backgroundColor: "rgba(18, 11, 8, 1)",
+  gridColor: "rgba(255, 170, 120, 0.06)",
+  allow_symbol_change: false,
+  hide_side_toolbar: false,
+  save_image: false,
+  calendar: false,
+  support_host: "https://www.tradingview.com",
+});
+// Inflación y tasa ya son porcentajes/tasas, no precios: "NewPriceScale" mantiene el valor real de
+// cada una en su propio eje, sin convertirlas a cambio %.
+const inflationVsRates = widgetUrl("advanced-chart", {
+  symbol: "ECONOMICS:USIRYY",
+  compareSymbols: [{ symbol: "ECONOMICS:USINTR", position: "NewPriceScale" }],
+  interval: "M",
+  timezone: "Etc/UTC",
+  theme: "dark",
+  style: "1",
+  backgroundColor: "rgba(18, 11, 8, 1)",
+  gridColor: "rgba(255, 170, 120, 0.06)",
+  allow_symbol_change: false,
+  hide_side_toolbar: false,
+  save_image: false,
+  calendar: false,
+  support_host: "https://www.tradingview.com",
+});
 const upcoming = nextEvent(CALENDAR, new Date());
 // Los titulares escritos a mano valen 3 días desde el más nuevo.
 const headlinesExpire = addDays(NEWS[0].date, 3);
@@ -248,6 +286,16 @@ const allSources = [...new Map(Object.values(sources).map((s) => [s.name, s])).v
       <h3 class="label-lg">Calendario en vivo: datos grandes de EE. UU. y Canadá</h3>
       <p class="muted small"><strong>Este recuadro en vivo de TradingView no está verificado:</strong> a diferencia de la tabla de arriba, no lo revisamos. Sus nombres de datos pueden salir en inglés: “Forecast” es lo esperado y “Actual” es lo que salió.</p>
       <TvWidget url={macroCalendar} title="Calendario económico de EE. UU. y Canadá en vivo" size="md" />
+    </div>
+    <div class="panel sub">
+      <h3 class="label-lg">Comparación en vivo: S&amp;P 500 vs. Nasdaq 100 y Dow</h3>
+      <p class="muted small"><strong>Este recuadro en vivo de TradingView no está verificado:</strong> a diferencia de la tabla de arriba, no lo revisamos. Compara los tres índices en cambio porcentual, no en precio.</p>
+      <TvWidget url={indicesCompare} title="S&P 500 comparado con Nasdaq 100 y Dow" size="md" />
+    </div>
+    <div class="panel sub">
+      <h3 class="label-lg">Comparación en vivo: inflación vs. tasa de la Reserva Federal (EE. UU.)</h3>
+      <p class="muted small"><strong>Este recuadro en vivo de TradingView no está verificado:</strong> a diferencia de la tabla de arriba, no lo revisamos. Muestra el valor real de cada dato (no un cambio porcentual), con datos mensuales.</p>
+      <TvWidget url={inflationVsRates} title="Inflación anual de EE. UU. comparada con la tasa de la Fed" size="md" />
     </div>
   </Pillar>
 
