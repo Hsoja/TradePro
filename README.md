@@ -16,7 +16,7 @@ TradePro collects the top market stories, live quotes, interactive charts, heatm
 - 📈 **Live prices** in a scrolling ticker, a multi-asset market snapshot and per-market quote boards.
 - 🕯️ **Interactive charts**: a full TradingView chart on every market page, with one-click symbol switching and search for any ticker.
 - 🗺️ **Heatmaps** for the S&P 500 and crypto, top US movers and forex cross rates.
-- 🗓️ **Economic calendar** filtered to the medium and high-impact releases that move markets.
+- 🗓️ **Economic calendar** in two live versions: the main one (home, news and calendar pages) is filtered to the medium and high-impact releases that move markets, while the one in the home page's "Semáforo macro" section shows only high-impact releases from the US and Canada.
 - 🕐 **Exchange hours board** showing which of six major exchanges are open now, computed in the browser for each time zone.
 - 🧮 **Company analyzer** (step 1 toward Quant-lab): pass or fail on revenue growth, margin, debt, cash and price, plus a small "anything odd?" check with three simple warning signs. Every figure is labelled verified with a citation or simulated, and a missing figure is shown as unverified, never as 0. Figures come from [Quant-lab](https://github.com/Hsoja/quant-lab)'s verified export.
 - ⚖️ **Portfolio rebalancer**: enter what you hold and what you want; it shows drift, a threshold alert and the exact amounts to buy or sell. All calculations run in the browser and nothing is stored.
