@@ -7,6 +7,11 @@ import {
   type Draft, type Loss, type Position,
 } from "../lib/positions";
 import { deleteAllPositions, loadPositions, savePositions, watchPositions } from "../lib/portfolio-storage";
+import { getCryptoStats, type CryptoStats, type CryptoSymbol } from "../lib/market-data";
+
+/** Symbols CoinGecko covers; only these rows get a volatility cell. */
+const CRYPTO_SYMBOLS: CryptoSymbol[] = ["BITSTAMP:BTCUSD", "BITSTAMP:ETHUSD"];
+const isCrypto = (symbol: string): symbol is CryptoSymbol => (CRYPTO_SYMBOLS as string[]).includes(symbol);
 
 const sign = (n: number) => `${n >= 0 ? "+" : "-"}${Math.abs(n).toFixed(1)} pts`;
 const verbs: Record<Row["action"], string> = { comprar: "Falta", vender: "Sobra", mantener: "En meta" };
@@ -184,6 +189,10 @@ function setupPositions() {
   let stored = false;
   /** The current-price fields on screen, each with its button. */
   let editors: { holds: (node: Node) => boolean; discard: () => void }[] = [];
+  /** BTC/ETH volatility, fetched once the portfolio holds a crypto position. null until it answers. */
+  let cryptoStats: Record<CryptoSymbol, CryptoStats> | null = null;
+  /** True once the CoinGecko request has been sent, so it is never repeated on later renders. */
+  let cryptoRequested = false;
 
   /** Drops what was typed and not confirmed, except beside `target`; `null` drops it everywhere. */
   const leaveFor = (target: Node | null) => editors.forEach((editor) => {
@@ -221,6 +230,24 @@ function setupPositions() {
     const node = find(`[data-pos-${key}]`);
     node.textContent = text;
     if (direction) node.dataset.tone = direction;
+  };
+
+  /** "Cargando…" until the CoinGecko answer is in; "no disponible" if it came back without this coin. */
+  const volatilityText = (symbol: CryptoSymbol) => {
+    if (cryptoStats === null) return "Cargando…";
+    const stats = cryptoStats[symbol];
+    return stats === null ? "no disponible" : `${stats.volatilityPct.toFixed(1)}%`;
+  };
+
+  /** Fetches BTC and ETH volatility once the portfolio holds a crypto position, never more than once,
+   * and never only for the coin the visitor holds (docs/SECURITY.md, "External data exception"). */
+  const requestCryptoStats = () => {
+    if (cryptoRequested) return;
+    cryptoRequested = true;
+    getCryptoStats().then((stats) => {
+      cryptoStats = stats;
+      renderResults();
+    });
   };
 
   /** Read-only views: totals, charts and table. */
@@ -283,6 +310,7 @@ function setupPositions() {
         cell("Precio actual (mark)", p.markPrice === null ? MISSING : price(p.markPrice), p.markPrice === null ? "" : p.markDate ? `Puesto por ti el ${day(p.markDate)}` : "Puesto por ti"),
         cell("PNL %", m.pnlPct === null ? MISSING : signedPct(m.pnlPct), m.pnlUsd === null ? "" : signedMoney(m.pnlUsd), m.pnlPct === null ? "" : tone(m.pnlPct)),
         cell("Valor de la posición", m.valueUsd === null ? MISSING : money(m.valueUsd)),
+        cell("Volatilidad (30d)", isCrypto(p.symbol) ? volatilityText(p.symbol) : "—"),
       );
       return row;
     }));
@@ -420,6 +448,7 @@ function setupPositions() {
     positions.push(checked.position);
     fields.forEach((name) => { field(name).value = ""; });
     message.textContent = persist() ? `Posición de ${instrumentName(checked.position.symbol)} registrada.` : NO_SAVE;
+    if (isCrypto(checked.position.symbol)) requestCryptoStats();
     render();
   };
 
@@ -443,6 +472,7 @@ function setupPositions() {
     storageNote.textContent = saved.available
       ? ""
       : "Este navegador no permite guardar datos. Puedes registrar posiciones, pero se borrarán al recargar.";
+    if (positions.some((p) => isCrypto(p.symbol))) requestCryptoStats();
     render();
   };
 
