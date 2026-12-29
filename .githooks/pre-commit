@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! git diff --cached --name-only -z --diff-filter=ACM >/dev/null; then
+  echo "pre-commit: git diff --cached falló; aborta por seguridad en vez de dejar pasar el chequeo por nombre." >&2
+  exit 1
+fi
+
+while IFS= read -r -d '' f; do
+  base="$(basename "$f")"
+  base_lc="$(printf '%s' "$base" | tr '[:upper:]' '[:lower:]')"
+
+  if [[ "$base_lc" == ".env.example" ]]; then
+    continue
+  fi
+
+  if [[ "$base_lc" == ".env" || "$base_lc" == .env.* || "$base_lc" == *.pem || "$base_lc" == *.key ]]; then
+    echo "pre-commit: archivo bloqueado por nombre: $f (.env, .pem y .key no se commitean; .env.example sí está permitido)" >&2
+    exit 1
+  fi
+done < <(git diff --cached --name-only -z --diff-filter=ACM)
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks no está instalado. Instálalo (brew install gitleaks) antes de commitear." >&2
+  exit 1
+fi
+
+gitleaks protect --staged --verbose --redact

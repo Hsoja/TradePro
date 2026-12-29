@@ -5,6 +5,7 @@ import data from "../data/company-facts.json";
 import type { Figures } from "../lib/checks";
 import { SIMULATED, SIMULATED_TICKER } from "../data/simulated";
 import { href } from "../lib/url";
+import { NUMBER_HINT } from "../lib/rebalance";
 
 const companies = Object.entries(data.companies);
 ---
@@ -20,7 +21,7 @@ const companies = Object.entries(data.companies);
 
   <div class="qa-inputs">
     <label>Símbolo de la empresa (ticker) <input type="text" data-ticker maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AAPL" /></label>
-    <label>Tu precio (US$) <input type="number" data-price min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" /></label>
+    <label>Tu precio (US$) <input type="text" data-price inputmode="decimal" autocomplete="off" aria-describedby="qa-price-hint" placeholder="0.00" /></label>
     <label>Tu horizonte
       <select data-years>
         <option value="1">1 año</option>
@@ -32,8 +33,9 @@ const companies = Object.entries(data.companies);
     <button type="button" class="qa-btn" data-run>Analizar una empresa</button>
     <button type="button" class="qa-btn qa-btn-ghost" data-demo={SIMULATED_TICKER}>Ver ejemplo simulado</button>
   </div>
+  <p class="small" id="qa-price-hint">{NUMBER_HINT}</p>
   <p class="qa-source">Disponibles en este prototipo: {companies.map(([t]) => t).join(", ")}. Nada de lo que escribes se guarda ni se envía.</p>
-  <p class="qa-message" role="status" data-message></p>
+  <p id="qa-analyzer-message" class="qa-message" role="status" data-message></p>
 
   {companies.map(([ticker, company]) => <CompanyResult ticker={ticker} company={company as typeof company & { figures: Figures }} />)}
   <CompanyResult ticker={SIMULATED_TICKER} company={{ name: "Limonada Ejemplo S.A.", figures: SIMULATED }} simulated />

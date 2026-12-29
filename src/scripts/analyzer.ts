@@ -1,5 +1,6 @@
 /** Shows the pre-rendered result for a ticker and fills in the price row. Text only, nothing stored. */
 import { priceCheck, NOT_VERIFIED, type Figures } from "../lib/checks";
+import { FORMAT_ERROR, badFormat, readDecimal } from "../lib/rebalance";
 
 export function setupAnalyzer() {
   const root = document.querySelector<HTMLElement>("[data-analyzer]");
@@ -9,9 +10,17 @@ export function setupAnalyzer() {
   const years = root.querySelector<HTMLSelectElement>("[data-years]")!;
   const message = root.querySelector<HTMLElement>("[data-message]")!;
 
+  /** Marks the price field as wrong and ties it to the message; its hint stays tied either way. */
+  const flagPrice = (bad: boolean) => {
+    if (bad) price.setAttribute("aria-invalid", "true");
+    else price.removeAttribute("aria-invalid");
+    price.setAttribute("aria-describedby", bad ? `qa-price-hint ${message.id}` : "qa-price-hint");
+  };
+
   const run = () => {
     const symbol = ticker.value.trim().toUpperCase();
     root.querySelectorAll<HTMLElement>("[data-result]").forEach((r) => (r.hidden = true));
+    flagPrice(false);
     if (!/^[A-Z][A-Z.-]{0,9}$/.test(symbol)) {
       message.textContent = "Escribe un ticker, por ejemplo AAPL.";
       return;
@@ -21,9 +30,17 @@ export function setupAnalyzer() {
       message.textContent = `${symbol}: ${NOT_VERIFIED}. Todavía no tenemos su 10-K (los fondos como VOO no presentan 10-K).`;
       return;
     }
+    // A price that can't be read gives no result at all, instead of one with another figure.
+    if (badFormat(price.value)) {
+      flagPrice(true);
+      message.textContent = `Tu precio (US$): ${FORMAT_ERROR}`;
+      price.focus();
+      return;
+    }
     // Only the verified earnings per share travels to the browser; absent means unverified.
     const eps = result.dataset.eps ? { value: Number(result.dataset.eps), periodEnd: "", tag: "", phrase: "" } : null;
-    const check = priceCheck({ epsDiluted: { current: eps, prior: null } }, Number(price.value));
+    // An empty price stays unverified.
+    const check = priceCheck({ epsDiluted: { current: eps, prior: null } }, readDecimal(price.value) ?? 0);
     const row = result.querySelector<HTMLElement>("[data-price-row]")!;
     row.dataset.status = check.status;
     result.querySelector("[data-price-mark]")!.textContent = { pasa: "PASA", "no-pasa": "NO PASA", "no-verificado": "NO VERIFICADO" }[check.status];
@@ -59,6 +76,17 @@ export function setupAnalyzer() {
     });
   });
 
+  // An edited price hides the result worked out with the old one, until "Analizar" is pressed again.
+  // No error is announced while typing; a corrected price loses its mark.
+  price.addEventListener("input", () => {
+    root.querySelectorAll<HTMLElement>("[data-result]:not([hidden])").forEach((r) => {
+      r.hidden = true;
+      message.textContent = "";
+    });
+    if (!price.hasAttribute("aria-invalid") || badFormat(price.value)) return;
+    flagPrice(false);
+    message.textContent = "";
+  });
   root.querySelector("[data-run]")!.addEventListener("click", run);
   root.querySelector<HTMLButtonElement>("[data-demo]")!.addEventListener("click", (event) => {
     ticker.value = (event.currentTarget as HTMLButtonElement).dataset.demo ?? "";

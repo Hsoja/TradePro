@@ -4,7 +4,7 @@ set -u
 cd "$(git rev-parse --show-toplevel)" || exit 2
 status=0
 
-tracked=$(git ls-files | grep -E '(^|/)(\.env(\..*)?|credentials[^/]*\.json|token[^/]*\.json|id_rsa)$|(^|/)secrets/|\.(pem|key|p12|log|bak|dump|sqlite3?|db)$' | grep -v -E '(^|/)\.env\.example$')
+tracked=$(git -c core.quotePath=false ls-files | grep -iE '(^|/)(\.env(\..*)?|credentials[^/]*\.json|token[^/]*\.json|id_rsa)$|(^|/)secrets/|\.(pem|key|p12|log|bak|dump|sqlite3?|db)$' | grep -v -iE '(^|/)\.env\.example$')
 if [ -n "$tracked" ]; then
   echo "FAIL: sensitive files tracked by Git:"
   echo "$tracked"
