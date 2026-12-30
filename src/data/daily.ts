@@ -16,6 +16,8 @@ const S = {
   trade: { name: "Reuters (en Investing.com)", url: "https://www.investing.com/news/economic-indicators/us-goods-trade-deficit-hits-a-record-on-ailed-imports-surge-5104794" },
   chips: { name: "Yahoo Finance, sobre la ley de chips", url: "https://finance.yahoo.com/markets/article/trump-wont-sign-chip-export-control-bill-saying-it-does-serious-damage-to-us-china-relations-221512574.html" },
   confidence: { name: "Reuters (en Yahoo Finance), sobre los consumidores", url: "https://finance.yahoo.com/economy/articles/us-consumer-confidence-falls-december-151855587.html" },
+  claims: { name: "Oficina de Empleo y Capacitación de EE. UU. (calendario de publicación)", url: "https://oui.doleta.gov/unemploy/claims_arch.asp" },
+  ism: { name: "Investing.com (calendario del ISM Manufacturero)", url: "https://www.investing.com/economic-calendar/ism-manufacturing-pmi-173" },
   fed: { name: "Reserva Federal", url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" },
   fomc: { name: "Calendario de la Reserva Federal", url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" },
   fedDec: { name: "Calendario de diciembre de la Reserva Federal", url: "https://www.federalreserve.gov/newsevents/2026-december.htm" },
@@ -42,7 +44,7 @@ export const TODAY = {
     source: S.close,
   },
   why: {
-    text: "Cayeron empresas de chips, subió el interés de los bonos de EE. UU. y siguió la preocupación por Cuba.",
+    text: "Micron y otras empresas de chips de memoria cayeron por una previsión de precios más débil, subió el interés de los bonos de EE. UU. y siguió la preocupación por el ataque en Cuba.",
     source: S.live,
   },
   light: {
@@ -73,17 +75,23 @@ export const CALENDAR: CalendarEvent[] = [
   { date: "2026-12-30", time: "14:00", country: "Estados Unidos", importance: "alta", topic: "tasas",
     name: "Actas de la Fed (notas de su reunión de diciembre)", previous: NOT_VERIFIED, expected: NOT_VERIFIED,
     meaning: "Si hablan de más subidas, la bolsa suele sufrir. Si hablan de esperar, suele dar alivio.", source: S.fedDec },
+  { date: "2026-12-31", time: "08:30", country: "Estados Unidos", importance: "baja", topic: "empleo",
+    name: "Peticiones semanales de desempleo (semana que terminó el 26 de dic)", previous: NOT_VERIFIED, expected: NOT_VERIFIED,
+    meaning: "Más peticiones: se está perdiendo más empleo. Menos peticiones: el mercado laboral aguanta.", source: S.claims },
   { date: "2027-01-04", time: "10:00", country: "Estados Unidos", importance: "baja", topic: "pib",
     name: "Gasto en construcción de noviembre", previous: NOT_VERIFIED, expected: NOT_VERIFIED,
     meaning: "Más alto: se está construyendo más. Más bajo: la construcción se frena.", source: S.census },
+  { date: "2027-01-05", time: "10:00", country: "Estados Unidos", importance: "media", topic: "pib",
+    name: "ISM Manufacturero de diciembre", previous: NOT_VERIFIED, expected: NOT_VERIFIED,
+    meaning: "Arriba de 50: la manufactura crece. Abajo de 50: se contrae.", source: S.ism },
 ];
 
 /** Último día que el calendario de arriba fue revisado. */
-export const CALENDAR_COVERS_UNTIL = "2027-01-04";
+export const CALENDAR_COVERS_UNTIL = "2027-01-05";
 
 export const BANKS = [
   { id: "fed", name: "Fed (EE. UU.)", rate: "4.00% a 4.25%", change: "Subió 0.25 puntos el 9 de diciembre", next: "26 y 27 de enero de 2027", expires: "2027-01-26",
-    market: "Sube: el 29 de diciembre los mercados daban entre 82% y 85% de probabilidad a otra subida en enero. Es una apuesta del mercado, no un hecho.",
+    market: "Sube: el 29 de diciembre, según CME FedWatch, el mercado daba 82% de probabilidad a otra subida en enero. Es una apuesta del mercado, no un hecho.",
     source: S.fed, nextSource: S.fomc, marketSource: S.live },
   { id: "boc", name: "Banco de Canadá", rate: "2.75%", change: "Subió 0.25 puntos el 9 de diciembre", next: "27 de enero de 2027", expires: "2027-01-26",
     market: NOT_VERIFIED, source: S.boc, nextSource: S.boc, marketSource: null },

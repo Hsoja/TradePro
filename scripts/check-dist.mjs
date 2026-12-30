@@ -19,7 +19,8 @@ const BUNDLE_HOST_PATTERN = new RegExp(
 const ALLOWED_LINK_HOSTS = new Set(["www.tradingview.com", "github.com", "www.sec.gov", "hsoja.github.io", "www.coingecko.com",
   // Fuentes de los datos escritos en src/data/daily.ts
   "www.federalreserve.gov", "www.bankofcanada.ca", "www.banxico.org.mx", "www.bls.gov", "www.bea.gov", "www.census.gov",
-  "www150.statcan.gc.ca", "www.inegi.org.mx", "finance.yahoo.com", "www.fool.com", "www.nationthailand.com", "www.investing.com"]);
+  "www150.statcan.gc.ca", "www.inegi.org.mx", "finance.yahoo.com", "www.fool.com", "www.nationthailand.com", "www.investing.com",
+  "oui.doleta.gov"]);
 const problems = [];
 
 if (!existsSync(DIST)) {
