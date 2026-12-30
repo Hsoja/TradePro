@@ -45,6 +45,28 @@ def requerir_herramienta(nombre, cmd, motivo_si_falta):
     run(nombre, cmd)
 
 
+def correr_semgrep():
+    """Aviso, no bloqueo: Semgrep es nuevo aquí (2026-12-30) y sus hallazgos
+    todavía no se han revisado con Katherine, así que un hallazgo cuenta
+    como advertencia visible, nunca como fallo que bloquee el push."""
+    nombre = "semgrep (aviso, no bloquea)"
+    if shutil.which("semgrep") is None:
+        print(f"\n--- {nombre} ---")
+        print(f"{GRAY}semgrep no está instalado — instálalo con 'pip install semgrep' para ver este aviso{RESET}")
+        results.append((nombre, "no_verificado", "no instalado"))
+        return
+    print(f"\n--- {nombre} ---")
+    proc = subprocess.run(
+        ["semgrep", "scan", "--config", "p/javascript", "--config", "p/typescript",
+         "--config", "p/python", "--metrics=off", "--error"],
+        cwd=REPO_ROOT,
+    )
+    if proc.returncode == 0:
+        results.append((nombre, "ok", "sin hallazgos"))
+    else:
+        results.append((nombre, "advertencia", "hay hallazgos — revísalos arriba antes de fusionar"))
+
+
 def main():
     if not (REPO_ROOT / "package.json").exists():
         print("No se encontró package.json en la raíz del repo; aborta.", file=sys.stderr)
@@ -67,16 +89,21 @@ def main():
         "instálalo con 'brew install gitleaks'; sin él, un secreto podría salir de "
         "esta máquina sin que nada local lo detecte antes del push",
     )
+    correr_semgrep()
 
     print("\n=== Resumen ===")
     fallos = 0
     no_verificados = 0
+    advertencias = 0
     for nombre, estado, _ in results:
         if estado == "ok":
             print(f"{GREEN}🟢 {nombre}{RESET}")
         elif estado == "fallo":
             print(f"{RED}🔴 {nombre}{RESET}")
             fallos += 1
+        elif estado == "advertencia":
+            print(f"🟡 {nombre} — ver hallazgos arriba")
+            advertencias += 1
         else:
             print(f"⚪ {nombre} — no verificado")
             no_verificados += 1
@@ -84,6 +111,8 @@ def main():
     if fallos:
         print(f"\n{RED}Bloqueado: {fallos} hallazgo(s) alto(s)/crítico(s). No empujes ni abras PR hasta corregirlos.{RESET}")
         sys.exit(1)
+    if advertencias:
+        print(f"\n🟡 {advertencias} aviso(s) sin bloquear (ver arriba, p. ej. Semgrep) — revísalos antes de fusionar, pero no detienen el push.")
     if no_verificados:
         print(f"\n{GRAY}Aprobado con riesgos: {no_verificados} punto(s) no verificado(s) localmente (ver arriba). El CI los cubre antes de fusionar.{RESET}")
         sys.exit(0)

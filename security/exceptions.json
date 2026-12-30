@@ -1,0 +1,23 @@
+{
+  "_comentario": "Excepciones de seguridad para TradePro. Una excepción 'pendiente' nunca equivale a aprobada: solo Katherine puede pasarla a 'aprobada' o 'resuelta', y este archivo nunca inventa su aprobación.",
+  "excepciones": [
+    {
+      "regla": "Punto 14 (cabeceras de seguridad completas)",
+      "motivo": "Publicación del PR #17 en GitHub Pages, antes de que Cloudflare Pages fuera el sitio principal",
+      "riesgo": "Clickjacking (sin X-Frame-Options/CSP completos en el host que servía el contenido real)",
+      "aprobo": "Katherine",
+      "vence": "2027-01-25 (o antes, al fusionar el PR #22)",
+      "estado": "resuelta",
+      "evidencia": "2026-12-30: PR #22 ya está fusionado (2026-12-24). Verificado con 'curl -I' que https://hsoja-tradepro.pages.dev/ (Cloudflare Pages, el sitio real) envía strict-transport-security, content-security-policy, x-content-type-options: nosniff, x-frame-options: DENY y permissions-policy. GitHub Pages (https://hsoja.github.io/TradePro/) ya no sirve el sitio real: solo una página de redirección estática con su propio CSP restrictivo (default-src 'none'). La condición de vencimiento ya se cumplió."
+    },
+    {
+      "regla": "Escaneo dinámico OWASP ZAP",
+      "motivo": "Nunca se ha corrido ZAP contra este proyecto",
+      "riesgo": "Posibles vulnerabilidades dinámicas no detectadas por los escáneres estáticos (npm audit, gitleaks, Semgrep)",
+      "aprobo": null,
+      "vence": null,
+      "estado": "pendiente",
+      "evidencia": "TradePro es MODO A: sitio estático, sin backend, sin cuentas ni datos de usuario, sin formularios que envíen a ningún lado (confirmado: ningún <form> con action real en el código). Por la Bitácora de seguridad base, en una web estática sin datos un ZAP 'no verificado' puede no bloquear la publicación, PERO solo con el OK por escrito de Katherine para esa publicación concreta. Ese OK no existe todavía — esta excepción queda en 'pendiente', nunca aprobada automáticamente."
+    }
+  ]
+}
