@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { BANKS, CALENDAR, MACRO, NEWS, TODAY } from "../src/data/daily";
 import { CONCEPTS } from "../src/data/concepts";
-import { TICKER_RE, inRange, isExpired, nextEvent, summaryIsCurrent, torontoParts } from "../src/lib/daily";
+import { TICKER_RE, inRange, isExpired, nextEvent, partitionNews, summaryIsCurrent, torontoParts } from "../src/lib/daily";
 
 const at = (iso: string) => new Date(iso);
 
@@ -34,6 +34,17 @@ describe("fechas de la página diaria", () => {
     expect(isExpired("2026-12-24", at("2026-12-24T12:00:00-05:00"))).toBe(false);
     expect(isExpired("2026-12-24", at("2026-12-25T12:00:00-05:00"))).toBe(true);
   });
+  it("partitionNews nunca repite un elemento entre hero y rest", () => {
+    const items = Array.from({ length: 12 }, (_, i) => ({ id: i }));
+    const { hero, rest } = partitionNews(items, 3, 10);
+    expect(hero).toEqual([{ id: 0 }, { id: 1 }, { id: 2 }]);
+    expect(rest).toEqual(items.slice(3, 10));
+    const vistos = new Set([...hero, ...rest]);
+    expect(vistos.size).toBe(hero.length + rest.length);
+  });
+  it("partitionNews rechaza un hero más grande que el total", () => {
+    expect(() => partitionNews([1, 2, 3], 5, 3)).toThrow();
+  });
 });
 
 describe("contenido", () => {
@@ -61,17 +72,15 @@ describe("portada", () => {
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
     expect(page).not.toContain("technicalAnalysis");
   });
-  it("no repite la misma noticia entre el hero y el Pilar 8", async () => {
+  it("el hero y el Pilar 8 reparten las NEWS reales sin repetir ninguna", () => {
+    const { hero, rest } = partitionNews(NEWS, 3, 10);
+    const vistos = new Set([...hero, ...rest]);
+    expect(vistos.size).toBe(hero.length + rest.length);
+  });
+  it("la portada arma hero y Pilar 8 con partitionNews, no con .slice directo", async () => {
     const fs = await import("node:fs");
     const page = fs.readFileSync("src/pages/index.astro", "utf8");
-    const slices = [...page.matchAll(/NEWS\.slice\((\d+),\s*(\d+)\)/g)].map((m) => [Number(m[1]), Number(m[2])] as const);
-    expect(slices.length).toBeGreaterThanOrEqual(2);
-    const seen = new Set<number>();
-    for (const [start, end] of slices) {
-      for (let i = start; i < end; i++) {
-        expect(seen.has(i)).toBe(false);
-        seen.add(i);
-      }
-    }
+    expect(page).toContain("partitionNews");
+    expect(page).not.toMatch(/NEWS\.slice\(/);
   });
 });
