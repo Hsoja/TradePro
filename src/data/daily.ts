@@ -11,13 +11,13 @@ export const NOT_VERIFIED = "No verificado todavía";
 const S = {
   close: { name: "AP (en Yahoo Finance)", url: "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html" },
   live: { name: "Yahoo Finance, mercado del 29 de diciembre", url: "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html" },
-  bond: { name: "Reuters (en Yahoo Finance), sobre los bonos", url: "https://finance.yahoo.com/markets/stocks/articles/wall-st-set-muted-open-133414180.html" },
+  bond: { name: "Reuters (en Yahoo Finance), resumen del cierre", url: "https://finance.yahoo.com/markets/stocks/articles/wall-st-set-muted-open-133414180.html" },
   memory: { name: "Yahoo Finance, sobre chips de memoria", url: "https://finance.yahoo.com/markets/stocks/articles/trendforce-sees-memory-price-gains-203942757.html" },
   trade: { name: "Reuters (en Investing.com)", url: "https://www.investing.com/news/economic-indicators/us-goods-trade-deficit-hits-a-record-on-ailed-imports-surge-5104794" },
   chips: { name: "Yahoo Finance, sobre la ley de chips", url: "https://finance.yahoo.com/markets/article/trump-wont-sign-chip-export-control-bill-saying-it-does-serious-damage-to-us-china-relations-221512574.html" },
   confidence: { name: "Reuters (en Yahoo Finance), sobre los consumidores", url: "https://finance.yahoo.com/economy/articles/us-consumer-confidence-falls-december-151855587.html" },
   claims: { name: "Oficina de Empleo y Capacitación de EE. UU. (calendario de publicación)", url: "https://oui.doleta.gov/unemploy/claims_arch.asp" },
-  ism: { name: "Investing.com (calendario del ISM Manufacturero)", url: "https://www.investing.com/economic-calendar/ism-manufacturing-pmi-173" },
+  ism: { name: "ISM (calendario oficial de publicación)", url: "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/" },
   fed: { name: "Reserva Federal", url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" },
   fomc: { name: "Calendario de la Reserva Federal", url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" },
   fedDec: { name: "Calendario de diciembre de la Reserva Federal", url: "https://www.federalreserve.gov/newsevents/2026-december.htm" },
@@ -29,7 +29,7 @@ const S = {
   jobs: { name: "Oficina de Estadísticas Laborales de EE. UU.", url: "https://www.bls.gov/news.release/empsit.nr0.htm" },
   gdp: { name: "Oficina de Análisis Económico de EE. UU.", url: "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd" },
   pce: { name: "Oficina de Análisis Económico de EE. UU.", url: "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026" },
-  census: { name: "Oficina del Censo de EE. UU.", url: "https://www.census.gov/economic-indicators/calendar-listview.html" },
+  census: { name: "Oficina del Censo de EE. UU. (calendario de Gasto en Construcción)", url: "https://www.census.gov/construction/c30/release.html" },
   statcanGdp: { name: "Statistics Canada", url: "https://www150.statcan.gc.ca/n1/daily-quotidien/261223/dq261223a-eng.htm" },
   inegi: { name: "INEGI", url: "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_1q2026_12.pdf" },
   oil: { name: "Yahoo Finance (precios pasados del petróleo)", url: "https://finance.yahoo.com/quote/CL=F/history/" },
@@ -44,13 +44,13 @@ export const TODAY = {
     source: S.close,
   },
   why: {
-    text: "Micron y otras empresas de chips de memoria cayeron por una previsión de precios más débil, subió el interés de los bonos de EE. UU. y siguió la preocupación por el ataque en Cuba.",
-    source: S.live,
+    text: "Pesaron más las dudas sobre la inversión en inteligencia artificial —un hackeo a los modelos Gemini de Google y la nueva ley de chips para China— y la subida del rendimiento de los bonos de EE. UU. El ataque en Cuba quedó más en segundo plano: al no haber represalia militar, el mercado lo vio como un riesgo contenido.",
+    source: S.bond,
   },
   light: {
     color: "amarillo" as const,
     label: "Amarillo: precaución",
-    reason: "La bajada fue pequeña, pero el interés de los bonos está alto y sigue el riesgo por Cuba y China.",
+    reason: "La bajada fue pequeña, pero el rendimiento de los bonos llegó a su nivel más alto desde el 4 de diciembre y las dudas sobre la inversión en IA no se disipan; el riesgo de Cuba, por ahora, se ve contenido.",
   },
 };
 
@@ -82,7 +82,7 @@ export const CALENDAR: CalendarEvent[] = [
     name: "Gasto en construcción de noviembre", previous: "+1.7% (octubre)", expected: NOT_VERIFIED,
     meaning: "Más alto: se está construyendo más. Más bajo: la construcción se frena.", source: S.census },
   { date: "2027-01-05", time: "10:00", country: "Estados Unidos", importance: "media", topic: "pib",
-    name: "ISM Manufacturero de diciembre", previous: "55.4 (noviembre)", expected: NOT_VERIFIED,
+    name: "ISM Manufacturero de diciembre", previous: "55.4 (noviembre, dato de Investing.com)", expected: NOT_VERIFIED,
     meaning: "Arriba de 50: la manufactura crece. Abajo de 50: se contrae.", source: S.ism },
 ];
 
@@ -120,7 +120,7 @@ export const MACRO = [
 export type NewsItem = { date: string; headline: string; kind: "Hecho verificado" | "Opinión"; affects: string; source: Source };
 
 export const NEWS: NewsItem[] = [
-  { date: "2026-12-29", headline: "El préstamo a 10 años al gobierno de EE. UU. volvió a pagar más de 5%, algo que no pasaba desde el 4 de diciembre.", kind: "Hecho verificado", affects: "Hipotecas, préstamos y acciones de crecimiento.", source: S.bond },
+  { date: "2026-12-29", headline: "El rendimiento del bono de EE. UU. a 10 años llegó a 5.105% durante la sesión, su nivel más alto desde el 4 de diciembre.", kind: "Hecho verificado", affects: "Hipotecas, préstamos y acciones de crecimiento.", source: S.bond },
   { date: "2026-12-29", headline: "Una consultora prevé que los chips de memoria subirán de precio más despacio. Las acciones de Micron cayeron.", kind: "Hecho verificado", affects: "Empresas de chips y de inteligencia artificial.", source: S.memory },
   { date: "2026-12-28", headline: "EE. UU. atacó una instalación militar y un astillero en La Habana, Cuba.", kind: "Hecho verificado", affects: "El ánimo de los inversionistas, los viajes y el petróleo.", source: S.live },
   { date: "2026-12-28", headline: "En noviembre, EE. UU. compró en mercancías US$162,700 millones más de lo que vendió. Es un récord.", kind: "Hecho verificado", affects: "El cálculo del crecimiento de EE. UU. y el dólar.", source: S.trade },

@@ -20,7 +20,7 @@ const ALLOWED_LINK_HOSTS = new Set(["www.tradingview.com", "github.com", "www.se
   // Fuentes de los datos escritos en src/data/daily.ts
   "www.federalreserve.gov", "www.bankofcanada.ca", "www.banxico.org.mx", "www.bls.gov", "www.bea.gov", "www.census.gov",
   "www150.statcan.gc.ca", "www.inegi.org.mx", "finance.yahoo.com", "www.fool.com", "www.nationthailand.com", "www.investing.com",
-  "oui.doleta.gov"]);
+  "oui.doleta.gov", "www.ismworld.org"]);
 const problems = [];
 
 if (!existsSync(DIST)) {
