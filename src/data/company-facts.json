@@ -1,75 +1,142 @@
 {
- "source": "Quant-lab (extraídas de SEC EDGAR y pasadas por su verificador de citas)",
- "built": "2026-12-08",
+ "source": "SEC EDGAR, descargadas el 2026-12-30",
+ "built": "2026-12-30",
  "companies": {
-  "SPGI": {
-   "name": "S&P Global",
+  "NVDA": {
+   "name": "NVIDIA",
    "form": "10-K",
-   "periodEnd": "2025-12-31",
-   "filingDate": null,
-   "accession": "0000064040-26-000013",
-   "url": "https://www.sec.gov/Archives/edgar/data/64040/000006404026000013/",
+   "periodEnd": "2026-01-25",
+   "priorEnd": "2025-01-26",
+   "filingDate": "2026-02-25",
+   "accession": "0001045810-26-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+   "sha256": "c45cfa355c641081c1ac88b38c8b8d86e4249df97c0e6aea1765268e5e04a602",
    "figures": {
     "revenue": {
      "current": {
-      "value": 15336000000.0,
-      "periodEnd": "2025-12-31",
-      "tag": "Ingresos",
-      "phrase": "ts of Income (in millions, except per share data) Year Ended December 31, 2025 2024 2023 Revenue $ 15,336"
+      "value": 215938000000.0,
+      "periodEnd": "2026-01-25",
+      "tag": "us-gaap:Revenues",
+      "phrase": "Year Ended      Jan 25, 2026    Jan 26, 2025    Jan 28, 2024    Revenue  $  215,938"
      },
      "prior": {
-      "value": 14208000000.0,
-      "periodEnd": "2024-12-31",
-      "tag": "Ingresos",
-      "phrase": ""
+      "value": 130497000000.0,
+      "periodEnd": "2025-01-26",
+      "tag": "us-gaap:Revenues",
+      "phrase": "Year Ended      Jan 25, 2026    Jan 26, 2025    Jan 28, 2024    Revenue  $  215,938       $  130,497"
      }
     },
     "operatingIncome": {
      "current": {
-      "value": 6478000000.0,
-      "periodEnd": "2025-12-31",
-      "tag": "Utilidad operativa",
-      "phrase": "n dispositions, net ( 273 ) ( 59 ) 70 Equity in income on unconsolidated subsidiaries ( 28 ) ( 43 ) ( 36 ) Operating profit 6,478"
+      "value": 130387000000.0,
+      "periodEnd": "2026-01-25",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "4,579       3,491       2,654       Total operating expenses  23,076       16,405       11,329       Operating income  130,387"
      },
-     "prior": null
+     "prior": {
+      "value": 81453000000.0,
+      "periodEnd": "2025-01-26",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": ",491       2,654       Total operating expenses  23,076       16,405       11,329       Operating income  130,387       81,453"
+     }
     },
     "netIncome": {
      "current": {
-      "value": 4471000000.0,
-      "periodEnd": "2025-12-31",
-      "tag": "Utilidad neta",
-      "phrase": "Less: net income attributable to noncontrolling interests ( 349 ) ( 315 ) ( 267 ) Net income attributable to S&P Global Inc. $ 4,471"
+      "value": 120067000000.0,
+      "periodEnd": "2026-01-25",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "e tax  141,450       84,026       33,818       Income tax expense  21,383       11,146       4,058       Net income  $  120,067"
      },
-     "prior": null
+     "prior": {
+      "value": 72880000000.0,
+      "periodEnd": "2025-01-26",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "84,026       33,818       Income tax expense  21,383       11,146       4,058       Net income  $  120,067       $  72,880"
+     }
     },
     "operatingCashFlow": {
-     "current": null,
-     "prior": null
+     "current": {
+      "value": 102718000000.0,
+      "periodEnd": "2026-01-25",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "2,025       Other long-term liabilities  1,844       1,221       514       Net cash provided by operating activities  102,718"
+     },
+     "prior": {
+      "value": 64089000000.0,
+      "periodEnd": "2025-01-26",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "Other long-term liabilities  1,844       1,221       514       Net cash provided by operating activities  102,718       64,089"
+     }
     },
     "capex": {
      "current": {
-      "value": 195000000.0,
-      "periodEnd": "2025-12-31",
-      "tag": "CAPEX (compra de propiedad, planta y equipo)",
-      "phrase": "1,129 185 118 139 Corporate 15 13 14 10 6 4 Total $ 1,179 $ 1,173 $ 1,143 $ 195"
+      "value": 6042000000.0,
+      "periodEnd": "2026-01-25",
+      "tag": "us-gaap:PaymentsToAcquireProductiveAssets",
+      "phrase": "Groq, Inc.   ( 13,000 )      —       —       Purchases related to property and equipment and intangible assets  ( 6,042"
      },
-     "prior": null
+     "prior": {
+      "value": 3236000000.0,
+      "periodEnd": "2025-01-26",
+      "tag": "us-gaap:PaymentsToAcquireProductiveAssets",
+      "phrase": "c.   ( 13,000 )      —       —       Purchases related to property and equipment and intangible assets  ( 6,042 )      ( 3,236"
+     }
     },
     "epsDiluted": {
-     "current": null,
-     "prior": null
+     "current": {
+      "value": 4.9,
+      "periodEnd": "2026-01-25",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "760                     Net income per share:              Basic  $  4.93       $  2.97       $  1.21       Diluted  $  4.90"
+     },
+     "prior": {
+      "value": 2.94,
+      "periodEnd": "2025-01-26",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "Net income per share:              Basic  $  4.93       $  2.97       $  1.21       Diluted  $  4.90       $  2.94"
+     }
     },
     "receivables": {
-     "current": null,
-     "prior": null
+     "current": {
+      "value": 38466000000.0,
+      "periodEnd": "2026-01-25",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "equivalents  $  10,605       $  8,589       Marketable securities  51,951       34,621       Accounts receivable, net  38,466"
+     },
+     "prior": {
+      "value": 23065000000.0,
+      "periodEnd": "2025-01-26",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "$  10,605       $  8,589       Marketable securities  51,951       34,621       Accounts receivable, net  38,466       23,065"
+     }
     },
     "debtLongTerm": {
-     "current": null,
-     "prior": null
+     "current": {
+      "value": 7469000000.0,
+      "periodEnd": "2026-01-25",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "11,737       Short-term debt  999       —       Total current liabilities  32,163       18,047       Long-term debt  7,469"
+     },
+     "prior": {
+      "value": 8463000000.0,
+      "periodEnd": "2025-01-26",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "Short-term debt  999       —       Total current liabilities  32,163       18,047       Long-term debt  7,469       8,463"
+     }
     },
     "debtShortTerm": {
-     "current": null,
-     "prior": null
+     "current": {
+      "value": 999000000.0,
+      "periodEnd": "2026-01-25",
+      "tag": "us-gaap:DebtCurrent",
+      "phrase": "ayable  $  9,812       $  6,310       Accrued and other current liabilities  21,352       11,737       Short-term debt  999"
+     },
+     "prior": {
+      "value": 0.0,
+      "periodEnd": "2025-01-26",
+      "tag": "us-gaap:DebtCurrent",
+      "phrase": "9,812       $  6,310       Accrued and other current liabilities  21,352       11,737       Short-term debt  999       —"
+     }
     },
     "commercialPaper": {
      "current": null,
@@ -77,74 +144,141 @@
     }
    }
   },
-  "COST": {
-   "name": "Costco",
+  "SPGI": {
+   "name": "S&P Global",
    "form": "10-K",
-   "periodEnd": "2026-08-30",
-   "filingDate": null,
-   "accession": "0000909832-26-000093",
-   "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/",
+   "periodEnd": "2025-12-31",
+   "priorEnd": "2024-12-31",
+   "filingDate": "2026-02-11",
+   "accession": "0000064040-26-000013",
+   "url": "https://www.sec.gov/Archives/edgar/data/64040/000006404026000013/spgi-20251231.htm",
+   "sha256": "98baa6ec42c12a1e26f127c3aabfceed2ce7b1c49e81f220351e9014ae16c17a",
    "figures": {
     "revenue": {
      "current": {
-      "value": 303154000000.0,
-      "periodEnd": "2026-08-30",
-      "tag": "Ingresos",
-      "phrase": "2024 REVENUE Net sales $ 297,247 $ 269,912 $ 249,625 Membership fees 5,907 5,323 4,828 Total revenue 303,154"
+      "value": 15336000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "phrase": "(in millions, except per share data)  Year Ended December 31,       2025    2024    2023    Revenue  $  15,336"
      },
      "prior": {
-      "value": 275235000000.0,
-      "periodEnd": "2025-08-31",
-      "tag": "Ingresos",
-      "phrase": ""
+      "value": 14208000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "phrase": "(in millions, except per share data)  Year Ended December 31,       2025    2024    2023    Revenue  $  15,336       $  14,208"
      }
     },
     "operatingIncome": {
      "current": {
-      "value": 11685000000.0,
-      "periodEnd": "2026-08-30",
-      "tag": "Utilidad operativa",
-      "phrase": "Merchandise costs 264,279 239,886 222,358 Selling, general and administrative 27,190 24,966 22,810 Operating income 11,685"
+      "value": 6478000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": ")      70       Equity in income on unconsolidated subsidiaries   ( 28 )      ( 43 )      ( 36 )      Operating profit  6,478"
      },
-     "prior": null
+     "prior": {
+      "value": 5580000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "Equity in income on unconsolidated subsidiaries   ( 28 )      ( 43 )      ( 36 )      Operating profit  6,478       5,580"
+     }
     },
     "netIncome": {
      "current": {
-      "value": 9226000000.0,
-      "periodEnd": "2026-08-30",
-      "tag": "Utilidad neta",
-      "phrase": "INCOME TAXES 12,251 10,818 9,740 Provision for income taxes 3,025 2,719 2,373 NET INCOME $ 9,226"
+      "value": 4471000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "rolling interests   ( 349 )      ( 315 )      ( 267 )                    Net income attributable to S&P Global Inc.  $  4,471"
      },
-     "prior": null
+     "prior": {
+      "value": 3852000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "ts   ( 349 )      ( 315 )      ( 267 )                    Net income attributable to S&P Global Inc.  $  4,471       $  3,852"
+     }
     },
     "operatingCashFlow": {
-     "current": null,
-     "prior": null
+     "current": {
+      "value": 5651000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "Net change in other assets and liabilities  ( 155 )      152       ( 87 )      Cash provided by operating activities  5,651"
+     },
+     "prior": {
+      "value": 5689000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "in other assets and liabilities  ( 155 )      152       ( 87 )      Cash provided by operating activities  5,651       5,689"
+     }
     },
     "capex": {
      "current": {
-      "value": 6435000000.0,
-      "periodEnd": "2026-08-30",
-      "tag": "CAPEX (compra de propiedad, planta y equipo)",
-      "phrase": "rovided by operating activities 15,817 13,335 11,339 CASH FLOWS FROM INVESTING ACTIVITIES Additions to property and equipment ( 6,435"
+      "value": 195000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:PaymentsToAcquireProductiveAssets",
+      "phrase": "by operating activities  5,651       5,689       3,710       Investing Activities:              Capital expenditures  ( 195"
      },
-     "prior": null
+     "prior": {
+      "value": 124000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:PaymentsToAcquireProductiveAssets",
+      "phrase": "activities  5,651       5,689       3,710       Investing Activities:              Capital expenditures  ( 195 )      ( 124"
+     }
     },
     "epsDiluted": {
-     "current": null,
-     "prior": null
+     "current": {
+      "value": 14.66,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "Net income:              Basic  $  14.67       $  12.36       $  8.25       Diluted  $  14.66"
+     },
+     "prior": {
+      "value": 12.35,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "Net income:              Basic  $  14.67       $  12.36       $  8.25       Diluted  $  14.66       $  12.35"
+     }
     },
     "receivables": {
-     "current": null,
-     "prior": null
+     "current": {
+      "value": 3441000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "investments  56       20        Accounts receivable, net of allowance for doubtful accounts: 2025- $ 50 ; 2024 - $ 44   3,441"
+     },
+     "prior": {
+      "value": 2867000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "56       20        Accounts receivable, net of allowance for doubtful accounts: 2025- $ 50 ; 2024 - $ 44   3,441       2,867"
+     }
     },
     "debtLongTerm": {
-     "current": null,
-     "prior": null
+     "current": {
+      "value": 12370000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "69       Liabilities held for sale  43       —       Total current liabilities  7,637       6,392       Long-term debt  12,370"
+     },
+     "prior": {
+      "value": 11394000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "ilities held for sale  43       —       Total current liabilities  7,637       6,392       Long-term debt  12,370       11,394"
+     }
     },
     "debtShortTerm": {
-     "current": null,
-     "prior": null
+     "current": {
+      "value": 718000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:DebtCurrent",
+      "phrase": "0       $  553       Accrued compensation and contributions to retirement plans  988       1,073       Short-term debt  718"
+     },
+     "prior": {
+      "value": 4000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:DebtCurrent",
+      "phrase": "553       Accrued compensation and contributions to retirement plans  988       1,073       Short-term debt  718       4"
+     }
     },
     "commercialPaper": {
      "current": null,
@@ -156,58 +290,1064 @@
    "name": "Apple",
    "form": "10-K",
    "periodEnd": "2026-09-26",
-   "filingDate": null,
+   "priorEnd": "2025-09-27",
+   "filingDate": "2026-11-03",
    "accession": "0000320193-26-000026",
-   "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+   "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+   "sha256": "7186f4f1f44b9bd26918d1c207d25263688da39cf1232bf0f2ef23fc373718ae",
    "figures": {
     "revenue": {
      "current": {
       "value": 478834000000.0,
       "periodEnd": "2026-09-26",
-      "tag": "Ingresos",
-      "phrase": "4 Net sales: Products $ 355,533 $ 307,003 $ 294,866 Services 123,301 109,158 96,169 Total net sales 478,834"
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "phrase": "$  355,533       $  307,003       $  294,866        Services  123,301       109,158       96,169       Total net sales  478,834"
      },
      "prior": {
       "value": 416161000000.0,
       "periodEnd": "2025-09-27",
-      "tag": "Ingresos",
-      "phrase": ""
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "phrase": "$  307,003       $  294,866        Services  123,301       109,158       96,169       Total net sales  478,834       416,161"
      }
     },
     "operatingIncome": {
      "current": {
       "value": 158063000000.0,
       "periodEnd": "2026-09-26",
-      "tag": "Utilidad operativa",
-      "phrase": "ral and administrative 29,774 27,601 26,097 Total operating expenses 75,539 62,151 57,467 Operating income 158,063"
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "601       26,097       Total operating expenses  75,539       62,151       57,467                     Operating income  158,063"
      },
-     "prior": null
+     "prior": {
+      "value": 133050000000.0,
+      "periodEnd": "2025-09-27",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "97       Total operating expenses  75,539       62,151       57,467                     Operating income  158,063       133,050"
+     }
     },
     "netIncome": {
      "current": {
       "value": 132175000000.0,
       "periodEnd": "2026-09-26",
-      "tag": "Utilidad neta",
-      "phrase": "before provision for income taxes 159,237 132,729 123,485 Provision for income taxes 27,062 20,719 29,749 Net income $ 132,175"
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "237       132,729       123,485       Provision for income taxes  27,062       20,719       29,749       Net income  $  132,175"
      },
-     "prior": null
+     "prior": {
+      "value": 112010000000.0,
+      "periodEnd": "2025-09-27",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "123,485       Provision for income taxes  27,062       20,719       29,749       Net income  $  132,175       $  112,010"
+     }
     },
     "operatingCashFlow": {
-     "current": null,
-     "prior": null
+     "current": {
+      "value": 145097000000.0,
+      "periodEnd": "2026-09-26",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "current and non-current liabilities  13,703       ( 11,076 )      15,552       Cash generated by operating activities  145,097"
+     },
+     "prior": {
+      "value": 111482000000.0,
+      "periodEnd": "2025-09-27",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "on-current liabilities  13,703       ( 11,076 )      15,552       Cash generated by operating activities  145,097       111,482"
+     }
     },
     "capex": {
      "current": {
       "value": 9041000000.0,
       "periodEnd": "2026-09-26",
-      "tag": "CAPEX (compra de propiedad, planta y equipo)",
-      "phrase": "51,211 Proceeds from sales of marketable securities 14,280 12,890 11,135 Payments for acquisition of property, plant and equipment ( 9,041"
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "phrase": "rketable securities  14,280       12,890       11,135       Payments for acquisition of property, plant and equipment  ( 9,041"
      },
+     "prior": {
+      "value": 12715000000.0,
+      "periodEnd": "2025-09-27",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "phrase": "ties  14,280       12,890       11,135       Payments for acquisition of property, plant and equipment  ( 9,041 )      ( 12,715"
+     }
+    },
+    "epsDiluted": {
+     "current": {
+      "value": 8.98,
+      "periodEnd": "2026-09-26",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "3,736                     Earnings per share:              Basic  $  9.01       $  7.49       $  6.11       Diluted  $  8.98"
+     },
+     "prior": {
+      "value": 7.46,
+      "periodEnd": "2025-09-27",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "Earnings per share:              Basic  $  9.01       $  7.49       $  6.11       Diluted  $  8.98       $  7.46"
+     }
+    },
+    "receivables": {
+     "current": {
+      "value": 43817000000.0,
+      "periodEnd": "2026-09-26",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "equivalents  $  36,305       $  35,934       Marketable securities  20,417       18,763       Accounts receivable, net  43,817"
+     },
+     "prior": {
+      "value": 39777000000.0,
+      "periodEnd": "2025-09-27",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "$  36,305       $  35,934       Marketable securities  20,417       18,763       Accounts receivable, net  43,817       39,777"
+     }
+    },
+    "debtLongTerm": {
+     "current": {
+      "value": 68208000000.0,
+      "periodEnd": "2026-09-26",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "350       Total current liabilities  169,915       165,631                 Non-current liabilities:          Term debt  68,208"
+     },
+     "prior": {
+      "value": 78328000000.0,
+      "periodEnd": "2025-09-27",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "al current liabilities  169,915       165,631                 Non-current liabilities:          Term debt  68,208       78,328"
+     }
+    },
+    "debtShortTerm": {
+     "current": {
+      "value": 9906000000.0,
+      "periodEnd": "2026-09-26",
+      "tag": "us-gaap:LongTermDebtCurrent",
+      "phrase": "6,124       66,387       Deferred revenue  9,636       9,055       Commercial paper  1,997       7,979       Term debt  9,906"
+     },
+     "prior": {
+      "value": 12350000000.0,
+      "periodEnd": "2025-09-27",
+      "tag": "us-gaap:LongTermDebtCurrent",
+      "phrase": "66,387       Deferred revenue  9,636       9,055       Commercial paper  1,997       7,979       Term debt  9,906       12,350"
+     }
+    },
+    "commercialPaper": {
+     "current": {
+      "value": 1997000000.0,
+      "periodEnd": "2026-09-26",
+      "tag": "us-gaap:CommercialPaper",
+      "phrase": "Other current liabilities  66,124       66,387       Deferred revenue  9,636       9,055       Commercial paper  1,997"
+     },
+     "prior": {
+      "value": 7979000000.0,
+      "periodEnd": "2025-09-27",
+      "tag": "us-gaap:CommercialPaper",
+      "phrase": "current liabilities  66,124       66,387       Deferred revenue  9,636       9,055       Commercial paper  1,997       7,979"
+     }
+    }
+   }
+  },
+  "COST": {
+   "name": "Costco",
+   "form": "10-K",
+   "periodEnd": "2026-08-30",
+   "priorEnd": "2025-08-31",
+   "filingDate": "2026-10-07",
+   "accession": "0000909832-26-000093",
+   "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+   "sha256": "0aa9b67354cf59049f75c3992be2c395fdaa7ac5b57d81baa56217fa46ebbc14",
+   "figures": {
+    "revenue": {
+     "current": {
+      "value": 303154000000.0,
+      "periodEnd": "2026-08-30",
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "phrase": "$  297,247       $  269,912       $  249,625       Membership fees  5,907       5,323       4,828       Total revenue  303,154"
+     },
+     "prior": {
+      "value": 275235000000.0,
+      "periodEnd": "2025-08-31",
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "phrase": "$  269,912       $  249,625       Membership fees  5,907       5,323       4,828       Total revenue  303,154       275,235"
+     }
+    },
+    "operatingIncome": {
+     "current": {
+      "value": 11685000000.0,
+      "periodEnd": "2026-08-30",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "9,886       222,358       Selling, general and administrative  27,190       24,966       22,810       Operating income  11,685"
+     },
+     "prior": {
+      "value": 10383000000.0,
+      "periodEnd": "2025-08-31",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "22,358       Selling, general and administrative  27,190       24,966       22,810       Operating income  11,685       10,383"
+     }
+    },
+    "netIncome": {
+     "current": {
+      "value": 9226000000.0,
+      "periodEnd": "2026-08-30",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "9,740       Provision for income taxes  3,025       2,719       2,373                                   NET INCOME  $  9,226"
+     },
+     "prior": {
+      "value": 8099000000.0,
+      "periodEnd": "2025-08-31",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "ovision for income taxes  3,025       2,719       2,373                                   NET INCOME  $  9,226       $  8,099"
+     }
+    },
+    "operatingCashFlow": {
+     "current": {
+      "value": 15817000000.0,
+      "periodEnd": "2026-08-30",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "Other operating assets and liabilities, net  718       801       741       Net cash provided by operating activities  15,817"
+     },
+     "prior": {
+      "value": 13335000000.0,
+      "periodEnd": "2025-08-31",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "ting assets and liabilities, net  718       801       741       Net cash provided by operating activities  15,817       13,335"
+     }
+    },
+    "capex": {
+     "current": {
+      "value": 6435000000.0,
+      "periodEnd": "2026-08-30",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "phrase": "13,335       11,339       CASH FLOWS FROM INVESTING ACTIVITIES              Additions to property and equipment  ( 6,435"
+     },
+     "prior": {
+      "value": 5498000000.0,
+      "periodEnd": "2025-08-31",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "phrase": "11,339       CASH FLOWS FROM INVESTING ACTIVITIES              Additions to property and equipment  ( 6,435 )      ( 5,498"
+     }
+    },
+    "epsDiluted": {
+     "current": {
+      "value": 20.76,
+      "periodEnd": "2026-08-30",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "7,367        NET INCOME PER COMMON SHARE:               Basic  $  20.78       $  18.24       $  16.59       Diluted  $  20.76"
+     },
+     "prior": {
+      "value": 18.21,
+      "periodEnd": "2025-08-31",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "T INCOME PER COMMON SHARE:               Basic  $  20.78       $  18.24       $  16.59       Diluted  $  20.76       $  18.21"
+     }
+    },
+    "receivables": {
+     "current": null,
+     "prior": null
+    },
+    "debtLongTerm": {
+     "current": {
+      "value": 3914000000.0,
+      "periodEnd": "2026-08-30",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "al current liabilities  43,952       37,108       OTHER LIABILITIES          Long-term debt, excluding current portion  3,914"
+     },
+     "prior": {
+      "value": 5713000000.0,
+      "periodEnd": "2025-08-31",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "iabilities  43,952       37,108       OTHER LIABILITIES          Long-term debt, excluding current portion  3,914       5,713"
+     }
+    },
+    "debtShortTerm": {
+     "current": {
+      "value": 2248000000.0,
+      "periodEnd": "2026-08-30",
+      "tag": "us-gaap:LongTermDebtCurrent",
+      "phrase": "r rewards  3,037       2,677       Deferred membership fees  3,006       2,854       Current portion of long-term debt  2,248"
+     },
+     "prior": {
+      "value": 75000000.0,
+      "periodEnd": "2025-08-31",
+      "tag": "us-gaap:LongTermDebtCurrent",
+      "phrase": ",037       2,677       Deferred membership fees  3,006       2,854       Current portion of long-term debt  2,248       75"
+     }
+    },
+    "commercialPaper": {
+     "current": null,
+     "prior": null
+    }
+   }
+  },
+  "UBER": {
+   "name": "Uber",
+   "form": "10-K",
+   "periodEnd": "2025-12-31",
+   "priorEnd": "2024-12-31",
+   "filingDate": "2026-02-13",
+   "accession": "0001543151-26-000015",
+   "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+   "sha256": "82f9e5b0539ddf22c8c8fed19e75ab04b7f09393940111fc424c0d9e62c089df",
+   "figures": {
+    "revenue": {
+     "current": {
+      "value": 52017000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:Revenues",
+      "phrase": "Year Ended December 31,        2023    2024    2025    Revenue    $  37,281       $  43,978       $  52,017"
+     },
+     "prior": {
+      "value": 43978000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:Revenues",
+      "phrase": "Year Ended December 31,        2023    2024    2025    Revenue    $  37,281       $  43,978"
+     }
+    },
+    "operatingIncome": {
+     "current": {
+      "value": 5565000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "Total costs and expenses    36,171       41,179       46,452       Income from operations    1,110       2,799       5,565"
+     },
+     "prior": {
+      "value": 2799000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "719       Total costs and expenses    36,171       41,179       46,452       Income from operations    1,110       2,799"
+     }
+    },
+    "netIncome": {
+     "current": {
+      "value": 10053000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "269       ( 11 )      40       Net income attributable to Uber Technologies, Inc.    $  1,887       $  9,856       $  10,053"
+     },
+     "prior": {
+      "value": 9856000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "s, net of tax    269       ( 11 )      40       Net income attributable to Uber Technologies, Inc.    $  1,887       $  9,856"
+     }
+    },
+    "operatingCashFlow": {
+     "current": {
+      "value": 10099000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "bilities    ( 180 )      ( 221 )      ( 209 )      Net cash provided by operating activities    3,585       7,137       10,099"
+     },
+     "prior": {
+      "value": 7137000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "ng lease liabilities    ( 180 )      ( 221 )      ( 209 )      Net cash provided by operating activities    3,585       7,137"
+     }
+    },
+    "capex": {
+     "current": {
+      "value": 336000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "phrase": "Cash flows from investing activities                Purchases of property and equipment    ( 223 )      ( 242 )      ( 336"
+     },
+     "prior": {
+      "value": 242000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "phrase": "10,099       Cash flows from investing activities                Purchases of property and equipment    ( 223 )      ( 242"
+     }
+    },
+    "epsDiluted": {
+     "current": {
+      "value": 4.73,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "ockholders:                Basic    $  0.93       $  4.71       $  4.82       Diluted    $  0.87       $  4.56       $  4.73"
+     },
+     "prior": {
+      "value": 4.56,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "Inc. common stockholders:                Basic    $  0.93       $  4.71       $  4.82       Diluted    $  0.87       $  4.56"
+     }
+    },
+    "receivables": {
+     "current": {
+      "value": 3827000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "uivalents    545       631        Accounts receivable, net of allowance of $ 95 and $ 91 , respectively     3,333       3,827"
+     },
+     "prior": {
+      "value": 3333000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "and cash equivalents    545       631        Accounts receivable, net of allowance of $ 95 and $ 91 , respectively     3,333"
+     }
+    },
+    "debtLongTerm": {
+     "current": {
+      "value": 10521000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "320       Long-term insurance reserves    7,042       9,076       Long-term debt, net of current portion    8,347       10,521"
+     },
+     "prior": {
+      "value": 8347000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "76       12,320       Long-term insurance reserves    7,042       9,076       Long-term debt, net of current portion    8,347"
+     }
+    },
+    "debtShortTerm": {
+     "current": {
+      "value": 0.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:LongTermDebtCurrent",
+      "phrase": "unt and issuance costs    ( 78 )      ( 79 )                  Less: current portion of long-term debt    ( 1,150 )      —"
+     },
+     "prior": {
+      "value": 1150000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:LongTermDebtCurrent",
+      "phrase": "mortized discount and issuance costs    ( 78 )      ( 79 )                  Less: current portion of long-term debt    ( 1,150"
+     }
+    },
+    "commercialPaper": {
+     "current": null,
+     "prior": null
+    }
+   }
+  },
+  "MSFT": {
+   "name": "Microsoft",
+   "form": "10-K",
+   "periodEnd": "2026-06-30",
+   "priorEnd": "2025-06-30",
+   "filingDate": "2026-07-29",
+   "accession": "0001193125-26-323660",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+   "sha256": "fceeb70ec5e578aa6160a486c66f21e2273eb0c4572b3184a5bf1466b98b3db7",
+   "figures": {
+    "revenue": {
+     "current": {
+      "value": 331839000000.0,
+      "periodEnd": "2026-06-30",
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "phrase": "Total revenue                 331,839"
+     },
+     "prior": {
+      "value": 281724000000.0,
+      "periodEnd": "2025-06-30",
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "phrase": "Total revenue                 331,839                       281,724"
+     }
+    },
+    "operatingIncome": {
+     "current": {
+      "value": 155237000000.0,
+      "periodEnd": "2026-06-30",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "Operating income                 155,237"
+     },
+     "prior": {
+      "value": 128528000000.0,
+      "periodEnd": "2025-06-30",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "Operating income                 155,237                       128,528"
+     }
+    },
+    "netIncome": {
+     "current": {
+      "value": 133749000000.0,
+      "periodEnd": "2026-06-30",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "Net income           $     133,749"
+     },
+     "prior": {
+      "value": 101832000000.0,
+      "periodEnd": "2025-06-30",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "Net income           $     133,749                 $     101,832"
+     }
+    },
+    "operatingCashFlow": {
+     "current": {
+      "value": 182935000000.0,
+      "periodEnd": "2026-06-30",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "Net cash from operations                 182,935"
+     },
+     "prior": {
+      "value": 136162000000.0,
+      "periodEnd": "2025-06-30",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "Net cash from operations                 182,935                       136,162"
+     }
+    },
+    "capex": {
+     "current": {
+      "value": 115948000000.0,
+      "periodEnd": "2026-06-30",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "phrase": "Additions to property and equipment                 ( 115,948"
+     },
+     "prior": {
+      "value": 64551000000.0,
+      "periodEnd": "2025-06-30",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "phrase": "Additions to property and equipment                 ( 115,948     )                 ( 64,551"
+     }
+    },
+    "epsDiluted": {
+     "current": {
+      "value": 17.95,
+      "periodEnd": "2026-06-30",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "sic           $     18.00                 $     13.70                 $     11.86               Diluted           $     17.95"
+     },
+     "prior": {
+      "value": 13.64,
+      "periodEnd": "2025-06-30",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "$     13.70                 $     11.86               Diluted           $     17.95                 $     13.64"
+     }
+    },
+    "receivables": {
+     "current": {
+      "value": 80876000000.0,
+      "periodEnd": "2026-06-30",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "94,565               Accounts receivable, net of allowance for doubtful accounts of $ 1,040 and $ 944                 80,876"
+     },
+     "prior": {
+      "value": 69905000000.0,
+      "periodEnd": "2025-06-30",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "ts receivable, net of allowance for doubtful accounts of $ 1,040 and $ 944                 80,876                       69,905"
+     }
+    },
+    "debtLongTerm": {
+     "current": {
+      "value": 31067000000.0,
+      "periodEnd": "2026-06-30",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "current liabilities                 168,825                       141,218               Long-term debt                 31,067"
+     },
+     "prior": {
+      "value": 40152000000.0,
+      "periodEnd": "2025-06-30",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "168,825                       141,218               Long-term debt                 31,067                       40,152"
+     }
+    },
+    "debtShortTerm": {
+     "current": {
+      "value": 9227000000.0,
+      "periodEnd": "2026-06-30",
+      "tag": "us-gaap:LongTermDebtCurrent",
+      "phrase": "ble           $     42,416                 $     27,724               Current portion of long-term debt                 9,227"
+     },
+     "prior": {
+      "value": 2999000000.0,
+      "periodEnd": "2025-06-30",
+      "tag": "us-gaap:LongTermDebtCurrent",
+      "phrase": "$     27,724               Current portion of long-term debt                 9,227                       2,999"
+     }
+    },
+    "commercialPaper": {
+     "current": null,
+     "prior": null
+    }
+   }
+  },
+  "AMZN": {
+   "name": "Amazon",
+   "form": "10-K",
+   "periodEnd": "2025-12-31",
+   "priorEnd": "2024-12-31",
+   "filingDate": "2026-02-06",
+   "accession": "0001018724-26-000004",
+   "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+   "sha256": "58821c16b1ab9ce15cf89146ffade6b81b8a12fd597e936aef5d1bcd6dd18279",
+   "figures": {
+    "revenue": {
+     "current": {
+      "value": 716924000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "phrase": "296,266       Net service sales  318,898       365,648       420,658       Total net sales  574,785       637,959       716,924"
+     },
+     "prior": {
+      "value": 637959000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "phrase": ",311       $  296,266       Net service sales  318,898       365,648       420,658       Total net sales  574,785       637,959"
+     }
+    },
+    "operatingIncome": {
+     "current": {
+      "value": 79975000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "9       Total operating expenses  537,933       569,366       636,949       Operating income  36,852       68,593       79,975"
+     },
+     "prior": {
+      "value": 68593000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "63       4,639       Total operating expenses  537,933       569,366       636,949       Operating income  36,852       68,593"
+     }
+    },
+    "netIncome": {
+     "current": {
+      "value": 77670000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "54,253       $  73,890       $  82,312       OPERATING ACTIVITIES:              Net income  30,425       59,248       77,670"
+     },
+     "prior": {
+      "value": 59248000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "OF PERIOD  $  54,253       $  73,890       $  82,312       OPERATING ACTIVITIES:              Net income  30,425       59,248"
+     }
+    },
+    "operatingCashFlow": {
+     "current": {
+      "value": 139514000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "e  4,578       4,007       ( 214 )      Net cash provided by (used in) operating activities  84,946       115,877       139,514"
+     },
+     "prior": {
+      "value": 115877000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "nearned revenue  4,578       4,007       ( 214 )      Net cash provided by (used in) operating activities  84,946       115,877"
+     }
+    },
+    "capex": {
+     "current": {
+      "value": 131819000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:PaymentsToAcquireProductiveAssets",
+      "phrase": "139,514       INVESTING ACTIVITIES:              Purchases of property and equipment  ( 52,729 )      ( 82,999 )      ( 131,819"
+     },
+     "prior": {
+      "value": 82999000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:PaymentsToAcquireProductiveAssets",
+      "phrase": "115,877       139,514       INVESTING ACTIVITIES:              Purchases of property and equipment  ( 52,729 )      ( 82,999"
+     }
+    },
+    "epsDiluted": {
+     "current": {
+      "value": 7.17,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "arnings per share  $  2.95       $  5.66       $  7.29       Diluted earnings per share  $  2.90       $  5.53       $  7.17"
+     },
+     "prior": {
+      "value": 5.53,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "Basic earnings per share  $  2.95       $  5.66       $  7.29       Diluted earnings per share  $  2.90       $  5.53"
+     }
+    },
+    "receivables": {
+     "current": {
+      "value": 67729000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "ties  22,423       36,219       Inventories  34,214       38,325       Accounts receivable, net and other  55,451       67,729"
+     },
+     "prior": {
+      "value": 55451000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "etable securities  22,423       36,219       Inventories  34,214       38,325       Accounts receivable, net and other  55,451"
+     }
+    },
+    "debtLongTerm": {
+     "current": {
+      "value": 65648000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "lities  179,431       218,005       Long-term lease liabilities  78,277       87,339       Long-term debt  52,623       65,648"
+     },
+     "prior": {
+      "value": 52623000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "current liabilities  179,431       218,005       Long-term lease liabilities  78,277       87,339       Long-term debt  52,623"
+     }
+    },
+    "debtShortTerm": {
+     "current": {
+      "value": 2748000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:LongTermDebtCurrent",
+      "phrase": "costs, net              ( 360 )      ( 440 )      Less: current portion of long-term debt              ( 5,017 )      ( 2,748"
+     },
+     "prior": {
+      "value": 5017000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:LongTermDebtCurrent",
+      "phrase": "nt and issuance costs, net              ( 360 )      ( 440 )      Less: current portion of long-term debt              ( 5,017"
+     }
+    },
+    "commercialPaper": {
+     "current": null,
+     "prior": null
+    }
+   }
+  },
+  "GOOGL": {
+   "name": "Alphabet (Google)",
+   "form": "10-K",
+   "periodEnd": "2025-12-31",
+   "priorEnd": "2024-12-31",
+   "filingDate": "2026-02-05",
+   "accession": "0001652044-26-000018",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+   "sha256": "c06342a84ca7d54c813e83233fadbad803775f31e38e7eebce0767bb6a405cfe",
+   "figures": {
+    "revenue": {
+     "current": {
+      "value": 402836000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:Revenues",
+      "phrase": "Year Ended December 31,       2023    2024    2025    Revenues  $  307,394       $  350,018       $  402,836"
+     },
+     "prior": {
+      "value": 350018000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:Revenues",
+      "phrase": "Year Ended December 31,       2023    2024    2025    Revenues  $  307,394       $  350,018"
+     }
+    },
+    "operatingIncome": {
+     "current": {
+      "value": 129039000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "Total costs and expenses  223,101       237,628       273,797       Income from operations  84,293       112,390       129,039"
+     },
+     "prior": {
+      "value": 112390000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "21,482       Total costs and expenses  223,101       237,628       273,797       Income from operations  84,293       112,390"
+     }
+    },
+    "netIncome": {
+     "current": {
+      "value": 132170000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "xes  11,922       19,697       26,656                                   Net income  $  73,795       $  100,118       $  132,170"
+     },
+     "prior": {
+      "value": 100118000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "ion for income taxes  11,922       19,697       26,656                                   Net income  $  73,795       $  100,118"
+     }
+    },
+    "operatingCashFlow": {
+     "current": {
+      "value": 164713000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "erred revenue  525       1,043       2,420       Net cash provided by operating activities  101,746       125,299       164,713"
+     },
+     "prior": {
+      "value": 125299000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "899       Deferred revenue  525       1,043       2,420       Net cash provided by operating activities  101,746       125,299"
+     }
+    },
+    "capex": {
+     "current": {
+      "value": 91447000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "phrase": "164,713       Investing activities              Purchases of property and equipment  ( 32,251 )      ( 52,535 )      ( 91,447"
+     },
+     "prior": {
+      "value": 52535000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "phrase": "125,299       164,713       Investing activities              Purchases of property and equipment  ( 32,251 )      ( 52,535"
+     }
+    },
+    "epsDiluted": {
+     "current": {
+      "value": 10.81,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "Diluted net income per share (Note 12)   $  5.80       $  8.04       $  10.81"
+     },
+     "prior": {
+      "value": 8.04,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "Diluted net income per share (Note 12)   $  5.80       $  8.04"
+     }
+    },
+    "receivables": {
+     "current": {
+      "value": 62886000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "al cash, cash equivalents, and marketable securities  95,657       126,843       Accounts receivable, net  52,340       62,886"
+     },
+     "prior": {
+      "value": 52340000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "135       Total cash, cash equivalents, and marketable securities  95,657       126,843       Accounts receivable, net  52,340"
+     }
+    },
+    "debtLongTerm": {
+     "current": {
+      "value": 46547000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "red revenue  5,036       6,578       Total current liabilities  89,122       102,745       Long-term debt  10,883       46,547"
+     },
+     "prior": {
+      "value": 10883000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "4       Deferred revenue  5,036       6,578       Total current liabilities  89,122       102,745       Long-term debt  10,883"
+     }
+    },
+    "debtShortTerm": {
+     "current": {
+      "value": 1996000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:LongTermDebtCurrent",
+      "phrase": "s (2)               ( 118 )      ( 542 )       Less: current portion of long-term notes (3)               ( 999 )      ( 1,996"
+     },
+     "prior": {
+      "value": 999000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:LongTermDebtCurrent",
+      "phrase": "issuance costs (2)               ( 118 )      ( 542 )       Less: current portion of long-term notes (3)               ( 999"
+     }
+    },
+    "commercialPaper": {
+     "current": null,
+     "prior": {
+      "value": 2300000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:CommercialPaper",
+      "phrase": "Debt  We have a commercial paper program of up to $ 25.0 billion, which is used for general corporate purposes. We had $ 2.3"
+     }
+    }
+   }
+  },
+  "TSLA": {
+   "name": "Tesla",
+   "form": "10-K",
+   "periodEnd": "2025-12-31",
+   "priorEnd": "2024-12-31",
+   "filingDate": "2026-01-29",
+   "accession": "0001628280-26-003952",
+   "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+   "sha256": "80314d3438a8a6b3d37c6b23e84228a1a3a2167fa235c0d1651c8d8c74c52b76",
+   "figures": {
+    "revenue": {
+     "current": {
+      "value": 94827000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:Revenues",
+      "phrase": "ina    20,962       20,944       21,745       Other international    26,238       29,021       29,793       Total    $  94,827"
+     },
+     "prior": {
+      "value": 97690000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:Revenues",
+      "phrase": "20,944       21,745       Other international    26,238       29,021       29,793       Total    $  94,827       $  97,690"
+     }
+    },
+    "operatingIncome": {
+     "current": {
+      "value": 4355000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "er  494       684       —       Total operating expenses  12,739       10,374       8,769       Income from operations  4,355"
+     },
+     "prior": {
+      "value": 7076000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "684       —       Total operating expenses  12,739       10,374       8,769       Income from operations  4,355       7,076"
+     }
+    },
+    "netIncome": {
+     "current": {
+      "value": 3794000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "controlling interests in subsidiaries  61       62       ( 23 )      Net income attributable to common stockholders  $  3,794"
+     },
+     "prior": {
+      "value": 7091000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "erests in subsidiaries  61       62       ( 23 )      Net income attributable to common stockholders  $  3,794       $  7,091"
+     }
+    },
+    "operatingCashFlow": {
+     "current": {
+      "value": 14747000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "3,588       2,605       Deferred revenue  363       502       1,532        Net cash provided by operating activities   14,747"
+     },
+     "prior": {
+      "value": 14923000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "2,605       Deferred revenue  363       502       1,532        Net cash provided by operating activities   14,747       14,923"
+     }
+    },
+    "capex": {
+     "current": {
+      "value": 8527000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "phrase": "ows from Investing Activities              Purchases of property and equipment excluding finance leases, net of sales  ( 8,527"
+     },
+     "prior": {
+      "value": 11342000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "phrase": "ing Activities              Purchases of property and equipment excluding finance leases, net of sales  ( 8,527 )      ( 11,342"
+     }
+    },
+    "epsDiluted": {
+     "current": {
+      "value": 1.08,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "mon stock attributable to common stockholders              Basic  $  1.18       $  2.23       $  4.73       Diluted  $  1.08"
+     },
+     "prior": {
+      "value": 2.04,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "ibutable to common stockholders              Basic  $  1.18       $  2.23       $  4.73       Diluted  $  1.08       $  2.04"
+     }
+    },
+    "receivables": {
+     "current": {
+      "value": 4576000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "quivalents  $  16,513       $  16,139       Short-term investments  27,546       20,424       Accounts receivable, net  4,576"
+     },
+     "prior": {
+      "value": 4418000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "$  16,513       $  16,139       Short-term investments  27,546       20,424       Accounts receivable, net  4,576       4,418"
+     }
+    },
+    "debtLongTerm": {
+     "current": null,
+     "prior": null
+    },
+    "debtShortTerm": {
+     "current": {
+      "value": 1569000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:DebtCurrent",
+      "phrase": "ly 2034 - January 2035     Total non-recourse debt  1,568       6,582       8,174       1,429               Total debt  1,569"
+     },
+     "prior": {
+      "value": 2343000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:DebtCurrent",
+      "phrase": "July 2033 - January 2035     Total non-recourse debt  2,339       5,532       7,900       —               Total debt  2,343"
+     }
+    },
+    "commercialPaper": {
+     "current": null,
+     "prior": null
+    }
+   }
+  },
+  "JPM": {
+   "name": "JPMorgan Chase",
+   "form": "10-K",
+   "periodEnd": "2025-12-31",
+   "priorEnd": "2024-12-31",
+   "filingDate": "2026-02-13",
+   "accession": "0001628280-26-008131",
+   "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm",
+   "sha256": "ae6f82fe6be69c7af56db8d1df340351c75eac641ace5cae67be79791a48ea9f",
+   "figures": {
+    "revenue": {
+     "current": {
+      "value": 182447000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:Revenues",
+      "phrase": "1,469          North America (a)     139,689       84,576       55,113       44,573       3,343,431         Total    $  182,447"
+     },
+     "prior": {
+      "value": 177556000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:Revenues",
+      "phrase": "2,468          North America (a)     139,323       80,815       58,508       46,631       3,080,346         Total    $  177,556"
+     }
+    },
+    "operatingIncome": {
+     "current": null,
+     "prior": null
+    },
+    "netIncome": {
+     "current": {
+      "value": 57048000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "pense  72,595       75,081       61,612       Income tax expense  15,547       16,610       12,060       Net income  $  57,048"
+     },
+     "prior": {
+      "value": 58471000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "75,081       61,612       Income tax expense  15,547       16,610       12,060       Net income  $  57,048       $  58,471"
+     }
+    },
+    "operatingCashFlow": {
+     "current": {
+      "value": -147782000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "ther operating adjustments  9,558       6,160       4,581        Net cash (used in)/provided by operating activities   ( 147,782"
+     },
+     "prior": {
+      "value": -42012000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "justments  9,558       6,160       4,581        Net cash (used in)/provided by operating activities   ( 147,782 )      ( 42,012"
+     }
+    },
+    "capex": {
+     "current": null,
      "prior": null
     },
     "epsDiluted": {
-     "current": null,
-     "prior": null
+     "current": {
+      "value": 20.02,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "re data              Basic earnings per share  $  20.05       $  19.79       $  16.25       Diluted earnings per share  20.02"
+     },
+     "prior": {
+      "value": 19.75,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "Basic earnings per share  $  20.05       $  19.79       $  16.25       Diluted earnings per share  20.02       19.75"
+     }
     },
     "receivables": {
      "current": null,
@@ -227,74 +1367,547 @@
     }
    }
   },
-  "UBER": {
-   "name": "Uber",
+  "V": {
+   "name": "Visa",
    "form": "10-K",
-   "periodEnd": "2025-12-31",
-   "filingDate": null,
-   "accession": "0001543151-26-000015",
-   "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/",
+   "periodEnd": "2026-09-30",
+   "priorEnd": "2025-09-30",
+   "filingDate": "2026-11-05",
+   "accession": "0001403161-26-000134",
+   "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm",
+   "sha256": "d0c99c61a7e874e2ad54dd30ef26e6905408403605f73e98887c749d985c4383",
    "figures": {
     "revenue": {
      "current": {
-      "value": 52017000000.0,
-      "periodEnd": "2025-12-31",
-      "tag": "Ingresos",
-      "phrase": "amounts) Year Ended December 31, 2023 2024 2025 Revenue $ 37,281 $ 43,978 $ 52,017"
+      "value": 45903000000.0,
+      "periodEnd": "2026-09-30",
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "phrase": "per share data)                                                                                        Net revenue  $  45,903"
      },
      "prior": {
-      "value": 43978000000.0,
-      "periodEnd": "2024-12-31",
-      "tag": "Ingresos",
-      "phrase": ""
+      "value": 40000000000.0,
+      "periodEnd": "2025-09-30",
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "phrase": "Net revenue  $  45,903       $  40,000"
      }
     },
     "operatingIncome": {
      "current": {
-      "value": 5565000000.0,
-      "periodEnd": "2025-12-31",
-      "tag": "Utilidad operativa",
-      "phrase": "rtization 823 711 719 Total costs and expenses 36,171 41,179 46,452 Income from operations 1,110 2,799 5,565"
+      "value": 28110000000.0,
+      "periodEnd": "2026-09-30",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "1,764       2,562       462       Total operating expenses   17,793       16,006       12,331       Operating income   28,110"
      },
-     "prior": null
+     "prior": {
+      "value": 23994000000.0,
+      "periodEnd": "2025-09-30",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "2,562       462       Total operating expenses   17,793       16,006       12,331       Operating income   28,110       23,994"
+     }
     },
     "netIncome": {
      "current": {
-      "value": 10053000000.0,
-      "periodEnd": "2025-12-31",
-      "tag": "Utilidad neta",
-      "phrase": "non-controlling interests, net of tax 269 ( 11 ) 40 Net income attributable to Uber Technologies, Inc. $ 1,887 $ 9,856 $ 10,053"
+      "value": 23504000000.0,
+      "periodEnd": "2026-09-30",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "axes   28,093       24,194       23,916       Income tax provision  4,589       4,136       4,173       Net income   $  23,504"
      },
-     "prior": null
+     "prior": {
+      "value": 20058000000.0,
+      "periodEnd": "2025-09-30",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "24,194       23,916       Income tax provision  4,589       4,136       4,173       Net income   $  23,504       $  20,058"
+     }
     },
     "operatingCashFlow": {
-     "current": null,
-     "prior": null
+     "current": {
+      "value": 23728000000.0,
+      "periodEnd": "2026-09-30",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": ")      Accrued litigation  ( 2,040 )      1,303       ( 28 )      Net cash provided by (used in) operating activities  23,728"
+     },
+     "prior": {
+      "value": 23059000000.0,
+      "periodEnd": "2025-09-30",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "ed litigation  ( 2,040 )      1,303       ( 28 )      Net cash provided by (used in) operating activities  23,728       23,059"
+     }
     },
     "capex": {
      "current": {
-      "value": 336000000.0,
-      "periodEnd": "2025-12-31",
-      "tag": "CAPEX (compra de propiedad, planta y equipo)",
-      "phrase": "s 3,585 7,137 10,099 Cash flows from investing activities Purchases of property and equipment ( 223 ) ( 242 ) ( 336"
+      "value": 1671000000.0,
+      "periodEnd": "2026-09-30",
+      "tag": "us-gaap:PaymentsToAcquireProductiveAssets",
+      "phrase": "728       23,059       19,950       Investing Activities              Purchases of property, equipment and technology  ( 1,671"
      },
-     "prior": null
+     "prior": {
+      "value": 1482000000.0,
+      "periodEnd": "2025-09-30",
+      "tag": "us-gaap:PaymentsToAcquireProductiveAssets",
+      "phrase": "9       19,950       Investing Activities              Purchases of property, equipment and technology  ( 1,671 )      ( 1,482"
+     }
     },
     "epsDiluted": {
      "current": null,
      "prior": null
     },
     "receivables": {
+     "current": {
+      "value": 3749000000.0,
+      "periodEnd": "2026-09-30",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "Investment securities  1,145       1,833       Settlement receivable  2,029       4,191       Accounts receivable  3,749"
+     },
+     "prior": {
+      "value": 3126000000.0,
+      "periodEnd": "2025-09-30",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "ent securities  1,145       1,833       Settlement receivable  2,029       4,191       Accounts receivable  3,749       3,126"
+     }
+    },
+    "debtLongTerm": {
+     "current": {
+      "value": 19355000000.0,
+      "periodEnd": "2026-09-30",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "69       Accrued litigation  990       3,033       Total current liabilities  31,588       35,048       Long-term debt  19,355"
+     },
+     "prior": {
+      "value": 19602000000.0,
+      "periodEnd": "2025-09-30",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "ued litigation  990       3,033       Total current liabilities  31,588       35,048       Long-term debt  19,355       19,602"
+     }
+    },
+    "debtShortTerm": {
+     "current": {
+      "value": 2716000000.0,
+      "periodEnd": "2026-09-30",
+      "tag": "us-gaap:LongTermDebtCurrent",
+      "phrase": "Client incentives  12,150       10,369       Accrued liabilities  5,525       5,466       Current maturities of debt  2,716"
+     },
+     "prior": {
+      "value": 5569000000.0,
+      "periodEnd": "2025-09-30",
+      "tag": "us-gaap:LongTermDebtCurrent",
+      "phrase": "entives  12,150       10,369       Accrued liabilities  5,525       5,466       Current maturities of debt  2,716       5,569"
+     }
+    },
+    "commercialPaper": {
+     "current": null,
+     "prior": null
+    }
+   }
+  },
+  "WMT": {
+   "name": "Walmart",
+   "form": "10-K",
+   "periodEnd": "2026-01-31",
+   "priorEnd": "2025-01-31",
+   "filingDate": "2026-03-13",
+   "accession": "0000104169-26-000055",
+   "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+   "sha256": "c3cb708be66255d02e38d256db2873018547eac6f2d8aeb8a97b7334335a3a6e",
+   "figures": {
+    "revenue": {
+     "current": {
+      "value": 713163000000.0,
+      "periodEnd": "2026-01-31",
+      "tag": "us-gaap:Revenues",
+      "phrase": "$  674,538       $  642,637       Membership and other income    6,750       6,447       5,488       Total revenues    713,163"
+     },
+     "prior": {
+      "value": 680985000000.0,
+      "periodEnd": "2025-01-31",
+      "tag": "us-gaap:Revenues",
+      "phrase": "$  642,637       Membership and other income    6,750       6,447       5,488       Total revenues    713,163       680,985"
+     }
+    },
+    "operatingIncome": {
+     "current": {
+      "value": 29825000000.0,
+      "periodEnd": "2026-01-31",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "perating, selling, general and administrative expenses    147,943       139,884       130,971       Operating income    29,825"
+     },
+     "prior": {
+      "value": 29348000000.0,
+      "periodEnd": "2025-01-31",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "ling, general and administrative expenses    147,943       139,884       130,971       Operating income    29,825       29,348"
+     }
+    },
+    "netIncome": {
+     "current": {
+      "value": 21893000000.0,
+      "periodEnd": "2026-01-31",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "noncontrolling interest    ( 377 )      ( 721 )      ( 759 )      Consolidated net income attributable to Walmart    $  21,893"
+     },
+     "prior": {
+      "value": 19436000000.0,
+      "periodEnd": "2025-01-31",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "nterest    ( 377 )      ( 721 )      ( 759 )      Consolidated net income attributable to Walmart    $  21,893       $  19,436"
+     }
+    },
+    "operatingCashFlow": {
+     "current": {
+      "value": 41565000000.0,
+      "periodEnd": "2026-01-31",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "( 1,324 )      Accrued income taxes    113       435       ( 468 )      Net cash provided by operating activities    41,565"
+     },
+     "prior": {
+      "value": 36443000000.0,
+      "periodEnd": "2025-01-31",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "Accrued income taxes    113       435       ( 468 )      Net cash provided by operating activities    41,565       36,443"
+     }
+    },
+    "capex": {
+     "current": {
+      "value": 26642000000.0,
+      "periodEnd": "2026-01-31",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "phrase": ",726                       Cash flows from investing activities:                Payments for property and equipment    ( 26,642"
+     },
+     "prior": {
+      "value": 23783000000.0,
+      "periodEnd": "2025-01-31",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "phrase": "Cash flows from investing activities:                Payments for property and equipment    ( 26,642 )      ( 23,783"
+     }
+    },
+    "epsDiluted": {
+     "current": {
+      "value": 2.73,
+      "periodEnd": "2026-01-31",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "to Walmart    $  2.74       $  2.42       $  1.92       Diluted net income per common share attributable to Walmart    2.73"
+     },
+     "prior": {
+      "value": 2.41,
+      "periodEnd": "2025-01-31",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "$  2.74       $  2.42       $  1.92       Diluted net income per common share attributable to Walmart    2.73       2.41"
+     }
+    },
+    "receivables": {
      "current": null,
      "prior": null
     },
     "debtLongTerm": {
+     "current": {
+      "value": 34624000000.0,
+      "periodEnd": "2026-01-31",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "n one year    856       800       Total current liabilities    107,469       96,584                   Long-term debt    34,624"
+     },
+     "prior": {
+      "value": 33401000000.0,
+      "periodEnd": "2025-01-31",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "856       800       Total current liabilities    107,469       96,584                   Long-term debt    34,624       33,401"
+     }
+    },
+    "debtShortTerm": {
+     "current": {
+      "value": 3542000000.0,
+      "periodEnd": "2026-01-31",
+      "tag": "us-gaap:LongTermDebtCurrent",
+      "phrase": "bilities    31,187       29,345       Accrued income taxes    596       608       Long-term debt due within one year    3,542"
+     },
+     "prior": {
+      "value": 2598000000.0,
+      "periodEnd": "2025-01-31",
+      "tag": "us-gaap:LongTermDebtCurrent",
+      "phrase": "31,187       29,345       Accrued income taxes    596       608       Long-term debt due within one year    3,542       2,598"
+     }
+    },
+    "commercialPaper": {
+     "current": null,
+     "prior": null
+    }
+   }
+  },
+  "KO": {
+   "name": "Coca-Cola",
+   "form": "10-K",
+   "periodEnd": "2025-12-31",
+   "priorEnd": "2024-12-31",
+   "filingDate": "2026-02-20",
+   "accession": "0001628280-26-010047",
+   "url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm",
+   "sha256": "323ab51ab823b8170ce30c0fa0ec30c736d2afbd68b7ee4b2062d2568f43b9fe",
+   "figures": {
+    "revenue": {
+     "current": {
+      "value": 47941000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:Revenues",
+      "phrase": "r share data)                                   Year Ended December 31,  2025  2024  2023    Net Operating Revenues  $  47,941"
+     },
+     "prior": {
+      "value": 47061000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:Revenues",
+      "phrase": "Year Ended December 31,  2025  2024  2023    Net Operating Revenues  $  47,941     $  47,061"
+     }
+    },
+    "operatingIncome": {
+     "current": {
+      "value": 13762000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "expenses  14,521     14,582     13,972       Other operating charges  1,261     4,163     1,951       Operating Income  13,762"
+     },
+     "prior": {
+      "value": 9992000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "phrase": "4,521     14,582     13,972       Other operating charges  1,261     4,163     1,951       Operating Income  13,762     9,992"
+     }
+    },
+    "netIncome": {
+     "current": {
+      "value": 13107000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "noncontrolling interests  30     18     ( 11 )      Net Income Attributable to Shareowners of The Coca-Cola Company  $  13,107"
+     },
+     "prior": {
+      "value": 10631000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "interests  30     18     ( 11 )      Net Income Attributable to Shareowners of The Coca-Cola Company  $  13,107     $  10,631"
+     }
+    },
+    "operatingCashFlow": {
+     "current": {
+      "value": 7408000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "in operating assets and liabilities  ( 7,208 )    ( 6,234 )    ( 846 )      Net Cash Provided by Operating Activities  7,408"
+     },
+     "prior": {
+      "value": 6805000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "ing assets and liabilities  ( 7,208 )    ( 6,234 )    ( 846 )      Net Cash Provided by Operating Activities  7,408     6,805"
+     }
+    },
+    "capex": {
+     "current": {
+      "value": 2112000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "phrase": "d investments and nonmarketable securities   3,567     3,485     430       Purchases of property, plant and equipment  ( 2,112"
+     },
+     "prior": {
+      "value": 2064000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "phrase": "and nonmarketable securities   3,567     3,485     430       Purchases of property, plant and equipment  ( 2,112 )    ( 2,064"
+     }
+    },
+    "epsDiluted": {
+     "current": {
+      "value": 3.04,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "10,714        Basic Net Income Per Share 1   $  3.05     $  2.47     $  2.48        Diluted Net Income Per Share 1   $  3.04"
+     },
+     "prior": {
+      "value": 2.46,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "Basic Net Income Per Share 1   $  3.05     $  2.47     $  2.48        Diluted Net Income Per Share 1   $  3.04     $  2.46"
+     }
+    },
+    "receivables": {
+     "current": {
+      "value": 3038000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "table securities  1,934     1,723        Trade accounts receivable, less allowances of $ 495 and $ 506 , respectively   3,038"
+     },
+     "prior": {
+      "value": 3569000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "rities  1,934     1,723        Trade accounts receivable, less allowances of $ 495 and $ 506 , respectively   3,038     3,569"
+     }
+    },
+    "debtLongTerm": {
+     "current": {
+      "value": 42119000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:LongTermDebtAndCapitalLeaseObligations",
+      "phrase": "7       Liabilities held for sale  2,570     3       Total Current Liabilities  21,281     25,249       Long-term debt  42,119"
+     },
+     "prior": {
+      "value": 42375000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:LongTermDebtAndCapitalLeaseObligations",
+      "phrase": "bilities held for sale  2,570     3       Total Current Liabilities  21,281     25,249       Long-term debt  42,119     42,375"
+     }
+    },
+    "debtShortTerm": {
+     "current": {
+      "value": 1822000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:LongTermDebtAndCapitalLeaseObligationsCurrent",
+      "phrase": "ses  $  14,813     $  21,712       Loans and notes payable  1,551     1,499       Current maturities of long-term debt  1,822"
+     },
+     "prior": {
+      "value": 648000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:LongTermDebtAndCapitalLeaseObligationsCurrent",
+      "phrase": ",813     $  21,712       Loans and notes payable  1,551     1,499       Current maturities of long-term debt  1,822     648"
+     }
+    },
+    "commercialPaper": {
+     "current": {
+      "value": 1495000000.0,
+      "periodEnd": "2025-12-31",
+      "tag": "us-gaap:CommercialPaper",
+      "phrase": "es payable consist primarily of commercial paper issued in the United States. As of December 31, 2025 and 2024, we had $ 1,495"
+     },
+     "prior": {
+      "value": 1139000000.0,
+      "periodEnd": "2024-12-31",
+      "tag": "us-gaap:CommercialPaper",
+      "phrase": "rimarily of commercial paper issued in the United States. As of December 31, 2025 and 2024, we had $ 1,495 million and $ 1,139"
+     }
+    }
+   }
+  },
+  "JNJ": {
+   "name": "Johnson & Johnson",
+   "form": "10-K",
+   "periodEnd": "2025-12-28",
+   "priorEnd": "2024-12-29",
+   "filingDate": "2026-02-11",
+   "accession": "0000200406-26-000016",
+   "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm",
+   "sha256": "4e42d17e21ae4ac01a0ec0d1699eb49b24e1df39a8f7409aa16f47640c190ef6",
+   "figures": {
+    "revenue": {
+     "current": {
+      "value": 94193000000.0,
+      "periodEnd": "2025-12-28",
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "phrase": "in Millions Except Per Share Amounts) (Note 1)                                 2025  2024  2023    Sales to customers  $ 94,193"
+     },
+     "prior": {
+      "value": 88821000000.0,
+      "periodEnd": "2024-12-29",
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "phrase": "ns Except Per Share Amounts) (Note 1)                                 2025  2024  2023    Sales to customers  $ 94,193  88,821"
+     }
+    },
+    "operatingIncome": {
      "current": null,
      "prior": null
     },
+    "netIncome": {
+     "current": {
+      "value": 26804000000.0,
+      "periodEnd": "2025-12-28",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "04  14,066  13,326    Net earnings from discontinued operations, net of tax (Note 21)  —  —  21,827     Net earnings   $ 26,804"
+     },
+     "prior": {
+      "value": 14066000000.0,
+      "periodEnd": "2024-12-29",
+      "tag": "us-gaap:NetIncomeLoss",
+      "phrase": "6  13,326    Net earnings from discontinued operations, net of tax (Note 21)  —  —  21,827     Net earnings   $ 26,804  14,066"
+     }
+    },
+    "operatingCashFlow": {
+     "current": {
+      "value": 24530000000.0,
+      "periodEnd": "2025-12-28",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "rease in other current and non-current liabilities  ( 5,697 )    33  5,588    Net cash flows from operating activities  24,530"
+     },
+     "prior": {
+      "value": 24266000000.0,
+      "periodEnd": "2024-12-29",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "phrase": "other current and non-current liabilities  ( 5,697 )    33  5,588    Net cash flows from operating activities  24,530  24,266"
+     }
+    },
+    "capex": {
+     "current": {
+      "value": 4832000000.0,
+      "periodEnd": "2025-12-28",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "phrase": "4,266  22,791    Cash flows (used by) from investing activities            Additions to property, plant and equipment  ( 4,832"
+     },
+     "prior": {
+      "value": 4424000000.0,
+      "periodEnd": "2024-12-29",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "phrase": "Cash flows (used by) from investing activities            Additions to property, plant and equipment  ( 4,832 )    ( 4,424"
+     }
+    },
+    "epsDiluted": {
+     "current": {
+      "value": 11.03,
+      "periodEnd": "2025-12-28",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "luted  $ 11.03  5.79  5.20    Discontinued operations - diluted  —  —  8.52    Total net earnings per share - diluted  $ 11.03"
+     },
+     "prior": {
+      "value": 5.79,
+      "periodEnd": "2024-12-29",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "phrase": "11.03  5.79  5.20    Discontinued operations - diluted  —  —  8.52    Total net earnings per share - diluted  $ 11.03  5.79"
+     }
+    },
+    "receivables": {
+     "current": {
+      "value": 17178000000.0,
+      "periodEnd": "2025-12-28",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "Marketable securities (Notes 1 and 2)  393  417     Accounts receivable trade, less allowances $ 183 (2024, $ 167 )   17,178"
+     },
+     "prior": {
+      "value": 14842000000.0,
+      "periodEnd": "2024-12-29",
+      "tag": "us-gaap:AccountsReceivableNetCurrent",
+      "phrase": "able securities (Notes 1 and 2)  393  417     Accounts receivable trade, less allowances $ 183 (2024, $ 167 )   17,178  14,842"
+     }
+    },
+    "debtLongTerm": {
+     "current": {
+      "value": 39438000000.0,
+      "periodEnd": "2025-12-28",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "taxes on income (Note 8)  1,388  3,772            Total current liabilities  54,126  50,321    Long-term debt (Note 7)  39,438"
+     },
+     "prior": {
+      "value": 30651000000.0,
+      "periodEnd": "2024-12-29",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "phrase": "income (Note 8)  1,388  3,772            Total current liabilities  54,126  50,321    Long-term debt (Note 7)  39,438  30,651"
+     }
+    },
     "debtShortTerm": {
-     "current": null,
-     "prior": null
+     "current": {
+      "value": 8500000000.0,
+      "periodEnd": "2025-12-28",
+      "tag": "us-gaap:DebtCurrent",
+      "phrase": "the commercial paper market. Short-term borrowings and the current portion of long-term debt amounted to approximately $ 8.5"
+     },
+     "prior": {
+      "value": 6000000000.0,
+      "periodEnd": "2024-12-29",
+      "tag": "us-gaap:DebtCurrent",
+      "phrase": "er market. Short-term borrowings and the current portion of long-term debt amounted to approximately $ 8.5 billion and $ 6.0"
+     }
     },
     "commercialPaper": {
      "current": null,

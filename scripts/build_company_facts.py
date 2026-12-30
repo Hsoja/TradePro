@@ -18,7 +18,11 @@ sys.path.insert(0, os.environ["QUANT_LAB_PATH"])
 from extract import ixbrl  # noqa: E402
 from ingest import edgar  # noqa: E402
 
-TICKERS = {"NVDA": "NVIDIA", "SPGI": "S&P Global", "AAPL": "Apple", "COST": "Costco", "UBER": "Uber"}
+TICKERS = {
+    "NVDA": "NVIDIA", "SPGI": "S&P Global", "AAPL": "Apple", "COST": "Costco", "UBER": "Uber",
+    "MSFT": "Microsoft", "AMZN": "Amazon", "GOOGL": "Alphabet (Google)", "TSLA": "Tesla",
+    "JPM": "JPMorgan Chase", "V": "Visa", "WMT": "Walmart", "KO": "Coca-Cola", "JNJ": "Johnson & Johnson",
+}
 
 # key: (kind, candidate us-gaap tags in order of preference)
 CONCEPTS = {
