@@ -76,13 +76,13 @@ export const CALENDAR: CalendarEvent[] = [
     name: "Actas de la Fed (notas de su reunión de diciembre)", previous: NOT_VERIFIED, expected: NOT_VERIFIED,
     meaning: "Si hablan de más subidas, la bolsa suele sufrir. Si hablan de esperar, suele dar alivio.", source: S.fedDec },
   { date: "2026-12-31", time: "08:30", country: "Estados Unidos", importance: "baja", topic: "empleo",
-    name: "Peticiones semanales de desempleo (semana que terminó el 26 de dic)", previous: NOT_VERIFIED, expected: NOT_VERIFIED,
+    name: "Peticiones semanales de desempleo (semana que terminó el 26 de dic)", previous: "181,000 (semana del 19 dic)", expected: "189,000 (consenso, Investing.com)",
     meaning: "Más peticiones: se está perdiendo más empleo. Menos peticiones: el mercado laboral aguanta.", source: S.claims },
   { date: "2027-01-04", time: "10:00", country: "Estados Unidos", importance: "baja", topic: "pib",
-    name: "Gasto en construcción de noviembre", previous: NOT_VERIFIED, expected: NOT_VERIFIED,
+    name: "Gasto en construcción de noviembre", previous: "+1.7% (octubre)", expected: NOT_VERIFIED,
     meaning: "Más alto: se está construyendo más. Más bajo: la construcción se frena.", source: S.census },
   { date: "2027-01-05", time: "10:00", country: "Estados Unidos", importance: "media", topic: "pib",
-    name: "ISM Manufacturero de diciembre", previous: NOT_VERIFIED, expected: NOT_VERIFIED,
+    name: "ISM Manufacturero de diciembre", previous: "55.4 (noviembre)", expected: NOT_VERIFIED,
     meaning: "Arriba de 50: la manufactura crece. Abajo de 50: se contrae.", source: S.ism },
 ];
 
@@ -114,7 +114,7 @@ export const MACRO = [
   { item: "Crecimiento (PIB)", trend: "Sube", effect: "Ayuda", why: "La economía de EE. UU. creció 4.3% a ritmo anual, frente a 2.2% el trimestre anterior.", expires: "2027-01-27", source: S.gdp },
   { item: "Tasas de interés", trend: "Sube", effect: "Presiona", why: "La Fed y el Banco de Canadá subieron sus tasas: pedir prestado cuesta más.", expires: "2027-01-26", source: S.fed },
   { item: "Dólar de EE. UU.", trend: "Sube", effect: "Presiona", why: "Banxico reportó que el dólar se fortaleció; eso pesa en las ventas de EE. UU. al extranjero.", expires: "2027-01-07", source: S.banxico },
-  { item: "Petróleo", trend: "Baja", effect: "Ayuda", why: "El 28 de diciembre el petróleo de EE. UU. (entrega en febrero) cerró en US$79.89. El cierre del 29 aún no está verificado.", expires: "2026-12-30", source: S.oil },
+  { item: "Petróleo", trend: "Baja", effect: "Ayuda", why: "El 29 de diciembre el petróleo de EE. UU. (entrega en febrero) cerró en US$78.62, abajo de los US$79.89 del día anterior.", expires: "2026-12-31", source: S.oil },
 ];
 
 export type NewsItem = { date: string; headline: string; kind: "Hecho verificado" | "Opinión"; affects: string; source: Source };
