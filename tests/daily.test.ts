@@ -61,4 +61,17 @@ describe("portada", () => {
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
     expect(page).not.toContain("technicalAnalysis");
   });
+  it("no repite la misma noticia entre el hero y el Pilar 8", async () => {
+    const fs = await import("node:fs");
+    const page = fs.readFileSync("src/pages/index.astro", "utf8");
+    const slices = [...page.matchAll(/NEWS\.slice\((\d+),\s*(\d+)\)/g)].map((m) => [Number(m[1]), Number(m[2])] as const);
+    expect(slices.length).toBeGreaterThanOrEqual(2);
+    const seen = new Set<number>();
+    for (const [start, end] of slices) {
+      for (let i = start; i < end; i++) {
+        expect(seen.has(i)).toBe(false);
+        seen.add(i);
+      }
+    }
+  });
 });
