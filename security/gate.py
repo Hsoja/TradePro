@@ -9,6 +9,7 @@ aviso temprano en la máquina de quien está editando.
 
 Detalle de cada regla en docs/SECURITY.md y tests/security.test.ts.
 """
+import json
 import shutil
 import subprocess
 import sys
@@ -46,10 +47,11 @@ def requerir_herramienta(nombre, cmd, motivo_si_falta):
 
 
 def correr_semgrep():
-    """Aviso, no bloqueo: Semgrep es nuevo aquí (2026-12-30) y sus hallazgos
-    todavía no se han revisado con Katherine, así que un hallazgo cuenta
-    como advertencia visible, nunca como fallo que bloquee el push."""
-    nombre = "semgrep (aviso, no bloquea)"
+    """Política de severidad acordada 2026-12-30 (tras revisión técnica
+    externa): bloquea solo hallazgos de severidad ERROR; WARNING/INFO quedan
+    como aviso visible, sin bloquear el push. La misma regla corre en CI vía
+    security/semgrep_severity_ci.py — si cambia una, cambia la otra."""
+    nombre = "semgrep"
     if shutil.which("semgrep") is None:
         print(f"\n--- {nombre} ---")
         print(f"{GRAY}semgrep no está instalado — instálalo con 'pip install semgrep' para ver este aviso{RESET}")
@@ -58,13 +60,26 @@ def correr_semgrep():
     print(f"\n--- {nombre} ---")
     proc = subprocess.run(
         ["semgrep", "scan", "--config", "p/javascript", "--config", "p/typescript",
-         "--config", "p/python", "--metrics=off", "--error"],
-        cwd=REPO_ROOT,
+         "--config", "p/python", "--metrics=off", "--json", "--quiet"],
+        cwd=REPO_ROOT, capture_output=True, text=True,
     )
-    if proc.returncode == 0:
-        results.append((nombre, "ok", "sin hallazgos"))
+    try:
+        hallazgos = json.loads(proc.stdout)["results"]
+    except (json.JSONDecodeError, KeyError):
+        print(f"{RED}no se pudo interpretar la salida de semgrep{RESET}")
+        results.append((nombre, "fallo", "salida de semgrep no es JSON válido"))
+        return
+    altos = [h for h in hallazgos if h.get("extra", {}).get("severity") == "ERROR"]
+    otros = [h for h in hallazgos if h not in altos]
+    for h in hallazgos:
+        sev = h.get("extra", {}).get("severity", "?")
+        print(f"  {sev} {h.get('check_id')} {h.get('path')}:{h.get('start', {}).get('line')}")
+    if altos:
+        results.append((nombre, "fallo", f"{len(altos)} hallazgo(s) ERROR — corrígelos antes de empujar"))
+    elif otros:
+        results.append((nombre, "advertencia", f"{len(otros)} hallazgo(s) WARNING/INFO — revísalos antes de fusionar"))
     else:
-        results.append((nombre, "advertencia", "hay hallazgos — revísalos arriba antes de fusionar"))
+        results.append((nombre, "ok", "sin hallazgos"))
 
 
 def main():

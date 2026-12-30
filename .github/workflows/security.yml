@@ -25,17 +25,17 @@ jobs:
       - run: bash scripts/scan_exposed_files.sh
 
   semgrep:
-    # Aviso, no bloqueo: agregado 2026-12-30, sus hallazgos aún no se han
-    # revisado con Katherine. No se incluye en `needs` de security-gate a
-    # propósito, para que un hallazgo no bloquee el merge todavía. Se corre
-    # con pip en vez de una Action de terceros, para no sumar otra
-    # dependencia de cadena de suministro sin revisar.
+    # Política de severidad acordada 2026-12-30 (tras revisión técnica
+    # externa): bloquea solo hallazgos ERROR; WARNING/INFO se listan pero no
+    # impiden el merge (ver security/semgrep_severity_ci.py). Se corre con
+    # pip en vez de una Action de terceros, para no sumar otra dependencia
+    # de cadena de suministro sin revisar.
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: pip install semgrep
-      - run: semgrep scan --config p/javascript --config p/typescript --config p/python --metrics=off --error
+      - run: semgrep scan --config p/javascript --config p/typescript --config p/python --metrics=off --json --quiet > /tmp/semgrep-results.json
+      - run: python3 security/semgrep_severity_ci.py /tmp/semgrep-results.json
 
   secrets:
     runs-on: ubuntu-latest
@@ -55,14 +55,15 @@ jobs:
           "$RUNNER_TEMP/gitleaks" git . --log-opts=--all --redact=100 --no-banner
 
   security-gate:
-    needs: [build-and-test, secrets]
+    needs: [build-and-test, secrets, semgrep]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Fallar si build-and-test o secrets no pasaron
-        if: needs.build-and-test.result != 'success' || needs.secrets.result != 'success'
+      - name: Fallar si build-and-test, secrets o semgrep (ERROR) no pasaron
+        if: needs.build-and-test.result != 'success' || needs.secrets.result != 'success' || needs.semgrep.result != 'success'
         run: |
           echo "build-and-test: ${{ needs.build-and-test.result }}"
           echo "secrets: ${{ needs.secrets.result }}"
+          echo "semgrep: ${{ needs.semgrep.result }}"
           exit 1
-      - run: echo "security-gate OK — build-and-test y secrets pasaron"
+      - run: echo "security-gate OK — build-and-test, secrets y semgrep (ERROR) pasaron"

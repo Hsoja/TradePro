@@ -1,0 +1,19 @@
+name: cabeceras de seguridad en producción
+
+# Independiente de security.yml a propósito: esto vigila el sitio en vivo
+# (deriva de Cloudflare Pages o de _headers), no el código de un PR. Corre
+# semanal y también a mano; no en cada push, porque no depende de este repo.
+on:
+  schedule:
+    - cron: "0 13 * * 1" # lunes 13:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cabeceras:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: bash security/check_headers.sh https://hsoja-tradepro.pages.dev/
