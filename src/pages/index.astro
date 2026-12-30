@@ -331,7 +331,7 @@ const allSources = [...new Map(Object.values(sources).map((s) => [s.name, s])).v
 
   <Pillar n={8} title="Noticias que importan" how="Pocas noticias, con fuente. “Hecho verificado” es algo que pasó; “Opinión” es lo que alguien cree." checked>
     <ul class="news">
-      {NEWS.slice(0, 10).map((n) => (
+      {NEWS.slice(3, 10).map((n) => (
         <li class="panel" data-expires={new Date(Date.parse(`${n.date}T12:00:00Z`) + 7 * 86_400_000).toISOString().slice(0, 10)}>
           <p class="stale-note">{NOT_VERIFIED}: no hay una noticia revisada más nueva para este espacio.</p>
           <div data-value>
