@@ -12,10 +12,11 @@ import SessionBoard from "../components/SessionBoard.astro";
 import { MARKETS, BONDS, TAPE, getMarket } from "../data/markets";
 import { BANKS, BONDS_US, CALENDAR, CALENDAR_COVERS_UNTIL, MACRO, NEWS, NOT_VERIFIED, TODAY, VERIFIED_ON, sources } from "../data/daily";
 import { CONCEPTS } from "../data/concepts";
-import { addDays, dayLabel, nextEvent } from "../lib/daily";
+import { addDays, dayLabel, nextEvent, partitionNews } from "../lib/daily";
 import { BRAND, areaChart, cryptoHeatmap, economicCalendar, marketOverview, marketQuotes, newsTimeline, stockHeatmap, topMovers, widgetUrl } from "../lib/tradingview";
 import { href } from "../lib/url";
 
+const { hero: heroNews, rest: pillar8News } = partitionNews(NEWS, 3, 10);
 const q = (symbol: string, title: string) => ({ symbol, title });
 const pick = (slug: string) => getMarket(slug)!.symbols.slice(0, 6);
 const featured = ["S&P 500", "Nasdaq 100", "Gold", "EUR/USD", "Bitcoin"].map((title) => TAPE.find((s) => s.title === title)!);
@@ -132,7 +133,7 @@ const allSources = [...new Map(Object.values(sources).map((s) => [s.name, s])).v
       <div class="hero-headlines" data-expires={headlinesExpire}>
         <p class="stale-note">{NOT_VERIFIED}: no hay titulares revisados más nuevos.</p>
         <ul data-value>
-          {NEWS.slice(0, 3).map((n) => (
+          {heroNews.map((n) => (
             <li>
               <p class="news-head">{n.headline}</p>
               <p class="muted small">{dayLabel(n.date)} · <Src source={n.source} /></p>
@@ -331,7 +332,7 @@ const allSources = [...new Map(Object.values(sources).map((s) => [s.name, s])).v
 
   <Pillar n={8} title="Noticias que importan" how="Pocas noticias, con fuente. “Hecho verificado” es algo que pasó; “Opinión” es lo que alguien cree." checked>
     <ul class="news">
-      {NEWS.slice(0, 10).map((n) => (
+      {pillar8News.map((n) => (
         <li class="panel" data-expires={new Date(Date.parse(`${n.date}T12:00:00Z`) + 7 * 86_400_000).toISOString().slice(0, 10)}>
           <p class="stale-note">{NOT_VERIFIED}: no hay una noticia revisada más nueva para este espacio.</p>
           <div data-value>

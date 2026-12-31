@@ -46,6 +46,17 @@ export function nextEvent<T extends Upcoming>(events: T[], now: Date): T | undef
 
 export const isExpired = (expires: string, now: Date) => torontoParts(now).day > expires;
 
+/**
+ * Separa una lista en el bloque destacado (`hero`) y el resto a mostrar (`rest`),
+ * sin repetir ningún elemento entre los dos. `totalCount` no es redundante con
+ * `heroCount`: limita cuántos elementos en total se muestran entre ambos bloques
+ * (hoy 10), aunque la lista de origen crezca más allá de eso.
+ */
+export function partitionNews<T>(items: T[], heroCount: number, totalCount: number): { hero: T[]; rest: T[] } {
+  if (heroCount > totalCount) throw new Error(`heroCount (${heroCount}) no puede ser mayor que totalCount (${totalCount})`);
+  return { hero: items.slice(0, heroCount), rest: items.slice(heroCount, totalCount) };
+}
+
 export const dayLabel = (day: string) =>
   new Intl.DateTimeFormat("es", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(new Date(`${day}T12:00:00Z`));
 
