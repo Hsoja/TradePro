@@ -9,6 +9,7 @@ aviso temprano en la máquina de quien está editando.
 
 Detalle de cada regla en docs/SECURITY.md y tests/security.test.ts.
 """
+import json
 import shutil
 import subprocess
 import sys
@@ -45,6 +46,42 @@ def requerir_herramienta(nombre, cmd, motivo_si_falta):
     run(nombre, cmd)
 
 
+def correr_semgrep():
+    """Política de severidad acordada 2026-12-30 (tras revisión técnica
+    externa): bloquea solo hallazgos de severidad ERROR; WARNING/INFO quedan
+    como aviso visible, sin bloquear el push. La misma regla corre en CI vía
+    security/semgrep_severity_ci.py — si cambia una, cambia la otra."""
+    nombre = "semgrep"
+    if shutil.which("semgrep") is None:
+        print(f"\n--- {nombre} ---")
+        print(f"{GRAY}semgrep no está instalado — instálalo con 'pip install semgrep' para ver este aviso{RESET}")
+        results.append((nombre, "no_verificado", "no instalado"))
+        return
+    print(f"\n--- {nombre} ---")
+    proc = subprocess.run(
+        ["semgrep", "scan", "--config", "p/javascript", "--config", "p/typescript",
+         "--config", "p/python", "--metrics=off", "--json", "--quiet"],
+        cwd=REPO_ROOT, capture_output=True, text=True,
+    )
+    try:
+        hallazgos = json.loads(proc.stdout)["results"]
+    except (json.JSONDecodeError, KeyError):
+        print(f"{RED}no se pudo interpretar la salida de semgrep{RESET}")
+        results.append((nombre, "fallo", "salida de semgrep no es JSON válido"))
+        return
+    altos = [h for h in hallazgos if h.get("extra", {}).get("severity") == "ERROR"]
+    otros = [h for h in hallazgos if h not in altos]
+    for h in hallazgos:
+        sev = h.get("extra", {}).get("severity", "?")
+        print(f"  {sev} {h.get('check_id')} {h.get('path')}:{h.get('start', {}).get('line')}")
+    if altos:
+        results.append((nombre, "fallo", f"{len(altos)} hallazgo(s) ERROR — corrígelos antes de empujar"))
+    elif otros:
+        results.append((nombre, "advertencia", f"{len(otros)} hallazgo(s) WARNING/INFO — revísalos antes de fusionar"))
+    else:
+        results.append((nombre, "ok", "sin hallazgos"))
+
+
 def main():
     if not (REPO_ROOT / "package.json").exists():
         print("No se encontró package.json en la raíz del repo; aborta.", file=sys.stderr)
@@ -67,16 +104,21 @@ def main():
         "instálalo con 'brew install gitleaks'; sin él, un secreto podría salir de "
         "esta máquina sin que nada local lo detecte antes del push",
     )
+    correr_semgrep()
 
     print("\n=== Resumen ===")
     fallos = 0
     no_verificados = 0
+    advertencias = 0
     for nombre, estado, _ in results:
         if estado == "ok":
             print(f"{GREEN}🟢 {nombre}{RESET}")
         elif estado == "fallo":
             print(f"{RED}🔴 {nombre}{RESET}")
             fallos += 1
+        elif estado == "advertencia":
+            print(f"🟡 {nombre} — ver hallazgos arriba")
+            advertencias += 1
         else:
             print(f"⚪ {nombre} — no verificado")
             no_verificados += 1
@@ -84,6 +126,8 @@ def main():
     if fallos:
         print(f"\n{RED}Bloqueado: {fallos} hallazgo(s) alto(s)/crítico(s). No empujes ni abras PR hasta corregirlos.{RESET}")
         sys.exit(1)
+    if advertencias:
+        print(f"\n🟡 {advertencias} aviso(s) sin bloquear (ver arriba, p. ej. Semgrep) — revísalos antes de fusionar, pero no detienen el push.")
     if no_verificados:
         print(f"\n{GRAY}Aprobado con riesgos: {no_verificados} punto(s) no verificado(s) localmente (ver arriba). El CI los cubre antes de fusionar.{RESET}")
         sys.exit(0)
