@@ -77,7 +77,7 @@ How the pieces fit together is explained in [docs/ARCHITECTURE.md](docs/ARCHITEC
 ```bash
 git clone https://github.com/Hsoja/TradePro.git
 cd TradePro
-npm ci
+npm ci --ignore-scripts
 npm run dev        # http://localhost:4321
 ```
 
